@@ -226,6 +226,9 @@ for (const it of items) {
   const enc = it.match(/<enclosure url="([^"]+)"/);
   let image = '';
   if (enc) { const src = backupFileFor(ROOT, ent(enc[1])); if (src) { image = `img/posts/${slug}.jpg`; resize.push(`${src}|${path.join(ROOT, 'site', image)}|1400`); } }
+  // no picture in the feed: the old page's own preview picture (its og:image, a Duda stock photo saved Nov 28 2026)
+  const og = path.join(ROOT, 'backup', 'files', 'og', slug + '.jpg');
+  if (!image && fs.existsSync(og)) { image = `img/posts/${slug}.jpg`; resize.push(`${og}|${path.join(ROOT, 'site', image)}|1400`); }
   images.forEach(([src, pub]) => resize.push(`${src}|${path.join(ROOT, 'site', pub)}|1400`));
   const firstP = text((body.match(/<p>([\s\S]*?)<\/p>/g) || []).find(p => text(p).length > 60) || '');
   posts.push({ slug, title, source, date: date.toISOString(), author: reporter || author, subtitle: subtitleOut, excerpt: firstP.slice(0, 280), image, video, words: text(body).split(' ').length });

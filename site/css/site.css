@@ -468,10 +468,10 @@ figure.lead img{display:block;width:100%;max-height:560px;object-fit:contain;bor
 .nlist{list-style:none;margin:0;padding:0}
 .nrow a{display:grid;grid-template-columns:168px minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:20px;padding:16px 0;border-bottom:1px solid var(--rule);color:var(--ink);text-decoration:none}
 .nrow img,.nrow .noimg{grid-row:1/4;width:168px;aspect-ratio:16/10;object-fit:cover;border-radius:4px;background:#eef1f5}
-.nrow .noimg{background:linear-gradient(135deg,#eef1f5,#e1e7ef)}
+.nrow .noimg{background:var(--navy) url(/img/l76-mark.png) center/auto 78% no-repeat}   /* a story with no picture: the L76 mark on navy (Ben, Nov 28 2026) */
 .nmeta{font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .nrow b{font-family:var(--display);font-size:21px;line-height:1.25;margin:4px 0 6px}
-.nsub{font-family:var(--serif);font-size:15.5px;line-height:1.45;color:var(--body-ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.nsub{font-family:var(--serif);font-size:15.5px;line-height:1.45;color:var(--body-ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;align-self:start;max-height:calc(2 * 1.45em)}   /* held to its two lines: stretched to the picture's height, a third line peeked out (Nov 28 2026) */
 .nrow a:hover b{color:var(--navy);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
 .nrow[hidden],.nyear[hidden]{display:none}
 
