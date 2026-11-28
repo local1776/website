@@ -291,6 +291,9 @@ function postPage(p, i) {
   // a story from the Union App carries its (cleaned) HTML; the 90 imported stories live in site/posts/
   const body = p.html !== undefined ? p.html : p.yt ? videoBody(p) : fs.readFileSync(path.join(SRC, 'posts', p.slug + '.html'), 'utf8');
   const cap = [p.imageCaption, p.imageCredit ? 'Photo: ' + p.imageCredit : ''].filter(Boolean).map(esc).join(' &middot; ');
+  // an old story that opens with its own picture (a figure before its first paragraph) shows only that one at the top: the preview
+  // picture stacked over it looked like the same picture twice (Ben, Nov 28 2026). The preview picture stays on the news list and in shares.
+  const opensWithPicture = p.html === undefined && !p.yt && (f => f >= 0 && (body.search(/<p[\s>]/) < 0 || f < body.search(/<p[\s>]/)))(body.search(/<figure/));
   const newer = posts[i - 1], older = posts[i + 1];
   const latest = posts.filter(x => x.slug !== p.slug).slice(0, 5);
   const html = `<article class="story">
@@ -302,7 +305,7 @@ function postPage(p, i) {
   </div></header>
   <div class="wrap split story-split">
     <div class="story-main">
-      ${p.image && !p.yt ? `<figure class="lead"><img src="${imgUrl(p.image)}" alt="${esc(p.imageAlt || '')}">${cap ? `<figcaption>${cap}</figcaption>` : ''}</figure>` : ''}
+      ${p.image && !p.yt && !opensWithPicture ? `<figure class="lead"><img src="${imgUrl(p.image)}" alt="${esc(p.imageAlt || '')}">${cap ? `<figcaption>${cap}</figcaption>` : ''}</figure>` : ''}
       <div class="prose story-body">
 ${body}
       </div>
