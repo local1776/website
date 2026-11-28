@@ -2026,3 +2026,6 @@ a.off{color:var(--muted);text-decoration:none;cursor:default;pointer-events:none
 /* "OK to Text You?" and the carriers' consent wording under it (Nov 27 2026, for the text-message approval) */
 .fset .uf-note+.seg-inline{margin-top:16px}
 .sms-note{margin-top:8px}
+/* Phones: the work-site card opens UNDER the map inside the same frame, so a credit pinned to the frame's bottom sat on the card's
+buttons (Ben, Nov 28 2026). There the credit lives at the map's top left, clear of the card (the zoom buttons are top right). */
+@media (max-width:640px){.map-credit{top:6px;bottom:auto}}

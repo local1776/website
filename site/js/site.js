@@ -361,8 +361,12 @@
         var cw = card.offsetWidth, ch = card.offsetHeight;
         var x = pr.right - box.left + 12, y = pr.top - box.top + pr.height / 2 - ch / 2;
         if (x + cw > box.width - 8) x = pr.left - box.left - cw - 12;
-        card.style.left = Math.max(8, x) + 'px';
-        card.style.top = Math.max(8, Math.min(box.height - ch - 8, y)) + 'px';
+        x = Math.max(8, x);
+        // keep clear of the OpenStreetMap credit at the bottom left (Ben, Nov 28 2026: buttons sat on it)
+        var floor = box.height - 8;
+        if (credit && !credit.hidden) { var cr = credit.getBoundingClientRect(); if (x < cr.right - box.left + 6) floor = cr.top - box.top - 6; }
+        card.style.left = x + 'px';
+        card.style.top = Math.max(8, Math.min(floor - ch, y)) + 'px';
       } else { card.style.left = ''; card.style.top = ''; }
     };
 
