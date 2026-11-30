@@ -211,6 +211,7 @@ ${pdfNewTab(body)}
       <a href="/reform">Bargaining Reform</a>
       <a href="/agr-calculator">AGR Pay Calculator</a>${CONFIG.appUrl ? `
       <a href="${CONFIG.appUrl}" target="_blank" rel="noopener">Local 1776 App</a>` : ''}
+      <a href="https://liuna-draft.local1776.org/" target="_blank" rel="noopener">LIUNA Website Draft</a>
     </nav>
     <div class="ft-reach">
       <h2>Reach Us</h2>
