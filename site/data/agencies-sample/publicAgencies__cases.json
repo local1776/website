@@ -13,20 +13,20 @@
         "id": {
          "stringValue": "c1"
         },
-        "agency": {
-         "stringValue": "LA-ARMY"
+        "unit": {
+         "stringValue": "Army National Guard"
         },
         "type": {
          "stringValue": "Grievance"
         },
         "subject": {
-         "stringValue": "Sample: Annual leave denied during drill weekend"
+         "stringValue": "Discipline"
         },
         "filed": {
-         "stringValue": "2026-11-03"
+         "stringValue": "2026-11"
         },
         "status": {
-         "stringValue": "Open"
+         "stringValue": "Ongoing"
         }
        }
       }
@@ -37,20 +37,20 @@
         "id": {
          "stringValue": "c2"
         },
-        "agency": {
-         "stringValue": "MI"
+        "unit": {
+         "stringValue": "Air National Guard"
         },
         "type": {
          "stringValue": "Unfair Labor Practice"
         },
         "subject": {
-         "stringValue": "Sample: Schedule change without notice"
+         "stringValue": "Leave and Hours"
         },
         "filed": {
-         "stringValue": "2026-10-14"
+         "stringValue": "2026-11"
         },
         "status": {
-         "stringValue": "Pending Decision"
+         "stringValue": "Ongoing"
         }
        }
       }
@@ -61,20 +61,20 @@
         "id": {
          "stringValue": "c3"
         },
-        "agency": {
-         "stringValue": "SC-AIR"
+        "unit": {
+         "stringValue": "Army National Guard"
         },
         "type": {
-         "stringValue": "MSPB Appeal"
+         "stringValue": "Appeal"
         },
         "subject": {
-         "stringValue": "Sample: Removal action"
+         "stringValue": "Safety and Working Conditions"
         },
         "filed": {
-         "stringValue": "2026-09-28"
+         "stringValue": "2026-10"
         },
         "status": {
-         "stringValue": "Open"
+         "stringValue": "Ongoing"
         }
        }
       }
@@ -85,20 +85,44 @@
         "id": {
          "stringValue": "c4"
         },
-        "agency": {
-         "stringValue": "CA"
+        "unit": {
+         "stringValue": "Air National Guard"
         },
         "type": {
          "stringValue": "Grievance"
         },
         "subject": {
-         "stringValue": "Sample: closed case (should not show)"
+         "stringValue": "Pay and Benefits"
         },
         "filed": {
-         "stringValue": "2026-06-01"
+         "stringValue": "2026-09"
         },
         "status": {
-         "stringValue": "Closed"
+         "stringValue": "Ongoing"
+        }
+       }
+      }
+     },
+     {
+      "mapValue": {
+       "fields": {
+        "id": {
+         "stringValue": "c5"
+        },
+        "unit": {
+         "stringValue": "Army National Guard"
+        },
+        "type": {
+         "stringValue": "Grievance"
+        },
+        "subject": {
+         "stringValue": ""
+        },
+        "filed": {
+         "stringValue": "2026-08"
+        },
+        "status": {
+         "stringValue": "Ongoing"
         }
        }
       }

@@ -138,7 +138,6 @@
     var HOME = svg.getAttribute('viewBox').split(/\s+/).map(Number);
     var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
     var dirUrl = function (s) { return 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(s.address); };
-    var casesFor = function (code) { return (DATA.cases || []).filter(function (c) { return c.unit === code && c.status !== 'Closed'; }); };
     var ICON = {
       dir: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 20v-6a5 5 0 0 1 5-5h8"/><path d="m16 5 4 4-4 4"/></svg>',
       close: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>'
@@ -384,7 +383,7 @@
         (s.address ? '<a class="btn alt sm icon go" href="' + dirUrl(s) + '" target="_blank" rel="noopener" title="Directions"><span class="ico">' + ICON.dir + '</span><span class="lbl">Directions</span></a>' : '') + '</li>';
     };
     var render = function (u) {
-      var sites = u.sites || [], open = casesFor(u.code);
+      var sites = u.sites || [];
       // each person in two lines (name · title / phone · email) so the panel stays within the map's height; past four
       // people the rest fold under "More Representatives (N)", as Legislation folds committees (Nov 22 2026)
       var person = function (r) {
@@ -404,7 +403,7 @@
       panel.innerHTML =
         '<div class="panel-head"><img src="' + esc(u.seal) + '" alt=""><div><div class="code">' + esc(u.code) + '</div><h2><span>' + esc(u.line1) + '</span><span>' + esc(u.line2) + '</span></h2></div></div>' +
         (u.full ? '<p class="panel-note">' + esc(u.full) + '</p>' : '') +
-        '<div class="tiles"><div class="tile"><b>' + sites.length + '</b><span>Work Sites</span></div><div class="tile"><b>' + u.reps.length + '</b><span>Contacts</span></div><div class="tile"><b>' + open.length + '</b><span>Open Cases</span></div></div>' +
+        '<div class="tiles"><div class="tile"><b>' + sites.length + '</b><span>Work Sites</span></div><div class="tile"><b>' + u.reps.length + '</b><span>Contacts</span></div></div>' +   // no Open Cases per unit: the app's cases carry no state (Dec 1 2026)
         '<div class="panel-sec"><h3>Union Contract</h3><a class="contract-link" href="' + esc(u.contract) + '"><b>Collective Bargaining Agreement</b><span>Read &rsaquo;</span></a></div>' +
         '<div class="panel-sec"><h3>Your Representatives</h3><ul class="plist rplist">' + first + '</ul>' + more + '</div>' +
         (sites.length ? '' : '<p class="panel-note">No work sites on file for this unit yet.</p>');

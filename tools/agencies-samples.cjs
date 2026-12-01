@@ -24,9 +24,11 @@ save('publicAgencies/representatives', { updatedAt: T, reps: [
   { id: 'r3', name: 'Sample Steward', title: 'Steward', agencies: ['LA-ARMY', 'LA-AIR'], phone: '', email: 'sample.steward@local1776.org', order: 10 },
 ] });
 save('publicAgencies/cases', { updatedAt: T, cases: [
-  { id: 'c1', agency: 'LA-ARMY', type: 'Grievance', subject: 'Sample: Annual leave denied during drill weekend', filed: '2026-11-03', status: 'Open' },
-  { id: 'c2', agency: 'MI', type: 'Unfair Labor Practice', subject: 'Sample: Schedule change without notice', filed: '2026-10-14', status: 'Pending Decision' },
-  { id: 'c3', agency: 'SC-AIR', type: 'MSPB Appeal', subject: 'Sample: Removal action', filed: '2026-09-28', status: 'Open' },
-  { id: 'c4', agency: 'CA', type: 'Grievance', subject: 'Sample: closed case (should not show)', filed: '2026-06-01', status: 'Closed' },
+  // the app's shape from Dec 1 2026: unit without a state, filed = month and year, open cases only
+  { id: 'c1', unit: 'Army National Guard', type: 'Grievance', subject: 'Discipline', filed: '2026-11', status: 'Ongoing' },
+  { id: 'c2', unit: 'Air National Guard', type: 'Unfair Labor Practice', subject: 'Leave and Hours', filed: '2026-11', status: 'Ongoing' },
+  { id: 'c3', unit: 'Army National Guard', type: 'Appeal', subject: 'Safety and Working Conditions', filed: '2026-10', status: 'Ongoing' },
+  { id: 'c4', unit: 'Air National Guard', type: 'Grievance', subject: 'Pay and Benefits', filed: '2026-09', status: 'Ongoing' },
+  { id: 'c5', unit: 'Army National Guard', type: 'Grievance', subject: '', filed: '2026-08', status: 'Ongoing' },   // no subject: must not show
 ] });
 console.log('ok — made-up Agencies feeds in site/data/agencies-sample/');

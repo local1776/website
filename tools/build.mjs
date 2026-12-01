@@ -451,15 +451,17 @@ function agencyData() {
     const [x, y] = f.unit === 'GU' ? guamXY(f.lng, f.lat) : [f.x, f.y];
     return { name: f.name, place: f.place, address: f.address, branch: f.branch, lat: f.lat, lng: f.lng, x, y };
   }) }));
-  return `<script type="application/json" id="agency-data">${JSON.stringify({ units: data, cases: AGENCIES.cases }).replace(/</g, '\\u003c')}</script>`;
+  return `<script type="application/json" id="agency-data">${JSON.stringify({ units: data }).replace(/</g, '\\u003c')}</script>`;
 }
 // Active Cases table (Agencies): open cases from the Union App, by subject only — never a name (Ben, Nov 20 2026)
 function casesRows() {
   if (!AGENCIES.casesLive) return '<tr><td colspan="5" class="empty-row">This list will fill in from the Local 1776 case system once it is connected.</td></tr>';
   if (!AGENCIES.cases.length) return '<tr><td colspan="5" class="empty-row">No open cases right now.</td></tr>';
-  const unitName = code => { const u = units.find(x => x.code === code); return u ? (u.code === 'ARNG' ? 'Army National Guard' : u.line1) : code; };
-  return [...AGENCIES.cases].sort((a, b) => unitName(a.unit).localeCompare(unitName(b.unit)) || b.filed.localeCompare(a.filed)).map(k =>
-    `<tr><td data-l="Unit">${esc(unitName(k.unit))}</td><td data-l="Type">${esc(k.type)}</td><td data-l="Subject">${esc(k.subject)}</td><td data-l="Filed">${k.filed ? esc(apDate(new Date(k.filed + 'T12:00:00Z'))) : ''}</td><td data-l="Status">${esc(k.status)}</td></tr>`).join('');
+  // the unit as the app writes it ("Army National Guard" / "Air National Guard": no state, Ben Dec 1 2026), filed = month and year only, newest first
+  const MON = ['Jan.', 'Feb.', 'March', 'April', 'May', 'June', 'July', 'Aug.', 'Sept.', 'Oct.', 'Nov.', 'Dec.'];
+  const month = ym => ym ? MON[+ym.slice(5, 7) - 1] + ' ' + ym.slice(0, 4) : '';
+  return [...AGENCIES.cases].sort((a, b) => b.filed.localeCompare(a.filed) || a.type.localeCompare(b.type)).map(k =>
+    `<tr><td data-l="Unit">${esc(k.unit)}</td><td data-l="Type">${esc(k.type)}</td><td data-l="Subject">${esc(k.subject)}</td><td data-l="Filed">${esc(month(k.filed))}</td><td data-l="Status">${esc(k.status)}</td></tr>`).join('');
 }
 const STATS = { units: units.length, sites: facilities.length, places: units.filter(u => u.code !== 'ARNG').length, cases: AGENCIES.cases.length };   // cases: from the Union App
 
