@@ -569,13 +569,14 @@ function resourcesHtml() {
     { label: 'LIUNA Local 5251', href: 'https://5251-draft.local1776.org/', sub: 2 },
     { label: 'California', sub: 1 },
     { label: 'LIUNA Local 89', href: 'https://89-draft.local1776.org/', sub: 2 },
+    { label: 'LIUNA Local 724', href: 'https://724-draft.local1776.org/', sub: 2 },
     { label: 'LIUNA Local 777', href: 'https://777-draft.local1776.org/', sub: 2 },
     { label: 'LIUNA Local 792 (UPEC)', href: 'https://792-draft.local1776.org/', sub: 2 },
     { label: 'Hawaii', sub: 1 },
     { label: 'LIUNA Local 368', href: 'https://368-draft.local1776.org/', sub: 2 },
     { label: "Hawaii Laborers' Joint Trust Funds", href: 'https://hi-trustfunds-draft.local1776.org/', sub: 2 },
-    // waiting on their certificates (Dec 4 2026); add back when they open: { label: 'LIUNA Local 724', href: 'https://724-draft.local1776.org/', sub: 2 } under California,
-    // and { label: 'New Mexico', sub: 1 }, { label: 'LIUNA Local 16', href: 'https://16-draft.local1776.org/', sub: 2 } last
+    { label: 'New Mexico', sub: 1 },
+    { label: 'LIUNA Local 16', href: 'https://16-draft.local1776.org/', sub: 2 },
   ] }] });
   const isPdf = h => /\.pdf($|[?#])/i.test(h);
   const ext = h => /^https?:/i.test(h);
