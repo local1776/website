@@ -564,12 +564,18 @@ function resourcesHtml() {
   R.splice(CASES_PAGES.length ? 2 : 1, 0, { id: 'community', title: 'Our LIUNA Community', tab: 'Community', groups: [{ title: 'Website Concepts', items: [
     { label: 'LIUNA Headquarters', href: 'https://liuna-draft.local1776.org/', bold: true },
     { label: 'LIUNA Pacific Southwest Region', href: 'https://psw-draft.local1776.org/', bold: true },
-    { label: 'LIUNA Local 89', href: 'https://89-draft.local1776.org/', sub: 1 },
-    { label: 'LIUNA Local 368', href: 'https://368-draft.local1776.org/', sub: 1 },
-    { label: "Hawaii Laborers' Joint Trust Funds", href: 'https://hi-trustfunds-draft.local1776.org/', sub: 2 },   // the Hawaii laborers' funds: one step in, under Local 368
-    { label: 'LIUNA Local 777', href: 'https://777-draft.local1776.org/', sub: 1 },
-    { label: 'LIUNA Local 792 (UPEC)', href: 'https://792-draft.local1776.org/', sub: 1 },
-    { label: 'LIUNA Local 5251', href: 'https://5251-draft.local1776.org/', sub: 1 },
+    // the region by state (Ben, Dec 4 2026; Nevada is not PSW), each state's concept-site locals under it
+    { label: 'Arizona', sub: 1 },
+    { label: 'LIUNA Local 5251', href: 'https://5251-draft.local1776.org/', sub: 2 },
+    { label: 'California', sub: 1 },
+    { label: 'LIUNA Local 89', href: 'https://89-draft.local1776.org/', sub: 2 },
+    { label: 'LIUNA Local 777', href: 'https://777-draft.local1776.org/', sub: 2 },
+    { label: 'LIUNA Local 792 (UPEC)', href: 'https://792-draft.local1776.org/', sub: 2 },
+    { label: 'Hawaii', sub: 1 },
+    { label: 'LIUNA Local 368', href: 'https://368-draft.local1776.org/', sub: 2 },
+    { label: "Hawaii Laborers' Joint Trust Funds", href: 'https://hi-trustfunds-draft.local1776.org/', sub: 2 },
+    // waiting on their certificates (Dec 4 2026); add back when they open: { label: 'LIUNA Local 724', href: 'https://724-draft.local1776.org/', sub: 2 } under California,
+    // and { label: 'New Mexico', sub: 1 }, { label: 'LIUNA Local 16', href: 'https://16-draft.local1776.org/', sub: 2 } last
   ] }] });
   const isPdf = h => /\.pdf($|[?#])/i.test(h);
   const ext = h => /^https?:/i.test(h);
