@@ -1037,7 +1037,8 @@ function apply(){
 
 /* ---------- scroll tracking ---------- */
 var pin=document.getElementById("pin"), cur=-1, ticking=false;
-function navH(){var n=document.getElementById("nav");return n?n.offsetHeight:0;}
+/* the site menu bar + the page's own section bar under it (Ben, Dec 4 2026): sticky things sit below both */
+function navH(){var n=document.getElementById("nav"),m=document.querySelector("body>.nav");return (n?n.offsetHeight:0)+(m?m.offsetHeight:0);}
 function setBar(){var nh=navH();document.documentElement.style.setProperty("--nav-h",nh+"px");document.documentElement.style.setProperty("--bar-h",(nh+pin.offsetHeight)+"px");}
 function spy(){
   ticking=false;

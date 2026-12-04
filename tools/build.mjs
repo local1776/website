@@ -133,11 +133,15 @@ function layout(meta, body) {
     : FORMS_ON.representation && [HELP, FORM_PAGE.representation].includes(meta.path) ? 'help' : '';
   const url = SITE + (meta.path === '/' ? '/' : meta.path);
   const title = meta.title === 'LIUNA Local 1776' ? meta.title : `${meta.title} | LIUNA Local 1776`;
-  // App pages (Reform, AGR Calculator — site/apps/): the menu is Home + the page's own sections (Ben, Nov 22 2026: "collapse
-  // all of those… leave the home button there so they can go back home"). id="nav": reform's script routes its tabs from it.
-  const nav = meta.app
-    ? [['/', 'Home'], ...meta.menu].map(([href, label]) => `<a href="${href}" data-t="${esc(label)}"${href === meta.current ? ' aria-current="true"' : ''}>${esc(label)}</a>`).join('\n    ')
-    : NAV.map(([k, href, label]) => `<a href="${href}" data-t="${label}"${k === meta.nav ? ' aria-current="page"' : ''}>${label}</a>`).join('\n    ');
+  // Every page, the app pages too, has the same site menu (Ben, Dec 4 2026: Reform's and AGR's own menu bars "clash").
+  // An app page with its own sections (Reform) gets them in a second bar right under the site menu, in the Resources tabs'
+  // look, sticking under the menu bar as the page scrolls. id="nav": reform's script routes its tabs from it. AGR has one
+  // section only, so no second bar.
+  const subnav = meta.app && meta.menu && meta.menu.length > 1
+    ? `<nav class="subnav" id="nav" aria-label="${esc(meta.title)} Sections"><div class="wrap">
+    ${meta.menu.map(([href, label]) => `<a href="${href}" data-t="${esc(label)}"${href === meta.current ? ' aria-current="true"' : ''}>${esc(label)}</a>`).join('\n    ')}
+  </div></nav>\n` : '';
+  const nav = NAV.map(([k, href, label]) => `<a href="${href}" data-t="${label}"${k === meta.nav ? ' aria-current="page"' : ''}>${label}</a>`).join('\n    ');
   return offLinks(`<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -166,7 +170,7 @@ ${meta.app ? `<link rel="stylesheet" href="/css/chrome.css">\n<style>\n${meta.cs
   <div class="hline" hidden><div class="hl-top"><span class="hl-k"></span><span class="hl-ctl"><button type="button" class="hl-b" data-go="-1" aria-label="Previous" title="Previous">${ICON.prev}</button><button type="button" class="hl-b hl-p" aria-label="Pause" title="Pause">${ICON.pause}</button><button type="button" class="hl-b" data-go="1" aria-label="Next" title="Next">${ICON.next}</button></span></div><a class="hl-item" href="/"><span class="hl-t"></span></a></div>
   <div class="acts">${button('/agr-calculator', 'calc', 'AGR', onTile === 'agr' ? '' : 'alt').replace('<a ', '<a title="AGR Calculator" ')}${button('/request-uniforms-and-other-personal-items', 'shirt', 'Uniform', onTile === 'uniform' ? '' : 'alt').replace('<a ', '<a title="Request Uniforms" ')}${button('/assistance-request-portal', 'help', 'Help', onTile === 'help' ? '' : 'alt')}${button('/join-now', 'join', 'Join', 'join')}</div>
 </div></div>
-<nav class="nav"${meta.app ? ' id="nav"' : ''} aria-label="${meta.app ? 'Sections' : 'Site'}">
+<nav class="nav" aria-label="Site">
   <div class="wrap">
     ${nav}
     <button type="button" class="nav-find" aria-label="Search the site" title="Search" aria-expanded="false" aria-controls="find">${ICON.search}</button>
@@ -176,7 +180,7 @@ ${meta.app ? `<link rel="stylesheet" href="/css/chrome.css">\n<style>\n${meta.cs
   <div class="find-row"><input type="search" autocomplete="off" spellcheck="false" maxlength="80" aria-label="Search the site" placeholder="Search the site"><button type="button" class="find-x" aria-label="Close search" title="Close">${ICON.close}</button></div>
   <div class="find-out" aria-live="polite"></div>
 </div></div>
-<div class="strip"><div class="wrap">
+${subnav}<div class="strip"><div class="wrap">
   <span class="who"><span class="lo">LIUNA Local 1776 &middot; </span>We represent U.S. government employees</span>
   <span class="reach"><a href="tel:+18005695861">1 (800) 569-5861</a><a href="mailto:contact_us@local1776.org">contact_us@local1776.org</a></span>
 </div></div>
@@ -924,7 +928,7 @@ for (const name of APPS) {
 }
 if (APPS.length) {
   // + the classes /js/header.js adds later (search results, the rotating line's fade), so their rules come along too
-  const sample = layout({ title: 'x', description: '', path: '/x', app: 'agr', menu: [['#a', 'A']], current: '#a', css: '' }, '')
+  const sample = layout({ title: 'x', description: '', path: '/x', app: 'agr', menu: [['#a', 'A'], ['#b', 'B']], current: '#a', css: '' }, '')
     + '<div class="find"><div class="find-out"><div class="find-g"></div><a class="find-r find-m on"><b><mark></mark></b><span><a></a></span></a><p class="find-none"></p></div></div><a class="hl-item out"></a><span class="hl-k out"><span class="hl-d"></span></span><div class="ptr set spin"><svg></svg></div>';
   fs.writeFileSync(path.join(OUT, 'css', 'chrome.css'), '/* Built from site.css by tools/build.mjs — the header, menu, contact strip and footer only (app pages). Do not edit. */\n'
     + chromeCss(fs.readFileSync(path.join(SRC, 'css', 'site.css'), 'utf8'), sample) + '\n');

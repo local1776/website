@@ -2015,6 +2015,20 @@ a.off{color:var(--muted);text-decoration:none;cursor:default;pointer-events:none
 .tabs.rtabs{margin-top:10px}
 @media (max-width:860px){.tabs:not(.unit-tabs){gap:18px}}
 @media screen and (max-width:1023px),screen and (pointer:coarse){.tabs:not(.unit-tabs) a,.tabs.dir-tabs button{padding-top:15px}.tabs:not(.unit-tabs) a,.tabs.dir-tabs button{position:relative}.tabs:not(.unit-tabs) a::before,.tabs.dir-tabs button::before{content:"";position:absolute;inset:0 -8px}}
+/* An app page's own sections (Reform) in a bar right under the site menu (Ben, Dec 4 2026: "keep the standard menu bar…
+   put it right underneath it"; then "the blue with white font… the gold bar underneath and bold the active page… drop the
+   ribbon below that", both bars staying at the top as the page scrolls). Navy, the menu bar's lettering in white; it
+   scrolls sideways when the words don't fit. The gray contact strip comes after it. */
+.subnav{position:sticky;top:31px;z-index:29;background:var(--navy)}
+.subnav .wrap{display:flex;gap:23px;overflow-x:auto;scrollbar-width:none}
+.subnav .wrap::-webkit-scrollbar{display:none}
+.subnav a{display:inline-flex;flex-direction:column;align-items:center;flex:none;padding:9px 0 4px;font-size:10.6px;line-height:13px;font-weight:500;letter-spacing:.09em;text-transform:uppercase;white-space:nowrap;color:#fff;text-decoration:none;border-bottom:3px solid transparent}
+.subnav a::after{content:attr(data-t);font-size:11px;font-weight:700;letter-spacing:.09em;height:0;overflow:hidden;visibility:hidden;pointer-events:none}
+.subnav a[aria-current="true"]{font-size:11px;font-weight:700;border-bottom-color:var(--gold)}
+.subnav a:not([aria-current="true"]):hover{color:var(--gold)}
+@media (max-width:860px){.subnav .wrap{gap:18px}}
+@media screen and (max-width:1023px),screen and (pointer:coarse){.subnav a{padding-top:15px;position:relative}.subnav a::before{content:"";position:absolute;inset:0 -8px}}
+@media print{.subnav{display:none!important}}
 /* the light gray strip under the menu bar: a little narrower, its sentence a little smaller (Ben, Nov 24 2026) */
 .strip .wrap{padding-top:6px;padding-bottom:6px}
 .strip .who{font-size:10px}
