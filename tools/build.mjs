@@ -567,6 +567,7 @@ function resourcesHtml() {
     // the region by state (Ben, Dec 4 2026; Nevada is not PSW), each state's concept-site locals under it
     { label: 'Arizona', sub: 1 },
     { label: 'LIUNA Local 5251', href: 'https://5251-draft.local1776.org/', sub: 2 },
+    { label: 'Laborers Training School (Phoenix)', href: 'https://az-training-draft.local1776.org/', sub: 2 },
     { label: 'California', sub: 1 },
     { label: 'LIUNA Local 89', href: 'https://89-draft.local1776.org/', sub: 2 },
     { label: 'LIUNA Local 724', href: 'https://724-draft.local1776.org/', sub: 2 },
@@ -577,6 +578,7 @@ function resourcesHtml() {
     { label: "Hawaii Laborers' Joint Trust Funds", href: 'https://hi-trustfunds-draft.local1776.org/', sub: 2 },
     { label: 'New Mexico', sub: 1 },
     { label: 'LIUNA Local 16', href: 'https://16-draft.local1776.org/', sub: 2 },
+    { label: "Laborers' Training and Apprenticeship Trust Fund", href: 'https://nm-training-draft.local1776.org/', sub: 2 },
   ] }] });
   const isPdf = h => /\.pdf($|[?#])/i.test(h);
   const ext = h => /^https?:/i.test(h);
