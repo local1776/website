@@ -556,7 +556,7 @@ function resourcesHtml() {
   }
   // the draft websites Ben has built for the LIUNA family, each with its small logo (Ben, Dec 4 2026), right after Our Cases.
   // Each is PIN-locked: the person needs the PIN Ben shares.
-  R.splice(CASES_PAGES.length ? 2 : 1, 0, { id: 'community', title: 'Our LIUNA Community', tab: 'Community', groups: [{ title: 'Draft Websites', items: [
+  R.splice(CASES_PAGES.length ? 2 : 1, 0, { id: 'community', title: 'Our LIUNA Community', tab: 'Community', groups: [{ title: 'Website Concepts', items: [
     { label: 'LIUNA Headquarters', href: 'https://liuna-draft.local1776.org/', logo: '/img/community/liuna.png', logoH: 36 },   // the International's logo is the biggest in the row, out of respect (Ben, Dec 4 2026)
     { label: 'LIUNA Pacific Southwest Region', href: 'https://psw-draft.local1776.org/', logo: '/img/community/psw.png' },
     { label: 'LIUNA Local 792 (UPEC)', href: 'https://792-draft.local1776.org/', logo: '/img/community/local-792.png' },
