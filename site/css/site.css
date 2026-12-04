@@ -2029,3 +2029,10 @@ a.off{color:var(--muted);text-decoration:none;cursor:default;pointer-events:none
 /* Phones: the work-site card opens UNDER the map inside the same frame, so a credit pinned to the frame's bottom sat on the card's
 buttons (Ben, Nov 28 2026). There the credit lives at the map's top left, clear of the card (the zoom buttons are top right). */
 @media (max-width:640px){.map-credit{top:6px;bottom:auto}}
+/* Resources, Our LIUNA Community: each draft site's small logo above its name, the size of the LIUNA logo on the home page (Dec 4 2026) */
+.ritem a.rlogo{display:inline-flex;flex-direction:column;align-items:flex-start;gap:6px}
+.ritem a.rlogo img{display:block;height:27px;width:auto}
+.ritem a.rlogo:hover img{opacity:.8}
+/* Resources tabs on an upright tablet: the 8th tab (Community, Dec 4 2026) must not push the strip past the edge at 768px;
+   same trim as the main menu gets at this width (tighter gaps, a touch smaller letters) */
+@media (max-width:860px){.tabs.rtabs{gap:13px}.tabs.rtabs a{font-size:10.2px}.tabs.rtabs a::after,.tabs.rtabs a[aria-current="true"]{font-size:10.5px}}
