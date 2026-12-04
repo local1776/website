@@ -561,6 +561,8 @@ function resourcesHtml() {
     { label: 'LIUNA Headquarters', href: 'https://liuna-draft.local1776.org/', bold: true },
     { label: 'LIUNA Pacific Southwest Region', href: 'https://psw-draft.local1776.org/', bold: true },
     { label: 'LIUNA Local 89', href: 'https://89-draft.local1776.org/', sub: 1 },
+    { label: 'LIUNA Local 368', href: 'https://368-draft.local1776.org/', sub: 1 },
+    { label: "Hawaii Laborers' Joint Trust Funds", href: 'https://hi-trustfunds-draft.local1776.org/', sub: 2 },   // the Hawaii laborers' funds: one step in, under Local 368
     { label: 'LIUNA Local 777', href: 'https://777-draft.local1776.org/', sub: 1 },
     { label: 'LIUNA Local 792 (UPEC)', href: 'https://792-draft.local1776.org/', sub: 1 },
     { label: 'LIUNA Local 5251', href: 'https://5251-draft.local1776.org/', sub: 1 },
