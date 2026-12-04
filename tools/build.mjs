@@ -554,21 +554,20 @@ function resourcesHtml() {
       { label: (c.short || c.title.join(' ')) + ', ' + c.year, href: '/cases/' + c.slug, bold: true }, { label: c.topic, href: '/cases/' + c.slug, sub: 1 }]) })).filter(g => g.items.length);
     R.splice(1, 0, { id: 'cases', title: 'Our Cases', tab: 'Our Cases', groups: rows });
   }
-  // the draft websites Ben has built for the LIUNA family, each with its small logo (Ben, Dec 4 2026), right after Our Cases.
+  // the draft websites Ben has built for the LIUNA family (Ben, Dec 4 2026), right after Our Cases. Plain text links, no logos
+  // (Ben, Dec 4 2026): Headquarters and the Pacific Southwest Region bold, the region's locals under it in regular type.
   // Each is PIN-locked: the person needs the PIN Ben shares.
   R.splice(CASES_PAGES.length ? 2 : 1, 0, { id: 'community', title: 'Our LIUNA Community', tab: 'Community', groups: [{ title: 'Website Concepts', items: [
-    { label: 'LIUNA Headquarters', href: 'https://liuna-draft.local1776.org/', logo: '/img/community/liuna.png', logoH: 30 },   // its "LiUNA!" lettering as big as the other logos' (Ben, Dec 4 2026): 30px makes it ~20px, like PSW and 5251 at 27px
-    { label: 'LIUNA Pacific Southwest Region', href: 'https://psw-draft.local1776.org/', logo: '/img/community/psw.png' },
-    // Locals 89 and 777 (Ben, Dec 4 2026): logos from their own websites; Local 89's site uses the plain LIUNA logo, so it
-    // shows that one at the headquarters' size; 777's at 30px puts its lettering at ~19px, like 5251's
-    { label: 'LIUNA Local 89', href: 'https://89-draft.local1776.org/', logo: '/img/community/local-89.png', logoH: 30 },
-    { label: 'LIUNA Local 777', href: 'https://777-draft.local1776.org/', logo: '/img/community/local-777.png', logoH: 30 },
-    { label: 'LIUNA Local 792 (UPEC)', href: 'https://792-draft.local1776.org/', logo: '/img/community/local-792.png' },
-    { label: 'LIUNA Local 5251', href: 'https://5251-draft.local1776.org/', logo: '/img/community/local-5251.png' },
+    { label: 'LIUNA Headquarters', href: 'https://liuna-draft.local1776.org/', bold: true },
+    { label: 'LIUNA Pacific Southwest Region', href: 'https://psw-draft.local1776.org/', bold: true },
+    { label: 'LIUNA Local 89', href: 'https://89-draft.local1776.org/', sub: 1 },
+    { label: 'LIUNA Local 777', href: 'https://777-draft.local1776.org/', sub: 1 },
+    { label: 'LIUNA Local 792 (UPEC)', href: 'https://792-draft.local1776.org/', sub: 1 },
+    { label: 'LIUNA Local 5251', href: 'https://5251-draft.local1776.org/', sub: 1 },
   ] }] });
   const isPdf = h => /\.pdf($|[?#])/i.test(h);
   const ext = h => /^https?:/i.test(h);
-  const link = i => `<a href="${esc(i.href)}"${ext(i.href) ? ' target="_blank" rel="noopener"' : ''}${i.logo ? ' class="rlogo"' : ''}>${i.logo ? `<img src="${esc(i.logo)}" alt="" loading="lazy"${i.logoH ? ` style="height:${+i.logoH}px;margin-top:${Math.max(0, 30 - i.logoH)}px"` : ''}>` : ''}${esc(i.label)}</a>`;
+  const link = i => `<a href="${esc(i.href)}"${ext(i.href) ? ' target="_blank" rel="noopener"' : ''}>${esc(i.label)}</a>`;
   const item = (i, cls) => i.fact ? `<li class="ritem rfact"><span>${esc(i.fact)}</span><b>${i.href ? link({ ...i, label: i.value }) : esc(i.value)}</b></li>`
     : `<li class="ritem${cls ? ' ' + cls : ''}">${i.href ? link(i) : `<span class="rlabel">${esc(i.label)}</span>`}</li>`;   // no href = a plain bold heading ("Severance Pay")
   // Structure a topic's items (Ben, Nov 20 2026: a heading and its items must never be split apart):
