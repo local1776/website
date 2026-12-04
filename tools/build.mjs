@@ -461,7 +461,7 @@ function casesRows() {
   const MON = ['Jan.', 'Feb.', 'March', 'April', 'May', 'June', 'July', 'Aug.', 'Sept.', 'Oct.', 'Nov.', 'Dec.'];
   const month = ym => ym ? MON[+ym.slice(5, 7) - 1] + ' ' + ym.slice(0, 4) : '';
   return [...AGENCIES.cases].sort((a, b) => b.filed.localeCompare(a.filed) || a.type.localeCompare(b.type)).map(k =>
-    `<tr><td data-l="Unit">${esc(k.unit)}</td><td data-l="Type">${esc(k.type)}</td><td data-l="Subject">${esc(k.subject)}</td><td data-l="Filed">${esc(month(k.filed))}</td><td data-l="Status">${esc(k.status)}</td></tr>`).join('');
+    `<tr><td data-l="Agency">${esc(k.unit)}</td><td data-l="Type">${esc(k.type)}</td><td data-l="Subject">${esc(k.subject)}</td><td data-l="Filed">${esc(month(k.filed))}</td><td data-l="Status">${esc(k.status)}</td></tr>`).join('');
 }
 const STATS = { units: units.length, sites: facilities.length, places: units.filter(u => u.code !== 'ARNG').length, cases: AGENCIES.cases.length };   // cases: from the Union App
 
