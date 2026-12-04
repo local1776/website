@@ -557,14 +557,14 @@ function resourcesHtml() {
   // the draft websites Ben has built for the LIUNA family, each with its small logo (Ben, Dec 4 2026), right after Our Cases.
   // Each is PIN-locked: the person needs the PIN Ben shares.
   R.splice(CASES_PAGES.length ? 2 : 1, 0, { id: 'community', title: 'Our LIUNA Community', tab: 'Community', groups: [{ title: 'Website Concepts', items: [
-    { label: 'LIUNA Headquarters', href: 'https://liuna-draft.local1776.org/', logo: '/img/community/liuna.png', logoH: 36 },   // the International's logo is the biggest in the row, out of respect (Ben, Dec 4 2026)
+    { label: 'LIUNA Headquarters', href: 'https://liuna-draft.local1776.org/', logo: '/img/community/liuna.png', logoH: 30 },   // its "LiUNA!" lettering as big as the other logos' (Ben, Dec 4 2026): 30px makes it ~20px, like PSW and 5251 at 27px
     { label: 'LIUNA Pacific Southwest Region', href: 'https://psw-draft.local1776.org/', logo: '/img/community/psw.png' },
     { label: 'LIUNA Local 792 (UPEC)', href: 'https://792-draft.local1776.org/', logo: '/img/community/local-792.png' },
     { label: 'LIUNA Local 5251', href: 'https://5251-draft.local1776.org/', logo: '/img/community/local-5251.png' },
   ] }] });
   const isPdf = h => /\.pdf($|[?#])/i.test(h);
   const ext = h => /^https?:/i.test(h);
-  const link = i => `<a href="${esc(i.href)}"${ext(i.href) ? ' target="_blank" rel="noopener"' : ''}${i.logo ? ' class="rlogo"' : ''}>${i.logo ? `<img src="${esc(i.logo)}" alt="" loading="lazy"${i.logoH ? ` style="height:${+i.logoH}px;margin-top:${Math.max(0, 36 - i.logoH)}px"` : ''}>` : ''}${esc(i.label)}</a>`;
+  const link = i => `<a href="${esc(i.href)}"${ext(i.href) ? ' target="_blank" rel="noopener"' : ''}${i.logo ? ' class="rlogo"' : ''}>${i.logo ? `<img src="${esc(i.logo)}" alt="" loading="lazy"${i.logoH ? ` style="height:${+i.logoH}px;margin-top:${Math.max(0, 30 - i.logoH)}px"` : ''}>` : ''}${esc(i.label)}</a>`;
   const item = (i, cls) => i.fact ? `<li class="ritem rfact"><span>${esc(i.fact)}</span><b>${i.href ? link({ ...i, label: i.value }) : esc(i.value)}</b></li>`
     : `<li class="ritem${cls ? ' ' + cls : ''}">${i.href ? link(i) : `<span class="rlabel">${esc(i.label)}</span>`}</li>`;   // no href = a plain bold heading ("Severance Pay")
   // Structure a topic's items (Ben, Nov 20 2026: a heading and its items must never be split apart):
