@@ -559,6 +559,10 @@ function resourcesHtml() {
   R.splice(CASES_PAGES.length ? 2 : 1, 0, { id: 'community', title: 'Our LIUNA Community', tab: 'Community', groups: [{ title: 'Website Concepts', items: [
     { label: 'LIUNA Headquarters', href: 'https://liuna-draft.local1776.org/', logo: '/img/community/liuna.png', logoH: 30 },   // its "LiUNA!" lettering as big as the other logos' (Ben, Dec 4 2026): 30px makes it ~20px, like PSW and 5251 at 27px
     { label: 'LIUNA Pacific Southwest Region', href: 'https://psw-draft.local1776.org/', logo: '/img/community/psw.png' },
+    // Locals 89 and 777 (Ben, Dec 4 2026): logos from their own websites; Local 89's site uses the plain LIUNA logo, so it
+    // shows that one at the headquarters' size; 777's at 30px puts its lettering at ~19px, like 5251's
+    { label: 'LIUNA Local 89', href: 'https://89-draft.local1776.org/', logo: '/img/community/local-89.png', logoH: 30 },
+    { label: 'LIUNA Local 777', href: 'https://777-draft.local1776.org/', logo: '/img/community/local-777.png', logoH: 30 },
     { label: 'LIUNA Local 792 (UPEC)', href: 'https://792-draft.local1776.org/', logo: '/img/community/local-792.png' },
     { label: 'LIUNA Local 5251', href: 'https://5251-draft.local1776.org/', logo: '/img/community/local-5251.png' },
   ] }] });
