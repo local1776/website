@@ -686,7 +686,8 @@
       form.dispatchEvent(new Event('collect'));   // a page script can fill hidden fields first (the uniform items)
       Array.prototype.forEach.call(form.elements, function (el) {
         if (!el.name || el.name.charAt(0) === '_' || (el.type === 'radio' && !el.checked)) return;   // "_name" = page helper, not sent
-        data[el.name] = el.type === 'checkbox' ? el.checked : el.value;
+        // a checkbox with data-off sends its own words: "yes" ticked, "no" unticked (textOk: the app texts only on exactly "yes")
+        data[el.name] = el.type === 'checkbox' ? (el.hasAttribute('data-off') ? (el.checked ? el.value : el.getAttribute('data-off')) : el.checked) : el.value;
       });
       btn.disabled = true; msg.textContent = 'Sending…';
       fetch(ENDPOINT + '/' + form.dataset.form, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })

@@ -470,7 +470,7 @@
     });
     else Object.keys(d.named || {}).forEach(function (n) {      // the form changed since: put back what still fits
       var x = d.named[n], els2 = form.querySelectorAll('[name="' + n + '"]');
-      els2.forEach(function (el) { if (el.type === 'radio') el.checked = el.value === x; else if (el.type === 'checkbox') el.checked = !!x; else el.value = x; });
+      els2.forEach(function (el) { if (el.type === 'radio') el.checked = el.value === x; else if (el.type === 'checkbox') el.checked = x === true || x === el.value;   // an old saved "no" never ticks the texting box else el.value = x; });
     });
     update();
     goTo(Math.min(d.step || 0, pages().length - 1));
