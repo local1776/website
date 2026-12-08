@@ -1628,6 +1628,30 @@ fieldset.fset[disabled] *{cursor:not-allowed}
 .join-card em{font-style:normal;font-size:13px;color:var(--muted)}
 .join-card p{margin:12px 0 16px;font-size:15px;line-height:1.5;color:var(--body-ink);flex:1}
 .join-card .btn{align-self:flex-start}
+/* the Join page's new sign-up (Dec 7 2026, site/js/join.js): the two cards are the choice, PayPal's own button is Step 2 */
+.jn-wait{visibility:hidden}
+.jn-step{margin:-6px 0 16px;font-size:13px;font-weight:600;line-height:1.4;color:var(--muted)}
+.jn-step.jn-practice{margin:-6px 0 6px;color:var(--gold-text)}
+.jn-pick .join-card{position:relative;cursor:pointer;transition:border-color .15s}
+.jn-pick .join-card:hover{border-color:var(--navy)}
+.jn-pick .join-card.on{border-color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy)}
+.jn-pick .join-card:focus-within{outline:2px solid var(--gold);outline-offset:2px}
+.jn-pick .join-card p{margin-bottom:10px}
+.jn-r{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
+.jn-sel{font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.jn-sel::after{content:"Select"}
+.join-card.on .jn-sel{color:var(--navy)}
+.join-card.on .jn-sel::after{content:"Selected"}
+.fset .jn-ask{margin-top:14px}
+.jn-sz{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:0 10px;min-width:0}   /* State and ZIP share one cell of the row (Ben, Dec 7 2026: separate boxes) */
+.jn-paypal{max-width:380px;margin:12px 0 0}
+.jn-stand{padding:18px;border:1px dashed var(--rule);font-size:14px;font-weight:600;text-align:center;color:var(--navy)}
+.jn-stand small{display:block;font-weight:400;color:var(--muted)}
+.jn-pay .form-msg{margin:12px 0 0}
+.jn-done{border:1px solid var(--rule);border-radius:6px;padding:16px 20px}
+.jn-done h3{margin:0 0 6px;font-family:var(--display);font-size:22px;color:var(--ink)}
+.jn-done p{margin:0;font-size:16px;line-height:1.5;color:var(--body-ink)}
+.jn-done p+p{margin-top:8px}
 @media (max-width:640px){.join-cards{grid-template-columns:1fr}}
 
 /* a quieter section rule: the first section keeps the 3px navy rule, the rest of the page uses 1px (Ben, Nov 22 2026) */

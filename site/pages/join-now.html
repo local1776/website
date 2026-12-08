@@ -10,10 +10,82 @@
 
 <section class="sec" id="dues">
   <div class="wrap">
-    <div class="sec-head"><div class="kicker">Monthly Dues</div><h2>Choose Your Membership Type</h2></div>
-    <!-- PayPal's hosted Subscribe button from the old site (same button id and option names). Each card's Select button
-         sends its own choice (os0), so PayPal opens with that membership type already picked. -->
-    <form class="join-cards" action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top">
+    <div class="sec-head"><div class="kicker">Join Local 1776</div><h2>Become a Member</h2></div>
+
+    <!-- NEW SIGN-UP (Ben approved the mock-up, Dec 7 2026; site/js/join.js): Step 1 = this form, Step 2 = PayPal's own Subscribe
+         button (JavaScript SDK, the Local's plans). Shown only once the Union App publishes publicAgencies/join (client id, plans,
+         prices, work sites); a practice (sandbox) document shows it only on this PC. Until then, the old cards below. -->
+    <form class="form uf jn" id="jn" novalidate hidden>
+      <p class="jn-step">Step 1 of 2 &middot; About You &middot; then Step 2, Your Dues with PayPal</p>
+      <fieldset class="fset">
+        <legend>Your Membership</legend>
+        <div class="join-cards jn-pick" role="radiogroup" aria-label="Membership Type">
+          <label class="join-card"><input class="jn-r" type="radio" name="kind" value="regular" checked>
+            <span class="lab">Regular Member</span><b data-price="regular">$58.50</b><em>Every Month</em>
+            <p>For employees working in a job Local 1776 represents, such as Department of Defense civilians and National Guard technicians.</p>
+            <span class="jn-sel" aria-hidden="true"></span></label>
+          <label class="join-card"><input class="jn-r" type="radio" name="kind" value="retired">
+            <span class="lab">Retired Member</span><b data-price="retired">$29.25</b><em>Every Month</em>
+            <p>For members who have retired from federal service and want to stay part of Local 1776.</p>
+            <span class="jn-sel" aria-hidden="true"></span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="fset">
+        <legend>Where You Work</legend>
+        <div class="fields">
+          <div class="field two fit"><label for="jn-agency">Employing Agency <i>*</i></label><select id="jn-agency" name="agency" required><option value="">Choose One</option>{{UNIT_OPTIONS:JOIN}}</select></div>
+          <div class="field two fit" data-site="list" hidden><label for="jn-site">Work Site <i>*</i></label><select id="jn-site" name="_site"><option value="">Choose Your Work Site</option></select></div>
+          <div class="field two" data-site="type"><label for="jn-site-t">Work Site <i>*</i></label><input id="jn-site-t" name="_siteTyped" maxlength="100" placeholder="Unit, building or base"></div>
+        </div>
+        <p class="uf-note" data-site="list" hidden>The work sites listed are your agency&rsquo;s. Choose &ldquo;Not Listed&rdquo; to type yours.</p>
+      </fieldset>
+
+      <fieldset class="fset">
+        <legend>About You</legend>
+        <div class="fields">
+          <div class="field"><label for="jn-first">First Name <i>*</i></label><input id="jn-first" name="firstName" autocomplete="given-name" maxlength="60" required></div>
+          <div class="field"><label for="jn-last">Last Name <i>*</i></label><input id="jn-last" name="lastName" autocomplete="family-name" maxlength="60" required></div>
+          <div class="field"><label for="jn-goes">Name You Go By</label><input id="jn-goes" name="goesBy" maxlength="40" placeholder="If different"></div>
+          <div class="field"><label for="jn-email">Email <i>*</i></label><input id="jn-email" name="email" type="email" autocomplete="email" maxlength="120" required></div>
+          <div class="field"><label for="jn-phone">Cell Phone <i>*</i></label><input id="jn-phone" name="phone" type="tel" autocomplete="tel" maxlength="30" required></div>
+          <div class="field"><label for="jn-street">Home Street Address <i>*</i></label><input id="jn-street" name="street" autocomplete="street-address" maxlength="100" required></div>
+          <div class="field"><label for="jn-city">City <i>*</i></label><input id="jn-city" name="city" autocomplete="address-level2" maxlength="60" required></div>
+          <div class="jn-sz">
+            <div class="field"><label for="jn-state">State <i>*</i></label><select id="jn-state" name="state" autocomplete="address-level1" required><option value="">—</option><option>AL</option><option>AK</option><option>AZ</option><option>AR</option><option>CA</option><option>CO</option><option>CT</option><option>DE</option><option>DC</option><option>FL</option><option>GA</option><option>HI</option><option>ID</option><option>IL</option><option>IN</option><option>IA</option><option>KS</option><option>KY</option><option>LA</option><option>ME</option><option>MD</option><option>MA</option><option>MI</option><option>MN</option><option>MS</option><option>MO</option><option>MT</option><option>NE</option><option>NV</option><option>NH</option><option>NJ</option><option>NM</option><option>NY</option><option>NC</option><option>ND</option><option>OH</option><option>OK</option><option>OR</option><option>PA</option><option>RI</option><option>SC</option><option>SD</option><option>TN</option><option>TX</option><option>UT</option><option>VT</option><option>VA</option><option>WA</option><option>WV</option><option>WI</option><option>WY</option><option>AS</option><option>GU</option><option>MP</option><option>PR</option><option>VI</option><option>AA</option><option>AE</option><option>AP</option></select></div>
+            <div class="field"><label for="jn-zip">ZIP <i>*</i></label><input id="jn-zip" name="zip" autocomplete="postal-code" inputmode="numeric" maxlength="10" placeholder="70420" required></div>
+          </div>
+        </div>
+        <p class="uf-note jn-ask"><b>May we text you?</b> We&rsquo;d text you only about Local 1776 business: meeting notices and changes, reminders about your membership, something waiting for you in the member portal, and sign-in codes. Never ads. Message frequency varies. Message and data rates may apply. Reply STOP to opt out, HELP for help.</p>
+        <label class="chk sms-chk"><input type="checkbox" name="textOk"><span>Yes, you may text me about my membership and union business.</span></label>
+        <p class="uf-note sms-note">By checking this box, you agree to receive text messages from LIUNA Local 1776. Message frequency varies. Message and data rates may apply. Reply STOP to opt out, HELP for help. See our <a href="/sms-terms">Terms &amp; Conditions</a>.</p>
+      </fieldset>
+
+      <fieldset class="fset">
+        <legend>Terms</legend>
+        <label class="chk"><input type="checkbox" name="terms" required><span>I have read and agree to the <a href="/local-1776-terms-of-membership">Terms of Membership</a>. <i>*</i></span></label>
+      </fieldset>
+
+      <fieldset class="fset jn-pay">
+        <legend>Step 2 &middot; Your Dues</legend>
+        <p class="uf-note">Pay your first month and set up monthly dues in PayPal&rsquo;s own window. Local 1776 never sees your card or bank details.</p>
+        <p class="uf-gate" data-pay="wait">Fill in every field marked * above. PayPal&rsquo;s button appears here once you do.</p>
+        <div class="jn-paypal" data-pay="go" hidden></div>
+        <p class="uf-note">After you pay, the Business Manager confirms your membership, usually within a day, and you get a welcome email.</p>
+        <p class="form-msg" role="status" aria-live="polite"></p>
+      </fieldset>
+      <div class="hp" aria-hidden="true"><label for="jn-web">Leave blank</label><input id="jn-web" name="website" tabindex="-1" autocomplete="off"></div>
+    </form>
+
+    <div class="jn-done" hidden role="status">
+      <h3>Thank You for Joining</h3>
+      <p>We received your application and your first month&rsquo;s dues. The Business Manager reviews each new member, usually within a day, and you&rsquo;ll get a welcome email once your membership is confirmed.</p>
+      <p>Look for two emails from app@local1776.org: one now, and a welcome once your membership is confirmed. If you don&rsquo;t see them, check your spam or junk folder and mark them Not Spam.</p>
+    </div>
+
+    <!-- THE OLD WAY (until the new sign-up above is ready): PayPal's hosted Subscribe button from the old site (same button id and
+         option names). Each card's Select button sends its own choice (os0), so PayPal opens with that membership type picked. -->
+    <form class="join-cards jn-old" action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top">
       <input type="hidden" name="cmd" value="_s-xclick">
       <input type="hidden" name="hosted_button_id" value="Y32ZTFE3774W4">
       <input type="hidden" name="on0" value="Choose Your Membership Category">
@@ -33,5 +105,6 @@
     </form>
   </div>
 </section>
+<script src="/js/join.js" defer></script>
 
 {{SECTION:local-1776-terms-of-membership#costs}}

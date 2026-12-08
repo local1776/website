@@ -1042,14 +1042,15 @@ function fill(src) {
            // grouped: Air National Guard first, a blank line, then Army National Guard (Ben, Nov 21 2026)
            // {{UNIT_OPTIONS:ALL}} (Representation Request) also lists PEC and TARC, and "Other Agency (Not Listed)" at the end
            .replace(/\{\{UNIT_OPTIONS:([^}]*)\}\}/g, (_, skip) => {
-             const all = skip === 'ALL', list = units.filter(u => all || !skip.split(',').includes(u.code)), both = u => /Army and Air/.test(u.line2);
+             // {{UNIT_OPTIONS:JOIN}} (the Join page, Dec 7 2026) = the same list WITHOUT "Other Agency"
+             const join = skip === 'JOIN', all = skip === 'ALL' || join, list = units.filter(u => all || !skip.split(',').includes(u.code)), both = u => /Army and Air/.test(u.line2);
              const army = u => u.code === 'ARNG'
                ? '<option value="ARNG-PEC">Army National Guard Professional Education Center (PEC)</option><option value="ARNG-TARC">Army National Guard Readiness Center (TARC)</option>'
                : `<option value="${both(u) ? u.code + '-ARMY' : u.code}">${esc(u.line1)} Army National Guard</option>`;
              return `<optgroup label="Air National Guard">${list.filter(both).map(u => `<option value="${u.code}-AIR">${esc(u.line1)} Air National Guard</option>`).join('')}</optgroup>` +
                '<option disabled></option>' +
                `<optgroup label="Army National Guard">${list.filter(u => u.code !== 'ARNG').map(army).join('')}${list.some(u => u.code === 'ARNG') ? army({ code: 'ARNG' }) : ''}</optgroup>` +
-               (all ? '<option disabled></option><optgroup label="Other"><option value="OTHER">Other Agency (Not Listed)</option></optgroup>' : '');
+               (all && !join ? '<option disabled></option><optgroup label="Other"><option value="OTHER">Other Agency (Not Listed)</option></optgroup>' : '');
            })
            .replace(/\{\{DATA:([\w-]+)\}\}/g, (_, n) => `<script type="application/json" id="data-${n}">${fs.readFileSync(path.join(SRC, 'data', n + '.json'), 'utf8').replace(/</g, '\\u003c')}</script>`)
            .replace('{{CONTRACT_LINKS}}', () => JSON.stringify(Object.fromEntries(units.map(u => [u.code, { name: `${u.line1} ${u.line2}`, state: u.line1, href: u.contract, both: /Army and Air/.test(u.line2) }]))))
