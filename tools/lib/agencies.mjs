@@ -3,9 +3,11 @@
 // review/prompts/app-agencies-feeds-prompt.md):
 //   publicAgencies/workSites        { updatedAt, sites: [{ id, agency, name, place, street, building, city, state, zip, phone, lat, lng }] }
 //   publicAgencies/representatives  { updatedAt, reps:  [{ id, name, title, agencies: ["LA-ARMY"…] | ["ALL"], phone, email, order }] }
-//   publicAgencies/cases            { updatedAt, cases: [{ id, unit, type, subject, filed: "YYYY-MM", status: "Ongoing" }] }
-//     (new shape, Dec 1 2026: unit = "Army National Guard" | "Air National Guard", NO state or agency code; filed = month and
-//     year only; only open cases are listed; id is just a key; never a name, case number, grade, position, place or day)
+//   publicAgencies/cases            { updatedAt, cases: [{ id, unit, type, subject, status }] }
+//     (shape of Dec 8 2026: EVERY open case the Local is working on; unit = the agency's full name; type = Grievance, Unfair
+//     Labor Practice, Representation, EEO Complaint, MSPB Appeal, Arbitration…; status = Open, Filed, In Mediation, Hearing,
+//     On Appeal, Ongoing…; ordered by agency then type; NO date (an old copy's "filed" is ignored); id is just a key;
+//     never a name, case number, grade, position, place or day)
 // "agency" = the same codes the site's forms send: "LA-ARMY" / "LA-AIR" for two-branch units, a plain code like "MI",
 // "ARNG-PEC" / "ARNG-TARC". Read at every build (the app triggers a rebuild when it publishes, as it does for news).
 // Missing, unreadable or failed = the site keeps what it has today (units.json reps, facilities.json sites, no cases);
@@ -66,8 +68,7 @@ export async function appAgencies(src, offline, sample, project = 'liuna-local-1
   // cases: shown as the app writes them; a row without a type or subject is dropped (Union App, Dec 1 2026)
   const cases = cs ? (docValue(cs).cases || []).map(c => {
     if (!clean(c.type) || !clean(c.subject)) return null;
-    const filed = String(c.filed || '').slice(0, 7);
-    return { unit: clean(c.unit), type: clean(c.type), subject: clean(c.subject), filed: /^\d{4}-(0[1-9]|1[0-2])$/.test(filed) ? filed : '', status: clean(c.status) || 'Ongoing' };
+    return { unit: clean(c.unit), type: clean(c.type), subject: clean(c.subject), status: clean(c.status) || 'Ongoing' };
   }).filter(Boolean) : null;
 
   return { sites, reps, cases };

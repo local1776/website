@@ -14,19 +14,16 @@
          "stringValue": "c1"
         },
         "unit": {
-         "stringValue": "Army National Guard"
+         "stringValue": "Louisiana Air National Guard"
         },
         "type": {
          "stringValue": "Grievance"
         },
         "subject": {
-         "stringValue": "Discipline"
-        },
-        "filed": {
-         "stringValue": "2026-11"
+         "stringValue": "Overtime Assigned Out of Turn"
         },
         "status": {
-         "stringValue": "Ongoing"
+         "stringValue": "Filed"
         }
        }
       }
@@ -38,19 +35,16 @@
          "stringValue": "c2"
         },
         "unit": {
-         "stringValue": "Air National Guard"
+         "stringValue": "Louisiana Army National Guard"
         },
         "type": {
-         "stringValue": "Unfair Labor Practice"
+         "stringValue": "EEO Complaint"
         },
         "subject": {
-         "stringValue": "Leave and Hours"
-        },
-        "filed": {
-         "stringValue": "2026-11"
+         "stringValue": "Reasonable Accommodation Denied"
         },
         "status": {
-         "stringValue": "Ongoing"
+         "stringValue": "In Mediation"
         }
        }
       }
@@ -62,19 +56,16 @@
          "stringValue": "c3"
         },
         "unit": {
-         "stringValue": "Army National Guard"
+         "stringValue": "Louisiana Army National Guard"
         },
         "type": {
-         "stringValue": "Appeal"
+         "stringValue": "Grievance"
         },
         "subject": {
-         "stringValue": "Safety and Working Conditions"
-        },
-        "filed": {
-         "stringValue": "2026-10"
+         "stringValue": "Annual Leave Denied"
         },
         "status": {
-         "stringValue": "Ongoing"
+         "stringValue": "Open"
         }
        }
       }
@@ -86,19 +77,61 @@
          "stringValue": "c4"
         },
         "unit": {
-         "stringValue": "Air National Guard"
+         "stringValue": "Louisiana Army National Guard"
         },
         "type": {
-         "stringValue": "Grievance"
+         "stringValue": "Representation"
         },
         "subject": {
-         "stringValue": "Pay and Benefits"
-        },
-        "filed": {
-         "stringValue": "2026-09"
+         "stringValue": "Proposed Suspension"
         },
         "status": {
-         "stringValue": "Ongoing"
+         "stringValue": "Open"
+        }
+       }
+      }
+     },
+     {
+      "mapValue": {
+       "fields": {
+        "id": {
+         "stringValue": "c6"
+        },
+        "unit": {
+         "stringValue": "Michigan Army National Guard"
+        },
+        "type": {
+         "stringValue": "Unfair Labor Practice"
+        },
+        "subject": {
+         "stringValue": "Change in Working Conditions Without Notice"
+        },
+        "status": {
+         "stringValue": "Hearing"
+        },
+        "filed": {
+         "stringValue": "2026-11"
+        }
+       }
+      }
+     },
+     {
+      "mapValue": {
+       "fields": {
+        "id": {
+         "stringValue": "c7"
+        },
+        "unit": {
+         "stringValue": "Nevada Army National Guard"
+        },
+        "type": {
+         "stringValue": "MSPB Appeal"
+        },
+        "subject": {
+         "stringValue": "Removal"
+        },
+        "status": {
+         "stringValue": "On Appeal"
         }
        }
       }

@@ -143,7 +143,6 @@
     var data = { kind: kind(), agency: el.agency.value, workSite: st.name, workSiteId: st.id,
       firstName: tv('firstName'), lastName: tv('lastName'), goesBy: tv('goesBy'), email: tv('email'), phone: tv('phone'),
       street: tv('street'), city: tv('city'), state: tv('state'), zip: tv('zip'),
-      stateZip: tv('state') + ' ' + tv('zip'),   // also the old one-field form until the app's new receiver is live (Dec 7 2026); the app says when to drop it
       textOk: el.textOk.checked, terms: true,
       subscriptionId: subId || '', website: el.website.value };
     var fail = function (t) {

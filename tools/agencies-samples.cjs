@@ -24,11 +24,13 @@ save('publicAgencies/representatives', { updatedAt: T, reps: [
   { id: 'r3', name: 'Sample Steward', title: 'Steward', agencies: ['LA-ARMY', 'LA-AIR'], phone: '', email: 'sample.steward@local1776.org', order: 10 },
 ] });
 save('publicAgencies/cases', { updatedAt: T, cases: [
-  // the app's shape from Dec 1 2026: unit without a state, filed = month and year, open cases only
-  { id: 'c1', unit: 'Army National Guard', type: 'Grievance', subject: 'Discipline', filed: '2026-11', status: 'Ongoing' },
-  { id: 'c2', unit: 'Air National Guard', type: 'Unfair Labor Practice', subject: 'Leave and Hours', filed: '2026-11', status: 'Ongoing' },
-  { id: 'c3', unit: 'Army National Guard', type: 'Appeal', subject: 'Safety and Working Conditions', filed: '2026-10', status: 'Ongoing' },
-  { id: 'c4', unit: 'Air National Guard', type: 'Grievance', subject: 'Pay and Benefits', filed: '2026-09', status: 'Ongoing' },
+  // the app's shape from Dec 8 2026: every open case, the agency's full name, no date, ordered by agency then type
+  { id: 'c1', unit: 'Louisiana Air National Guard', type: 'Grievance', subject: 'Overtime Assigned Out of Turn', status: 'Filed' },
+  { id: 'c2', unit: 'Louisiana Army National Guard', type: 'EEO Complaint', subject: 'Reasonable Accommodation Denied', status: 'In Mediation' },
+  { id: 'c3', unit: 'Louisiana Army National Guard', type: 'Grievance', subject: 'Annual Leave Denied', status: 'Open' },
+  { id: 'c4', unit: 'Louisiana Army National Guard', type: 'Representation', subject: 'Proposed Suspension', status: 'Open' },
+  { id: 'c6', unit: 'Michigan Army National Guard', type: 'Unfair Labor Practice', subject: 'Change in Working Conditions Without Notice', status: 'Hearing', filed: '2026-11' },   // an old "filed": ignored
+  { id: 'c7', unit: 'Nevada Army National Guard', type: 'MSPB Appeal', subject: 'Removal', status: 'On Appeal' },
   { id: 'c5', unit: 'Army National Guard', type: 'Grievance', subject: '', filed: '2026-08', status: 'Ongoing' },   // no subject: must not show
 ] });
 console.log('ok — made-up Agencies feeds in site/data/agencies-sample/');

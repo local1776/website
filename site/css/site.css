@@ -1726,17 +1726,20 @@ h2,h3,h4,dt,figcaption{text-wrap:balance}
 @media (max-width:640px){.ct-ah h2{font-size:22px}.rsec-title{font-size:22px}}
 /* short decks split evenly (a story's subtitle, the 404 line); long intros keep "pretty" (balance only works up to ~6 lines) */
 .deck.sub,.deck.g-wide{text-wrap:balance}
-/* Active Cases on a phone: each case is a block — Unit and Type on top, the subject, then Filed and Status (Nov 22 2026) */
-@media (max-width:640px){
+/* Active Cases: agency, type and status never wrap (Dec 8 2026); the subject takes what is left and breaks "pretty" */
+.cases td[data-l="Agency"],.cases td[data-l="Type"],.cases td[data-l="Status"]{white-space:nowrap}
+.cases td[data-l="Subject"]{text-wrap:pretty}
+/* Active Cases up to 900px: each case is a block — the agency, then type and status, then the subject (Dec 8 2026: no Filed) */
+@media (max-width:900px){
   .cases thead{display:none}
   .cases table,.cases tbody,.cases tr,.cases td{display:block}
   .cases tr{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:10px 14px;border-bottom:1px solid var(--rule)}
   .cases tr:last-child{border-bottom:0}
   .cases td{padding:0;border:0}
-  .cases td[data-l="Unit"]{font-weight:700}
-  .cases td[data-l="Type"],.cases td[data-l="Status"]{text-align:right;font-size:12.5px;color:var(--muted);white-space:nowrap}
-  .cases td[data-l="Subject"]{grid-column:1/-1;font-family:var(--serif);font-size:15px}
-  .cases td[data-l="Filed"]{font-size:12.5px;color:var(--muted)}
+  .cases td[data-l="Agency"]{grid-row:1;grid-column:1/-1;font-weight:700;overflow:hidden;text-overflow:ellipsis}
+  .cases td[data-l="Type"]{grid-row:2;grid-column:1;font-size:12.5px;color:var(--muted)}
+  .cases td[data-l="Status"]{grid-row:2;grid-column:2;text-align:right;font-size:12.5px;color:var(--muted)}
+  .cases td[data-l="Subject"]{grid-row:3;grid-column:1/-1;font-family:var(--serif);font-size:15px}
   .cases .empty-row{display:block}
 }
 

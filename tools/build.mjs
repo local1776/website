@@ -459,13 +459,12 @@ function agencyData() {
 }
 // Active Cases table (Agencies): open cases from the Union App, by subject only — never a name (Ben, Nov 20 2026)
 function casesRows() {
-  if (!AGENCIES.casesLive) return '<tr><td colspan="5" class="empty-row">This list will fill in from the Local 1776 case system once it is connected.</td></tr>';
-  if (!AGENCIES.cases.length) return '<tr><td colspan="5" class="empty-row">No open cases right now.</td></tr>';
-  // the unit as the app writes it ("Army National Guard" / "Air National Guard": no state, Ben Dec 1 2026), filed = month and year only, newest first
-  const MON = ['Jan.', 'Feb.', 'March', 'April', 'May', 'June', 'July', 'Aug.', 'Sept.', 'Oct.', 'Nov.', 'Dec.'];
-  const month = ym => ym ? MON[+ym.slice(5, 7) - 1] + ' ' + ym.slice(0, 4) : '';
-  return [...AGENCIES.cases].sort((a, b) => b.filed.localeCompare(a.filed) || a.type.localeCompare(b.type)).map(k =>
-    `<tr><td data-l="Agency">${esc(k.unit)}</td><td data-l="Type">${esc(k.type)}</td><td data-l="Subject">${esc(k.subject)}</td><td data-l="Filed">${esc(month(k.filed))}</td><td data-l="Status">${esc(k.status)}</td></tr>`).join('');
+  if (!AGENCIES.casesLive) return '<tr><td colspan="4" class="empty-row">This list will fill in from the Local 1776 case system once it is connected.</td></tr>';
+  if (!AGENCIES.cases.length) return '<tr><td colspan="4" class="empty-row">No open cases right now.</td></tr>';
+  // every open case the Local is working on, as the app writes it and in its order (by agency, then type: Ben, Dec 8 2026);
+  // no Filed column any more (the app stopped sending a date)
+  return AGENCIES.cases.map(k =>
+    `<tr><td data-l="Agency">${esc(k.unit)}</td><td data-l="Type">${esc(k.type)}</td><td data-l="Subject">${esc(k.subject)}</td><td data-l="Status">${esc(k.status)}</td></tr>`).join('');
 }
 const STATS = { units: units.length, sites: facilities.length, places: units.filter(u => u.code !== 'ARNG').length, cases: AGENCIES.cases.length };   // cases: from the Union App
 
