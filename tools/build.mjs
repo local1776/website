@@ -1117,6 +1117,10 @@ function fill(src) {
   const news = posts.slice(0, 3).map(p => ({ k: p.video ? 'Local 1776 Video' : 'Local 1776 News', u: '/' + p.slug, d: day(new Date(p.date)),
     t: p.video ? (hooks[p.slug.replace(/^video\//, '')] || titleCase(p.title)) : titleCase(p.title) + (p.subtitle ? ': ' + p.subtitle : '') }));
   for (let i = 0; i < 2; i++) for (const { f, items } of FEED_ITEMS) if (items[i]) news.push({ k: f.name, t: items[i].title, u: items[i].link, d: day(easternDay(items[i].date)), ext: 1 });
+  // the first update links to the Active Cases table (Ben, Dec 8 2026); the count is the app's live list at this build, none = no item
+  const nCases = AGENCIES.casesLive ? AGENCIES.cases.length : 0;
+  if (nCases) news.unshift({ k: 'Active Cases', u: '/agencies#cases',
+    t: `Currently, Local 1776 has ${nCases} active ${nCases === 1 ? 'case' : 'cases'}. See the list.` });
   const line = [];
   for (let i = 0; i < Math.max(facts.length, news.length); i++) {
     if (facts[i]) line.push({ k: facts[i].k || 'Know Your Rights', t: facts[i].text, u: facts[i].href });
