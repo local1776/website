@@ -578,9 +578,6 @@ figure.lead img{display:block;width:100%;max-height:560px;object-fit:contain;bor
   .stats.stack .stat{border-left:0;padding:14px 0;border-top:1px solid var(--rule)}
   .stats.stack .stat:first-child{border-top:0}
   .feed li:nth-child(n+4){display:none}
-  .cases thead{display:none}
-  .cases tr{display:block;padding:10px 14px;border-bottom:1px solid var(--rule)}
-  .cases td{display:block;padding:0;border:0}
   .tile b{font-size:24px}
   .site-card{position:static;width:auto;box-shadow:none;border-left:0;border-right:0;border-bottom:0;border-radius:0}
   .zm-title{font-size:19px}
