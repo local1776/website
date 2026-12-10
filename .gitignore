@@ -22,3 +22,5 @@ tools/.resize-list.txt
 
 # The last good news index, rewritten by every build
 site/data/news-cache/
+# The last good Agencies feeds (cases, reps, work sites), rewritten by every online build
+site/data/agencies-cache/
