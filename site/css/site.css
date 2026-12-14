@@ -181,6 +181,22 @@ details.branch .plist{padding:0 14px 6px}
 .cases td{padding:10px 14px;border-bottom:1px solid var(--rule);vertical-align:top}
 .cases tr:last-child td{border-bottom:0}
 .cases .empty-row{color:var(--muted);font-family:var(--serif);font-size:15.5px;padding:18px 14px}
+/* A table inside prose (the app's privacy policy, service providers): the Active Cases look; up to 640px each row stacks */
+.ptable{margin:4px 0 18px;border:1px solid var(--rule);border-radius:6px;overflow:hidden}
+.ptable table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.45}
+.ptable th{text-align:left;font-family:var(--sans);font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:10px 14px;border-bottom:1px solid var(--ink);white-space:nowrap}
+.ptable td{padding:10px 14px;border-bottom:1px solid var(--rule);vertical-align:top}
+.ptable td:first-child{font-weight:700;width:22%}
+.ptable tr:last-child td{border-bottom:0}
+@media (max-width:640px){
+  .ptable thead{display:none}
+  .ptable table,.ptable tbody,.ptable tr,.ptable td{display:block}
+  .ptable tr{padding:10px 14px;border-bottom:1px solid var(--rule)}
+  .ptable tr:last-child{border-bottom:0}
+  .ptable td,.ptable td:first-child{padding:0;border:0;width:auto}
+  .ptable td+td{margin-top:6px}
+  .ptable td+td::before{content:attr(data-l);display:block;font-family:var(--sans);font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+}
 
 /* Contact strip under the menu: white, with a light dark divider below */
 .strip{background:#fff;border-bottom:1px solid rgba(18,18,18,.28)}
@@ -2073,3 +2089,7 @@ buttons (Ben, Nov 28 2026). There the credit lives at the map's top left, clear 
 /* Resources tabs on an upright tablet: the 8th tab (Community, Dec 4 2026) must not push the strip past the edge at 768px;
    same trim as the main menu gets at this width (tighter gaps, a touch smaller letters) */
 @media (max-width:860px){.tabs.rtabs{gap:13px}.tabs.rtabs a{font-size:10.2px}.tabs.rtabs a::after,.tabs.rtabs a[aria-current="true"]{font-size:10.5px}}
+/* A deck of short phrases joined by dots (the app's privacy policy and terms): each phrase stays whole; on phones they stack, no dots */
+.deck.pts .pt{white-space:nowrap}
+.deck.pts .sep{font-style:normal}
+@media (max-width:640px){.deck.pts .pt{display:block}.deck.pts .sep{display:none}}
