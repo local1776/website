@@ -327,3 +327,20 @@ footer{border-top:1px solid var(--ink);margin-top:22px;padding:14px 0;font-size:
 #go:hover{background:#071d3d}
 /* easy to tap on phones and tablets (full check, Nov 24 2026) */
 @media screen and (max-width:1023px),screen and (pointer:coarse){.ack{padding:6px 0;margin-top:1px}}
+/* "What You'll See" beside the headline (Ben, Dec 14 2026): wide screens only, where the headline leaves the right side empty.
+   Thin outline, small square icon tiles (Lucide, ISC), one line each. Not a control: nothing to click. */
+.wys{display:none}
+@media (min-width:1240px){
+  header.top .has-wys{display:grid;grid-template-columns:minmax(0,1fr) 340px;column-gap:48px}
+  header.top .has-wys>.kicker,header.top .has-wys>h1,header.top .has-wys>.deck{grid-column:1}
+  header.top .has-wys>.byline{grid-column:1/-1}
+  .wys{display:block;grid-column:2;grid-row:1/4;align-self:end;margin:0 0 22px;border:1px solid var(--rule);border-radius:6px;padding:14px 16px 6px;background:#fff}
+  .wys-k{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-text);padding-bottom:10px;border-bottom:1px solid var(--navy)}
+  .wys ol{list-style:none;margin:0;padding:0}
+  .wys li{display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--rule)}
+  .wys li:last-child{border-bottom:0}
+  .wys-i{grid-row:1/3;width:40px;height:40px;display:flex;align-items:center;justify-content:center;border:1px solid var(--navy);border-radius:6px;color:var(--navy)}
+  .wys b{font-family:var(--sans);font-size:14px;font-weight:700;color:var(--ink);line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .wys em{font-style:normal;font-family:var(--sans);font-size:12.5px;color:var(--muted);line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+@media print{.wys{display:none!important}}
