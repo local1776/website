@@ -1742,6 +1742,18 @@ h2,h3,h4,dt,figcaption{text-wrap:balance}
 /* Active Cases: agency, type and status never wrap (Dec 8 2026); the subject takes what is left and breaks "pretty" */
 .cases td[data-l="Agency"],.cases td[data-l="Type"],.cases td[data-l="Status"]{white-space:nowrap}
 .cases td[data-l="Subject"]{text-wrap:pretty}
+/* two lists (Dec 14 2026): each under its own heading, the columns of both lined up */
+.active-h{margin:24px 0 8px;white-space:nowrap}
+@media (max-width:640px){.active-h{letter-spacing:.06em}}
+@media (max-width:359px){.active-h{font-size:9.5px;letter-spacing:.02em}}
+.active-h+.cases{margin-top:0}
+@media (min-width:901px){
+  .active-h+.cases table{table-layout:fixed}
+  .active-h+.cases th:nth-child(1){width:34%}
+  .active-h+.cases th:nth-child(2){width:22%}
+  .active-h+.cases th:nth-child(3){width:28%}
+  .active-h+.cases td[data-l="Agency"]{overflow:hidden;text-overflow:ellipsis}
+}
 /* Active Cases up to 900px: each case is a block — the agency, then type and status, then the subject (Dec 8 2026: no Filed) */
 @media (max-width:900px){
   .cases thead{display:none}

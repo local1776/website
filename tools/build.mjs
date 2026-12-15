@@ -457,13 +457,25 @@ function agencyData() {
   return `<script type="application/json" id="agency-data">${JSON.stringify({ units: data }).replace(/</g, '\\u003c')}</script>`;
 }
 // Active Cases table (Agencies): open cases from the Union App, by subject only — never a name (Ben, Nov 20 2026)
-function casesRows() {
-  if (!AGENCIES.casesLive) return '<tr><td colspan="4" class="empty-row">This list will fill in from the Local 1776 case system once it is connected.</td></tr>';
-  if (!AGENCIES.cases.length) return '<tr><td colspan="4" class="empty-row">No open cases right now.</td></tr>';
+// Two lists (Ben, Dec 14 2026): the employees we represent, and the union's own complaints to the FLRA. The case TYPE decides:
+// an unfair labor practice (or anything the app names FLRA) is the union's; every other type is an employee's.
+const isFlra = k => /unfair labor practice|\bULP\b|\bFLRA\b/i.test(k.type);
+function casesHtml() {
+  const table = rows => `<div class="cases">
+      <table>
+        <thead><tr><th>Agency</th><th>Type</th><th>Subject</th><th>Status</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </div>`;
+  const note = t => `<tr><td colspan="4" class="empty-row">${t}</td></tr>`;
+  if (!AGENCIES.casesLive) return table(note('This list will fill in from the Local 1776 case system once it is connected.'));
   // every open case the Local is working on, as the app writes it and in its order (by agency, then type: Ben, Dec 8 2026);
   // no Filed column any more (the app stopped sending a date)
-  return AGENCIES.cases.map(k =>
-    `<tr><td data-l="Agency">${esc(k.unit)}</td><td data-l="Type">${esc(k.type)}</td><td data-l="Subject">${esc(k.subject)}</td><td data-l="Status">${esc(k.status)}</td></tr>`).join('');
+  const row = k => `<tr><td data-l="Agency">${esc(k.unit)}</td><td data-l="Type">${esc(k.type)}</td><td data-l="Subject">${esc(k.subject)}</td><td data-l="Status">${esc(k.status)}</td></tr>`;
+  const group = (name, list) => `<h3 class="rhead active-h">${name} &middot; ${list.length} ${list.length === 1 ? 'Case' : 'Cases'}</h3>
+    ${table(list.length ? list.map(row).join('') : note('No open cases right now.'))}`;
+  return group('Individual Employee Representation', AGENCIES.cases.filter(k => !isFlra(k))) + '\n    ' +
+    group('Union Complaints to the FLRA', AGENCIES.cases.filter(isFlra));
 }
 const STATS = { units: units.length, sites: facilities.length, places: units.filter(u => u.code !== 'ARNG').length, cases: AGENCIES.cases.length };   // cases: from the Union App
 
@@ -1030,7 +1042,7 @@ function fill(src) {
            // {{ACT:icon|Word|class|action}} = a button the page's script handles (Print, Clear, Add...)
            .replace(/\{\{ACT:([^|]+)\|([^|]+)\|([^|]*)\|([^}]+)\}\}/g, (_, icon, word, cls, act) => `<button type="button" class="btn${cls ? ' ' + cls : ''}" data-act="${act}"><span class="ico">${ICON[icon]}</span><span class="lbl">${word}</span></button>`)
            .replace(/\{\{MAP:(mini|full)\}\}/g, (_, k) => usMap(k)).replace(/\{\{UNIT_TABS:([^}]*)\}\}/g, (_, base) => unitTabs(base))
-           .replace('{{REPS}}', repsHtml()).replace('{{CASES}}', () => casesRows()).replace('{{AGENCY_DATA}}', agencyData())
+           .replace('{{REPS}}', repsHtml()).replace('{{CASES}}', () => casesHtml()).replace('{{AGENCY_DATA}}', agencyData())
            .replace(/\{\{STAT:(\w+)\}\}/g, (_, k) => STATS[k])
            .replace(/\{\{ICON:(\w+)\}\}/g, (_, k) => ICON[k] || '')   // an icon from the set above
            .replace(/\{\{PRIVACY:(\w+)\}\}/g, (_, k) => `<div class="privacy"><span class="pico">${ICON.lock}</span><p><strong>Your Privacy:</strong> ${PRIVACY[k]}</p></div>`)
