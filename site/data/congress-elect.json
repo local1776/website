@@ -1,5 +1,5 @@
 {
- "asOf": "2026-11-23",
+ "asOf": "2026-12-14",
  "congress": 120,
  "termBegins": "2027-01-03",
  "statusValues": {
@@ -27,7 +27,11 @@
   "https://www.wfae.org/politics/2026-11-23/foxx-concedes-to-hubbard-after-recount-in-n-c-5th-district-race (NC-5, retrieved 2026-11-23)",
   "https://ncpoliticalnews.com/news/bell-concedes-north-carolina-10th-district-after-recount/ (NC-10, retrieved 2026-11-23)",
   "https://tennesseelookout.com/2026/11/16/desjarlais-concedes-tennessee-4th-congressional-district-to-democrat-victoria-broderick/ (TN-4, retrieved 2026-11-23)",
-  "https://www.mprnews.org/story/2026/11/19/brad-finstad-requests-recount-in-1st-congressional-district-after-loss-to-jake-johnson (MN-1 recount dates, retrieved 2026-11-23)"
+  "https://www.mprnews.org/story/2026/11/19/brad-finstad-requests-recount-in-1st-congressional-district-after-loss-to-jake-johnson (MN-1 recount dates, retrieved 2026-11-23)",
+  "https://www.fox8live.com/2026/12/12/louisiana-runoff-results-firment-miguez-win-mayors-parish-president-decided/ (LA-5 and LA-6, retrieved 2026-12-14)",
+  "https://www.livingstonparishnews.com/stories/miguez-wins-louisianas-6th-congressional-district-race,241442 (LA-6 totals, retrieved 2026-12-14)",
+  "https://www.cbsnews.com/minnesota/news/jake-johnson-democrat-first-congressional-district/ (MN-1 recount result, retrieved 2026-12-14)",
+  "https://www.fox9.com/news/minnesotas-1st-congressional-district-finstad-concedes-paving-way-johnson-victory-dec-8-2026 (MN-1 concession, retrieved 2026-12-14)"
  ],
  "crossCheck": {
   "house": "All 430 Wikipedia-called voting seats outside LA-2 matched Ballotpedia (state pages and/or call timeline) on winner and party: 0 mismatches. LA-2 (Troy Carter, won outright in the Nov 3 primary) matched the Ballotpedia primary result. 92 seats (CA 52, FL 27, NC 13) also matched official state results. Party totals (D 258 / R 173 incl. TN-4 and NC-10 leaders) match Ballotpedia. Delegates AS, DC, GU, MP, VI matched Ballotpedia.",
@@ -1837,22 +1841,22 @@
   {
    "state": "LA",
    "district": 5,
-   "name": null,
-   "party": null,
-   "status": "runoff",
+   "name": "Gabe Firment",
+   "party": "R",
+   "status": "elected",
    "incumbent": false,
    "bioguide": null,
-   "note": "Louisiana general election Dec 12, 2026 (top two from the Nov 3 primary): Patricia \"Pat\" Moore (D) vs. Gabe Firment (R). Seat held by Julia Letlow (R), who won the U.S. Senate race."
+   "note": "Won the Dec 12, 2026 runoff against Pat Moore (D)."
   },
   {
    "state": "LA",
    "district": 6,
-   "name": null,
-   "party": null,
-   "status": "runoff",
+   "name": "Blake Miguez",
+   "party": "R",
+   "status": "elected",
    "incumbent": false,
    "bioguide": null,
-   "note": "Louisiana general election Dec 12, 2026 (top two from the Nov 3 primary): Chauna Banks (D) vs. Blake Miguez (R). Open seat (Cleo Fields, D, ran for state senate); district redrawn in 2026."
+   "note": "Won the Dec 12, 2026 runoff against Chauna Banks (D)."
   },
   {
    "state": "MA",
@@ -2177,12 +2181,12 @@
   {
    "state": "MN",
    "district": 1,
-   "name": null,
-   "party": null,
-   "status": "uncalled",
+   "name": "Jake Johnson",
+   "party": "D",
+   "status": "elected",
    "incumbent": false,
    "bioguide": null,
-   "note": "Recount: Jake Johnson (DFL) leads incumbent Brad Finstad (R) by about 320 votes. Hand recount Nov 30 - Dec 3; the State Canvassing Board certifies it Dec 8, 2026. AP has not called it."
+   "note": "Won by 317 votes after a hand recount; Brad Finstad (R) conceded Dec 8, 2026."
   },
   {
    "state": "MN",
