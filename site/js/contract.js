@@ -13,6 +13,17 @@
   var phone = window.matchMedia('(max-width: 900px)');
   if (phone.matches && toc) toc.open = false;
 
+  // arriving at a section from another page ("/…#s9-3"): the fonts come after the browser has picked its landing spot and make
+  // the page longer, so it stopped short. Settle on the section again once they are in, unless the reader has started to move.
+  var land = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  if (land) {
+    var moved = false, settle = function () { if (!moved && location.hash === '#' + land.id) land.scrollIntoView({ block: 'start', behavior: 'instant' }); };
+    ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(function (n) { window.addEventListener(n, function () { moved = true; }, { once: true, passive: true }); });
+    settle();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(settle);
+    window.addEventListener('load', function () { settle(); setTimeout(settle, 250); });
+  }
+
   var hits = [], now = -1, shown = 0, MAX = 5000;
   function paint() { F.paint(hits, now); }
   var num = function (n) { return n.toLocaleString('en-US') + (n === MAX ? '+' : ''); };
@@ -54,8 +65,14 @@
   // match, then to the next one each time. On a phone the keyboard is put away so the results show.
   function search(back) {
     if (!q.value.trim()) { q.focus(); return; }
-    var v = q.value.trim().replace(/^(section|sec\.?|article|art\.?)\s*/i, '');
-    var m = v.match(/^(\d+)(?:\.(\d+))?$/);
+    var v = q.value.trim().replace(/^(section|sec\.?|article|art\.?|chapter|paragraph)\s*/i, '');
+    var m = v.match(/^(\d+)(?:[.-](\d+))?$/);
+    // the constitutions number their articles in Roman: "IX", "IX 7", "Article IX, Section 7", "9.7"
+    if (!m && document.querySelector('[data-roman]') && (m = v.match(/^([ivxl]+)(?:[\s,.-]+(?:section|sec\.?)?\s*(\d+))?(?:\([a-z0-9-]+\))*$/i))) {
+      var R = { i: 1, v: 5, x: 10, l: 50 }, s = m[1].toLowerCase(), n = 0;
+      for (var i = 0; i < s.length; i++) n += R[s[i + 1]] > R[s[i]] ? -R[s[i]] : R[s[i]];
+      m[1] = n;
+    }
     if (phone.matches || window.matchMedia('(pointer: coarse)').matches) q.blur();
     var el = m && document.getElementById(m[2] ? 's' + m[1] + '-' + m[2] : 'a' + m[1]);
     if (el) { clear(); go(el); return; }

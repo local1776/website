@@ -14,6 +14,7 @@ import { appNews } from './lib/news.mjs';
 import { storyPhotos } from './lib/photos.mjs';
 import { scopeCss, chromeCss } from './lib/scope-css.mjs';
 import { appAgencies, mergeAgencies } from './lib/agencies.mjs';
+import { unionDocs, UNION_DOCS } from './lib/union-docs.mjs';
 import { project as albers, round as rnd } from './lib/albers.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -419,7 +420,7 @@ function usMap(kind) {
   // No work-site dots on the US map (Ben: "chicken pox"). Sites appear on the zoomed street map instead.
   return `<svg class="usmap ${kind}" viewBox="-120 0 1095 610" role="group" aria-label="Map of the United States and Guam. Highlighted places are where Local 1776 represents employees.">${hits}${shapes}${guShape}${full ? '<g class="pins"></g>' : ''}</svg>`;
 }
-const unitTabs = (hrefBase) => `<nav class="tabs unit-tabs" aria-label="Choose a state or unit">${hrefBase ? '' : '<a href="#" data-us aria-current="true">US</a>'}${units.map(u => `<a href="${hrefBase}#${u.code}" data-unit="${u.code}">${u.code}</a>`).join('')}</nav>`;
+const unitTabs = (hrefBase) => `<nav class="tabs unit-tabs" aria-label="Choose a state or unit">${hrefBase ? '' : '<a href="#" data-us aria-current="true">US</a>'}${units.map(u => `<a href="${hrefBase}#${u.code}" data-unit="${u.code}">${u.code}</a>`).join('')}${hrefBase ? '' : ZOOM_NOTE}</nav>`;
 
 // Contact page directory, built from units.json
 // Contact page directory, built from units.json: tabs, one agency shown at a time (Ben, Nov 20 2026 —
@@ -479,6 +480,8 @@ function casesHtml() {
 }
 const STATS = { units: units.length, sites: facilities.length, places: units.filter(u => u.code !== 'ARNG').length, cases: AGENCIES.cases.length };   // cases: from the Union App
 
+// how to zoom a map with the mouse wheel (Ben, Dec 15 2026): shown on computers once a state is open; header.js says the Mac's key
+const ZOOM_NOTE = '<span class="zm-note">To zoom, hold <span data-ctrl>Ctrl</span> and scroll.</span>';
 // ---------- Legislation page: members of Congress + the Armed Services committees (Ben, Nov 20 2026) ----------
 // The map, the address finder and the state panels run in /js/congress.js from /congress/members.json (written below) and
 // /congress/districts/<ST>.json (tools/make-congress-map.mjs). The committee rosters are plain HTML so they read without JS.
@@ -541,7 +544,7 @@ function congressHtml() {
           <div class="zm-ctl cg-zoom" hidden>${button('#', 'plus', 'Zoom In', 'alt sm icon cg-zin')}${button('#', 'minus', 'Zoom Out', 'alt sm icon cg-zout')}</div>
           <div class="cg-tip" hidden></div>
         </div>
-        <div class="cg-nav"><button type="button" class="cg-tile us" data-st="US" aria-pressed="true">US</button>${tiles}</div>
+        <div class="cg-nav"><button type="button" class="cg-tile us" data-st="US" aria-pressed="true">US</button>${tiles}${ZOOM_NOTE}</div>
       </div>
       <aside class="cg-panel" aria-live="polite"><p class="cg-hint">Choose a state on the map, or enter your address above, to see your two senators and your representative.</p></aside>
     </div>
@@ -791,6 +794,13 @@ const termSource = t => { for (const [re, href] of TERM_SOURCES) { const m = t.m
 // complaints, and the contract is still in effect). Wording approved by Ben, Nov 21 2026.
 const CONTRACT_STATUS = 'In March 2025, an executive order tried to end collective bargaining for most Defense Department employees. Local 1776 has active complaints challenging it, and they are still being decided. This contract remains in effect, and Local 1776 enforces it.';
 const ARNG_TARC = 'Employees at the Herbert R. Temple, Jr. Army National Guard Readiness Center (TARC) are also represented by Local 1776. Their agreement was awaiting approval in March 2025.';
+// the pieces every searchable document page shares (contracts, constitutions, the manual)
+const CT_RES = nSec => `<span class="ct-res"><span class="rcount" aria-live="polite">${nSec} sections</span><span class="ct-nav" hidden><button type="button" data-step="-1" aria-label="Previous match" title="Previous">${ICON.upc}</button><button type="button" data-step="1" aria-label="Next match" title="Next">${ICON.down}</button><button type="button" data-step="x" aria-label="Clear search" title="Clear">${ICON.close}</button></span></span>`;
+const CT_STRIP = `<div class="ct-strip" hidden><span class="ct-sq"></span><span class="ct-sc" aria-hidden="true"></span><span class="ct-nav" hidden><button type="button" data-step="-1" aria-label="Previous match" title="Previous">${ICON.upc}</button><button type="button" data-step="1" aria-label="Next match" title="Next">${ICON.down}</button><button type="button" data-step="x" aria-label="Clear search" title="Clear">${ICON.close}</button></span></div>`;
+const CT_END = `<button type="button" class="btn icon to-top" data-top title="Back to Top" hidden><span class="ico">${ICON.up}</span><span class="lbl">Back to Top</span></button>
+<script src="/js/terms.js" defer></script>
+<script src="/js/contract.js" defer></script>
+<script src="/js/refs.js" defer></script>`;
 function contractPage(u) {
   const f = path.join(SRC, 'data', 'contracts', u.code + '.json');
   if (!fs.existsSync(f)) return null;
@@ -840,13 +850,13 @@ function contractPage(u) {
 </header>
 <div class="wrap split ct-split">
   <aside class="ct-side" aria-label="Contents and search">
-    <div class="ct-find"><label for="cq">Search This Contract</label><input id="cq" type="search" placeholder="Word, &ldquo;Phrase&rdquo; or Section" autocomplete="off" enterkeyhint="search"><button type="button" class="btn" data-find><span class="ico">${ICON.search}</span><span class="lbl">Search</span></button><span class="ct-res"><span class="rcount" aria-live="polite">${nSec} sections</span><span class="ct-nav" hidden><button type="button" data-step="-1" aria-label="Previous match" title="Previous">${ICON.upc}</button><button type="button" data-step="1" aria-label="Next match" title="Next">${ICON.down}</button><button type="button" data-step="x" aria-label="Clear search" title="Clear">${ICON.close}</button></span></span></div>
+    <div class="ct-find"><label for="cq">Search This Contract</label><input id="cq" type="search" placeholder="Word, &ldquo;Phrase&rdquo; or Section" autocomplete="off" enterkeyhint="search"><button type="button" class="btn" data-find><span class="ico">${ICON.search}</span><span class="lbl">Search</span></button>${CT_RES(nSec)}</div>
     <details class="ct-toc" open><summary>Contents</summary>
       <ol>${c.preamble.length ? '<li><a href="#preamble"><span>&ndash;</span><em>Preamble</em></a></li>' : ''}${c.articles.map(a => `<li><a href="#a${a.n}" title="${esc(tc(a.title))}"><span>${a.n}</span><em>${phrases(tc(a.title))}</em></a></li>`).join('')}</ol>
     </details>
   </aside>
   <div class="ct-main">
-    <div class="ct-strip" hidden><span class="ct-sq"></span><span class="ct-sc" aria-hidden="true"></span><span class="ct-nav" hidden><button type="button" data-step="-1" aria-label="Previous match" title="Previous">${ICON.upc}</button><button type="button" data-step="1" aria-label="Next match" title="Next">${ICON.down}</button><button type="button" data-step="x" aria-label="Clear search" title="Clear">${ICON.close}</button></span></div>
+    ${CT_STRIP}
     <p class="ct-none" hidden>Nothing in this contract matches. Try a shorter word, or take off the quotation marks.</p>${c.preamble.length ? `
     <section class="ct-art" id="preamble"><div class="ct-ah"><h2>Preamble</h2></div><div class="ct-sec ct-pre">${c.preamble.map(p => para(p)).join('')}</div></section>` : ''}${c.articles.map(a => `
     <section class="ct-art" id="a${a.n}">
@@ -860,9 +870,7 @@ function contractPage(u) {
     <p class="g-help">A question about your rights under this contract? <a href="/assistance-request-portal">Ask Local 1776 for help</a>.</p>
   </div>
 </div>
-<button type="button" class="btn icon to-top" data-top title="Back to Top" hidden><span class="ico">${ICON.up}</span><span class="lbl">Back to Top</span></button>
-<script src="/js/terms.js" defer></script>
-<script src="/js/contract.js" defer></script>`;
+${CT_END}`;
   return { meta: { title: `${name} Contract`, nav: 'agencies', description: `The full text of the collective bargaining agreement between the ${party} and LIUNA Local 1776, with the signed PDF.` }, html, slug: c.slug };
 }
 
@@ -911,7 +919,7 @@ posts = [...posts, ...videoList.map(v => {
 const NEWS = await appNews(SRC, OFFLINE, process.argv.includes('--news-sample'), CONFIG.firebaseProject);
 // the app pages (site/apps/: Reform, AGR Calculator)
 const APPS = fs.existsSync(path.join(SRC, 'apps')) ? fs.readdirSync(path.join(SRC, 'apps')).filter(f => f.endsWith('.html')).map(f => f.replace(/.html$/, '')) : [];
-const taken = new Set([...posts.map(p => p.slug), ...APPS, ...fs.readdirSync(path.join(SRC, 'pages')).map(f => f.replace(/\.html$/, '')), ...Object.keys(REDIRECTS), ...units.map(u => (u.contract || '').replace(/^\//, ''))]);
+const taken = new Set([...posts.map(p => p.slug), ...APPS, ...fs.readdirSync(path.join(SRC, 'pages')).map(f => f.replace(/\.html$/, '')), ...Object.keys(REDIRECTS), ...units.map(u => (u.contract || '').replace(/^\//, '')), ...UNION_DOCS.map(d => d.slug)]);
 for (const s of NEWS.stories) {
   if (taken.has(s.slug)) { console.warn(`news: "${s.slug}" is already an address on the site — that story was skipped`); continue; }
   posts.push(s); taken.add(s.slug);
@@ -1025,6 +1033,12 @@ for (const u of units) {
   fs.writeFileSync(path.join(OUT, p.slug + '.html'), layout(p.meta, fill(p.html)));
   contractSlugs.push(p.slug); count++;
 }
+// the LIUNA constitutions and the Operating Manual (Ben, Dec 15 2026), same look as the contracts
+const unionPages = unionDocs(SRC, { esc, button, ICON, lawLinks, phrases });
+for (const p of unionPages) {
+  fs.writeFileSync(path.join(OUT, p.slug + '.html'), layout(p.meta, p.html.replace('{{CT_RES}}', CT_RES(p.sections)).replace('{{CT_STRIP}}', CT_STRIP) + '\n' + CT_END));
+  contractSlugs.push(p.slug); count++;
+}
 // every address already taken on the site, for the Union App's news module (it must not publish a story over one)
 fs.mkdirSync(path.join(OUT, 'data'), { recursive: true });
 fs.writeFileSync(path.join(OUT, 'data', 'slugs.json'), JSON.stringify({ reserved: ['video', 'files', 'img', 'css', 'js', 'map', 'congress', 'data'], pages: fs.readdirSync(path.join(SRC, 'pages')).filter(x => x.endsWith('.html')).map(x => x.replace(/.html$/, '')).concat(APPS, Object.keys(REDIRECTS), contractSlugs), stories: posts.map(p => p.slug) }));
@@ -1070,7 +1084,7 @@ function fill(src) {
 // ---------- site search + the header's rotating line (Ben, Nov 22 2026) ----------
 // /data/search.json: every page, news story, contract article and section, and Resources document, read by /js/header.js
 // in the visitor's browser (no outside search service; nothing typed leaves the device). Fields: k = kind (p page,
-// c contract, r resource, n news), t title, u address, c context line, d description, h headings, x text (shortened), dt date.
+// c contract, u union document, r resource, n news), t title, u address, c context line, d description, h headings, x text (shortened), dt date.
 {
   const unent = s => s.replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&rsquo;|&lsquo;|&#39;/g, "'").replace(/&ldquo;|&rdquo;|&quot;/g, '"')
     .replace(/&mdash;/g, '—').replace(/&ndash;/g, '–').replace(/&middot;/g, '·').replace(/&sect;/g, '§').replace(/&rsaquo;/g, '').replace(/&[a-z]+;|&#\d+;/g, ' ');
@@ -1092,6 +1106,8 @@ function fill(src) {
     const heads = [...main.matchAll(/<h[1-3][^>]*>([\s\S]*?)<\/h[1-3]>/g)].map(m => strip(m[1])).filter(Boolean);
     const post = postBy.get(slug);
     const unit = unitOfContract[slug];
+    const doc = unionPages.find(p => p.slug === slug);
+    if (doc) { out.push(...doc.find); continue; }
     if (unit) {
       const name = unit.code === 'ARNG' ? 'PEC and TARC Contract' : `${unit.line1} Contract`;
       out.push({ k: 'c', t: name, u, c: unit.code === 'ARNG' ? 'Army National Guard (PEC and TARC)' : `${unit.line1} ${unit.line2}`, d, h: '', x: '' });
@@ -1110,7 +1126,7 @@ function fill(src) {
   }
   // every document and link on the Resources page
   const walk = (list, ctx) => (list || []).forEach(it => {
-    if (it.label && it.href) out.push({ k: 'r', t: it.label, u: it.href, c: ctx, d: it.sub || '', h: '', x: '' });
+    if (it.label && it.href && !unionPages.some(p => it.href === '/' + p.slug)) out.push({ k: 'r', t: it.label, u: it.href, c: ctx, d: it.sub || '', h: '', x: '' });
     if (it.items) walk(it.items, it.title ? `${ctx} · ${it.title}` : ctx);
   });
   for (const s of JSON.parse(fs.readFileSync(path.join(SRC, 'data', 'resources.json'), 'utf8'))) for (const g of s.groups || []) walk(g.items, `${s.title} · ${g.title}`);

@@ -16,6 +16,8 @@
   // opens in our own reader (/document), which keeps the header, the menu and a Back button. In a browser nothing changes.
   var asApp = navigator.standalone === true || !!(window.matchMedia && ['standalone', 'fullscreen', 'minimal-ui'].some(function (m) { return matchMedia('(display-mode: ' + m + ')').matches; }));
   window.L1776_AS_APP = asApp;
+  // the maps' "To zoom, hold Ctrl and scroll" names the Mac's key on a Mac
+  if (/Mac/.test(navigator.platform)) [].forEach.call(document.querySelectorAll('[data-ctrl]'), function (e) { e.textContent = '\u2318'; });
   if (asApp) document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href]');
     if (!a || a.origin !== location.origin || !/\.pdf$/i.test(a.pathname)) return;
@@ -130,7 +132,7 @@
     phone: ['contact', 'phone'], email: ['contact', 'email'], contact: ['contact'], news: ['news'], video: ['video'], videos: ['video'],
     retirement: ['retirement', 'fers'], benefits: ['benefits'], dental: ['dental'], insurance: ['insurance', 'benefits']
   };
-  var LABEL = { p: 'Pages', c: 'Contracts', r: 'Resources', n: 'News' };
+  var LABEL = { p: 'Pages', c: 'Contracts', u: 'Union Documents', r: 'Resources', n: 'News' };
 
   function load() {
     if (!loading) loading = fetch('/data/search.json').then(function (r) { return r.json(); }).then(function (d) {
@@ -186,7 +188,7 @@
       }
       if (need && matched < groups.length) return 0;
       if (groups.length > 1 && o.T.indexOf(phrase) >= 0) total += 10;    // the whole phrase in the title
-      if (o.e.k === 'p') total += 2; else if (o.e.k === 'n' || o.e.k === 'c') total -= 1;   // a page first, then contract text and news
+      if (o.e.k === 'p') total += 2; else if (o.e.k === 'n' || o.e.k === 'c' || o.e.k === 'u') total -= 1;   // a page first, then contract text and news
       return total;
     };
     var run = function (need) { return IDX.map(function (o) { return { o: o, s: score(o, need) }; }).filter(function (r) { return r.s > 0; }); };
