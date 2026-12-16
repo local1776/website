@@ -1,0 +1,3155 @@
+{
+ "AK": {
+  "name": "Alaska",
+  "year": 2026,
+  "brackets": {
+   "single": [],
+   "married": []
+  },
+  "ded": {
+   "single": 0,
+   "married": 0
+  },
+  "credit": {
+   "single": 0,
+   "married": 0
+  },
+  "dedPhase": null,
+  "recapture": null,
+  "agrExempt": true,
+  "drillExempt": true,
+  "atExempt": true,
+  "agrCap": null,
+  "drillAtCap": null,
+  "civTechExempt": true,
+  "src": "https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/",
+  "confidence": "secondary"
+ },
+ "AL": {
+  "name": "Alabama",
+  "year": 2026,
+  "brackets": {
+   "single": [
+    [
+     0.02,
+     0
+    ],
+    [
+     0.04,
+     500
+    ],
+    [
+     0.05,
+     3000
+    ],
+    [
+     0.045,
+     12100
+    ],
+    [
+     0.044,
+     24500
+    ],
+    [
+     0.040175,
+     28680
+    ],
+    [
+     0.035175,
+     62500
+    ],
+    [
+     0.034175,
+     117800
+    ],
+    [
+     0.038,
+     180500
+    ],
+    [
+     0.034,
+     213875
+    ]
+   ],
+   "married": [
+    [
+     0.02,
+     0
+    ],
+    [
+     0.04,
+     1000
+    ],
+    [
+     0.05,
+     6000
+    ],
+    [
+     0.045,
+     24200
+    ],
+    [
+     0.044,
+     49000
+    ],
+    [
+     0.040175,
+     57359
+    ],
+    [
+     0.035175,
+     125000
+    ],
+    [
+     0.039,
+     176500
+    ],
+    [
+     0.038,
+     235600
+    ]
+   ]
+  },
+  "ded": {
+   "single": 4000,
+   "married": 8000
+  },
+  "credit": {
+   "single": 0,
+   "married": 0
+  },
+  "dedPhase": null,
+  "recapture": "Brackets are effective rates: the 2/4/5% table with two Alabama deductions built in: all federal income tax, and Social Security and Medicare tax when it beats the standard deduction (Schedule A). Worth about $620 at $75,000 single. Some cities add 1-2%.",
+  "agrExempt": false,
+  "drillExempt": false,
+  "atExempt": false,
+  "agrCap": null,
+  "drillAtCap": null,
+  "civTechExempt": false,
+  "src": "https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/ ; https://revenue.alabama.gov/wp-content/uploads/2025/01/24f40schabdc_blk.pdf ; https://myarmybenefits.us.army.mil/Benefit-Library/State/Territory-Benefits/Alabama",
+  "confidence": "secondary",
+  "statutory": {
+   "single": [
+    [
+     0.02,
+     0
+    ],
+    [
+     0.04,
+     500
+    ],
+    [
+     0.05,
+     3000
+    ]
+   ],
+   "married": [
+    [
+     0.02,
+     0
+    ],
+    [
+     0.04,
+     1000
+    ],
+    [
+     0.05,
+     6000
+    ]
+   ]
+  }
+ },
+ "AR": {
+  "name": "Arkansas",
+  "year": 2026,
+  "brackets": {
+   "single": [
+    [
+     0,
+     0
+    ],
+    [
+     0.02,
+     5600
+    ],
+    [
+     0.03,
+     11200
+    ],
+    [
+     0.034,
+     16000
+    ],
+    [
+     0.037,
+     26400
+    ],
+    [
+     0.136069,
+     94700
+    ],
+    [
+     0.037,
+     97600
+    ]
+   ],
+   "married": [
+    [
+     0,
+     0
+    ],
+    [
+     0.02,
+     5600
+    ],
+    [
+     0.03,
+     11200
+    ],
+    [
+     0.034,
+     16000
+    ],
+    [
+     0.037,
+     26400
+    ],
+    [
+     0.136069,
+     94700
+    ],
+    [
+     0.037,
+     97600
+    ]
+   ]
+  },
+  "ded": {
+   "single": 2470,
+   "married": 4940
+  },
+  "credit": {
+   "single": 29,
+   "married": 58
+  },
+  "dedPhase": null,
+  "recapture": "Two tables: above $94,700 of net income the low-rate steps are lost, phased in to $97,600 (about $287). The steep 13.6% bracket here is that phase-in.",
+  "agrExempt": true,
+  "drillExempt": true,
+  "atExempt": true,
+  "agrCap": null,
+  "drillAtCap": null,
+  "civTechExempt": false,
+  "src": "https://www.arkleg.state.ar.us/Home/FTPDocument?path=%2FACTS%2F2026S1%2FPublic%2FACT1.pdf ; https://help.nfc.usda.gov/bulletins/2026/1781190112.htm ; 2025 AR1000F instructions p.8 (Act 1408 of 2013)",
+  "confidence": "confirmed",
+  "statutory": {
+   "netIncomeTo94700": [
+    [
+     0,
+     0
+    ],
+    [
+     0.02,
+     5600
+    ],
+    [
+     0.03,
+     11200
+    ],
+    [
+     0.034,
+     16000
+    ],
+    [
+     0.037,
+     26400
+    ]
+   ],
+   "netIncomeOver97600": [
+    [
+     0.02,
+     0
+    ],
+    [
+     0.037,
+     4700
+    ]
+   ]
+  }
+ },
+ "AZ": {
+  "name": "Arizona",
+  "year": 2026,
+  "brackets": {
+   "single": [
+    [
+     0.025,
+     0
+    ]
+   ],
+   "married": [
+    [
+     0.025,
+     0
+    ]
+   ]
+  },
+  "ded": {
+   "single": 16100,
+   "married": 32200
+  },
+  "credit": {
+   "single": 0,
+   "married": 0
+  },
+  "dedPhase": null,
+  "recapture": "2026 law (HB 4168) set the state deduction at $15,750/$31,500 for 2025 and indexes it like the federal one; $16,100/$32,200 is that indexed figure, not yet seen on an ADOR form.",
+  "agrExempt": true,
+  "drillExempt": true,
+  "atExempt": true,
+  "agrCap": null,
+  "drillAtCap": null,
+  "civTechExempt": false,
+  "src": "https://www.azleg.gov/legtext/57leg/2R/laws/0140.htm ; https://www.azdor.gov/sites/default/files/2023-03/RULINGS_INDV_2012_itr12-2.pdf",
+  "confidence": "secondary"
+ },
+ "CA": {
+  "name": "California",
+  "year": 2026,
+  "brackets": {
+   "single": [
+    [
+     0.01,
+     0
+    ],
+    [
+     0.02,
+     11456
+    ],
+    [
+     0.04,
+     27157
+    ],
+    [
+     0.06,
+     42861
+    ],
+    [
+     0.08,
+     59498
+    ],
+    [
+     0.093,
+     75197
+    ],
+    [
+     0.103,
+     384109
+    ],
+    [
+     0.113,
+     460927
+    ],
+    [
+     0.123,
+     768213
+    ]
+   ],
+   "married": [
+    [
+     0.01,
+     0
+    ],
+    [
+     0.02,
+     22912
+    ],
+    [
+     0.04,
+     54314
+    ],
+    [
+     0.06,
+     85722
+    ],
+    [
+     0.08,
+     118996
+    ],
+    [
+     0.093,
+     150394
+    ],
+    [
+     0.103,
+     768218
+    ],
+    [
+     0.113,
+     921854
+    ],
+    [
+     0.123,
+     1536426
+    ]
+   ]
+  },
+  "ded": {
+   "single": 5900,
+   "married": 11800
+  },
+  "credit": {
+   "single": 158,
+   "married": 316
+  },
+  "dedPhase": null,
+  "recapture": null,
+  "agrExempt": false,
+  "drillExempt": false,
+  "atExempt": false,
+  "agrCap": null,
+  "drillAtCap": null,
+  "civTechExempt": false,
+  "src": "https://www.ftb.ca.gov/forms/2026/2026-540-tax-rate-schedules.pdf ; https://www.ftb.ca.gov/about-ftb/newsroom/tax-news/2026/10.html ; https://www.ftb.ca.gov/forms/2025/2025-1032-publication.pdf",
+  "confidence": "confirmed"
+ },
+ "CO": {
+  "name": "Colorado",
+  "year": 2026,
+  "brackets": {
+   "single": [
+    [
+     0.044,
+     0
+    ]
+   ],
+   "married": [
+    [
+     0.044,
+     0
+    ]
+   ]
+  },
+  "ded": {
+   "single": 16100,
+   "married": 32200
+  },
+  "credit": {
+   "single": 0,
+   "married": 0
+  },
+  "dedPhase": null,
+  "recapture": "Graduated brackets begin in 2027.",
+  "agrExempt": false,
+  "drillExempt": false,
+  "atExempt": false,
+  "agrCap": null,
+  "drillAtCap": null,
+  "civTechExempt": false,
+  "src": "https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/ ; https://myarmybenefits.us.army.mil/Benefit-Library/State/Territory-Benefits/Colorado",
+  "confidence": "secondary"
+ },
+ "CT": {
+  "name": "Connecticut",
+  "year": 2026,
+  "brackets": {
+   "single": [
+    [
+     0.013425,
+     0
+    ],
+    [
+     0.081,
+     30000
+    ],
+    [
+     0.0405,
+     44500
+    ],
+    [
+     0.0495,
+     50000
+    ],
+    [
+     0.054,
+     54000
+    ],
+    [
+     0.117333,
+     60000
+    ],
+    [
+     0.06,
+     64500
+    ],
+    [
+     0.065,
+     100000
+    ],
+    [
+     0.07,
+     102500
+    ],
+    [
+     0.065,
+     104000
+    ],
+    [
+     0.06,
+     152500
+    ],
+    [
+     0.065,
+     200000
+    ]
+   ],
+   "married": [
+    [
+     0.011297,
+     0
+    ],
+    [
+     0.081,
+     48000
+    ],
+    [
+     0.0405,
+     71500
+    ],
+    [
+     0.127389,
+     96000
+    ],
+    [
+     0.141278,
+     98000
+    ],
+    [
+     0.154333,
+     100000
+    ],
+    [
+     0.065,
+     100500
+    ],
+    [
+     0.055,
+     148000
+    ],
+    [
+     0.06,
+     200000
+    ],
+    [
+     0.065,
+     205000
+    ]
+   ]
+  },
+  "ded": {
+   "single": 0,
+   "married": 0
+  },
+  "credit": {
+   "single": 0,
+   "married": 0
+  },
+  "dedPhase": null,
+  "recapture": "Brackets are effective rates fitted to the 2025 CT-1040 TCS: exemption phase-out, 2% rate phase-out, recapture and the personal credit are all built in, so ded = 0. Good within about $30 for wages of $45,000 to $200,000; not valid below that. 2026 schedule not seen; the 2026 indexing bill (HB 5444) shows no sign of passing.",
+  "agrExempt": false,
+  "drillExempt": false,
+  "atExempt": false,
+  "agrCap": null,
+  "drillAtCap": null,
+  "civTechExempt": false,
+  "src": "https://portal.ct.gov/-/media/drs/forms/2025/income/ct-1040-tcs_1225.pdf ; https://myarmybenefits.us.army.mil/Benefit-Library/State/Territory-Benefits/Connecticut",
+  "confidence": "secondary",
+  "statutory": {
+   "single": [
+    [
+     0.02,
+     0
+    ],
+    [
+     0.045,
+     10000
+    ],
+    [
+     0.055,
+     50000
+    ],
+    [
+     0.06,
+     100000
+    ],
+    [
+     0.065,
+     200000
+    ]
+   ],
+   "married": [
+    [
+     0.02,
+     0
+    ],
+    [
+     0.045,
+     20000
+    ],
+    [
+     0.055,
+     100000
+    ],
+    [
+     0.06,
+     200000
+    ]
+   ]
+  }
+ },
+ "DC": {
+  "name": "District of Columbia",
+  "year": 2026,
+  "brackets": {
+   "single": [
+    [
+     0.04,
+     0
+    ],
+    [
+     0.06,
+     10000
+    ],
+    [
+     0.065,
+     40000
+    ],
+    [
+     0.085,
+     60000
+    ],
+    [
+     0.0925,
+     250000
+    ]
+   ],
+   "married": [
+    [
+     0.04,
+     0
+    ],
+    [
+     0.06,
+     10000
+    ],
+    [
+     0.065,
+     40000
+    ],
+    [
+     0.085,
+     60000
+    ],
+    [
+     0.0925,
+     250000
+    ]
+   ]
+  },
+  "ded": {
+   "single": 15000,
+   "married": 30000
+  },
+  "credit": {
+   "single": 0,
+   "married": 0
+  },
+  "dedPhase": null,
+  "recapture": "Married couples with two incomes may use separate columns and pay less.",
+  "agrExempt": false,
+  "drillExempt": false,
+  "atExempt": false,
+  "agrCap": null,
+  "drillAtCap": null,
+  "civTechExempt": false,
+  "src": "https://otr.cfo.dc.gov/release/notice-oct-1-2026-tax-changes ; https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/ ; https://myarmybenefits.us.army.mil/Benefit-Library/State/Territory-Benefits/District-of-Columbia",
+  "confidence": "secondary"
+ },
+ "DE": {
+  "name": "Delaware",
+  "year": 2026,
+  "brackets": {
+   "single": [
+    [
+     0,
+     0
+    ],
+    [
+     0.022,
+     2000
+    ],
+    [
+     0.039,
+     5000
+    ],
+    [
+     0.048,
+     10000
+    ],
+    [
+     0.052,
+     20000
+    ],
+    [
+     0.0555,
+     25000
+    ],
+    [
+     0.066,
+     60000
+    ]
+   ],
+   "married": [
+    [
+     0,
+     0
+    ],
+    [
+     0.022,
+     2000
+    ],
+    [
+     0.039,
+     5000
+    ],
+    [
+     0.048,
+     10000
+    ],
+    [
+     0.052,
+     20000
+    ],
+    [
+     0.0555,
+     25000
+    ],
+    [
+     0.066,
+     60000
+    ]
+   ]
+  },
+  "ded": {
+   "single": 3250,
+   "married": 6500
+  },
+  "credit": {
+   "single": 110,
+   "married": 220
+  },
+  "dedPhase": null,
+  "recapture": "Wilmington adds 1.25%.",
+  "agrExempt": false,
+  "drillExempt": false,
+  "atExempt": false,
+  "agrCap": null,
+  "drillAtCap": null,
+  "civTechExempt": false,
+  "src": "https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/ ; https://myarmybenefits.us.army.mil/Benefit-Library/State/Territory-Benefits/Delaware",
+  "confidence": "secondary"
+ },
+ "FL": {
+  "name": "Florida",
+  "year": 2026,
+  "brackets": {
+   "single": [],
+   "married": []
+  },
+  "ded": {
+   "single": 0,
+   "married": 0
+  },
+  "credit": {
+   "single": 0,
+   "married": 0
+  },
+  "dedPhase": null,
+  "recapture": null,
+  "agrExempt": true,
+  "drillExempt": true,
+  "atExempt": true,
+  "agrCap": null,
+  "drillAtCap": null,
+  "civTechExempt": true,
+  "src": "https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/",
+  "confidence": "secondary"
+ },
+ "GA": {
+  "name": "Georgia",
+  "year": 2026,
+  "brackets": {
+   "single": [
+    [
+     0.0499,
+     0
+    ]
+   ],
+   "married": [
+    [
+     0.0499,
+     0
+    ]
+   ]
+  },
+  "ded": {
+   "single": 15000,
+   "married": 30000
+  },
+  "credit": {
+   "single": 0,
+   "married": 0
+  },
+  "dedPhase": null,
+  "recapture": null,
+  "agrExempt": false,
+  "drillExempt": false,
+  "atExempt": false,
+  "agrCap": null,
+  "drillAtCap": null,
+  "civTechExempt": false,
+  "src": "https://dor.georgia.gov/taxes/important-tax-updates ; https://myarmybenefits.us.army.mil/Benefit-Library/State/Territory-Benefits/Georgia",
+  "confidence": "secondary"
+ },
+ "HI": {
+  "name": "Hawaii",
+  "year": 2026,
+  "brackets": {
+   "single": [
+    [
+     0.014,
+     0
+    ],
+    [
+     0.032,
+     9600
+    ],
+    [
+     0.055,
+     14400
+    ],
+    [
+     0.064,
+     19200
+    ],
+    [
+     0.068,
+     24000
+    ],
+    [
+     0.072,
+     36000
+    ],
+    [
+     0.076,
+     48000
+    ],
+    [
+     0.079,
+     125000
+    ],
+    [
+     0.0825,
+     175000
+    ],
+    [
+     0.09,
+     225000
+    ]
+   ],
+   "married": [
+    [
+     0.014,
+     0
+    ],
+    [
+     0.032,
+     19200
+    ],
+    [
+     0.055,
+     28800
+    ],
+    [
+     0.064,
+     38400
+    ],
+    [
+     0.068,
+     48000
+    ],
+    [
+     0.072,
+     72000
+    ],
+    [
+     0.076,
+     96000
+    ],
+    [
+     0.079,
+     250000
+    ]
+   ]
+  },
+  "ded": {
+   "single": 9144,
+   "married": 18288
+  },
+  "credit": {
+   "single": 0,
+   "married": 0
+  },
+  "dedPhase": null,
+  "recapture": "The $8,636 reserve/Guard exclusion is the 2025 figure; 2026 not published. It covers pay \"for performance of duty\" in the Hawaii National Guard; AGR is not named.",
+  "agrExempt": false,
+  "drillExempt": false,
+  "atExempt": false,
+  "agrCap": 8636,
+  "drillAtCap": 8636,
+  "civTechExempt": false,
+  "src": "https://files.hawaii.gov/tax/news/announce/ann24-03.pdf ; https://files.hawaii.gov/tax/forms/2025/n11ins.pdf",
+  "confidence": "secondary"
+ },
+ "IA": {
+  "name": "Iowa",
+  "year": 2026,
+  "brackets": {
+   "single": [
+    [
+     0.038,
+     0
+    ]
+   ],
+   "married": [
+    [
+     0.038,
+     0
+    ]
+   ]
+  },
+  "ded": {
+   "single": 16100,
+   "married": 32200
+  },
+  "credit": {
+   "single": 40,
+   "married": 80
+  },
+  "dedPhase": null,
+  "recapture": "Title 10 orders are exempt; Title 32 AGR, drill and annual training are not. Many school districts add a surtax of up to 20% of the state tax.",
+  "agrExempt": false,
+  "drillExempt": false,
+  "atExempt": false,
+  "agrCap": null,
+  "drillAtCap": null,
+  "civTechExempt": false,
+  "src": "https://www.law.cornell.edu/regulations/iowa/Iowa-Admin-Code-r-701-302-76 ; https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/",
+  "confidence": "confirmed"
+ },
+ "ID": {
+  "name": "Idaho",
+  "year": 2026,
+  "brackets": {
+   "single": [
+    [
+     0,
+     0
+    ],
+    [
+     0.053,
+     4811
+    ]
+   ],
+   "married": [
+    [
+     0,
+     0
+    ],
+    [
+     0.053,
+     9622
+    ]
+   ]
+  },
+  "ded": {
+   "single": 16100,
+   "married": 32200
+  },
+  "credit": {
+   "single": 155,
+   "married": 310
+  },
+  "dedPhase": null,
+  "recapture": "Zero-rate bracket is the 2025 width (2026 not posted; effect under $10). Credit = the grocery credit every resident gets ($155 a person).",
+  "agrExempt": false,
+  "drillExempt": false,
+  "atExempt": false,
+  "agrCap": null,
+  "drillAtCap": null,
+  "civTechExempt": false,
+  "src": "https://tax.idaho.gov/taxes/income-tax/individual-income/individual-income-tax-rate-schedule/ ; https://tax.idaho.gov/taxes/income-tax/individual-income/specific-guidance-for-individual-income-tax/military/",
+  "confidence": "secondary"
+ },
+ "IL": {
+  "name": "Illinois",
+  "year": 2026,
+  "brackets": {
+   "single": [
+    [
+     0.0495,
+     0
+    ]
+   ],
+   "married": [
+    [
+     0.0495,
+     0
+    ]
+   ]
+  },
+  "ded": {
+   "single": 2925,
+   "married": 5850
+  },
+  "credit": {
+   "single": 0,
+   "married": 0
+  },
+  "dedPhase": null,
+  "recapture": "Exemption is lost above $250,000 single / $500,000 joint.",
+  "agrExempt": true,
+  "drillExempt": true,
+  "atExempt": true,
+  "agrCap": null,
+  "drillAtCap": null,
+  "civTechExempt": true,
+  "src": "https://tax.illinois.gov/research/publications/bulletins/fy-2026-15.html ; https://tax.illinois.gov/content/dam/soi/en/web/tax/forms/incometax/documents/currentyear/individual/il-1040-schedule-m-instr.pdf (line 21) ; https://tax.illinois.gov/content/dam/soi/en/web/tax/research/publications/pubs/documents/pub-102.pdf",
+  "confidence": "confirmed"
+ },
+ "IN": {
+  "name": "Indiana",
+  "year": 2026,
+  "brackets": {
+   "single": [
+    [
+     0.0295,
+     0
+    ]
+   ],
+   "married": [
+    [
+     0.0295,
+     0
+    ]
+   ]
+  },
+  "ded": {
+   "single": 1000,
+   "married": 2000
+  },
+  "credit": {
+   "single": 0,
+   "married": 0
+  },
+  "dedPhase": null,
+  "recapture": "Every county adds its own income tax, roughly 0.5% to 3%; not included.",
+  "agrExempt": true,
+  "drillExempt": true,
+  "atExempt": true,
+  "agrCap": null,
+  "drillAtCap": null,
+  "civTechExempt": true,
+  "src": "https://www.in.gov/dor/files/ib27.pdf ; https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/",
+  "confidence": "confirmed"
+ },
+ "KS": {
+  "name": "Kansas",
+  "year": 2026,
+  "brackets": {
+   "single": [
+    [
+     0.052,
+     0
+    ],
+    [
+     0.0558,
+     23000
+    ]
+   ],
+   "married": [
+    [
+     0.052,
+     0
+    ],
+    [
+     0.0558,
+     46000
+    ]
+   ]
+  },
+  "ded": {
+   "single": 12765,
+   "married": 26560
+  },
+  "credit": {
+   "single": 0,
+   "married": 0
+  },
+  "dedPhase": null,
+  "recapture": null,
+  "agrExempt": false,
+  "drillExempt": false,
+  "atExempt": false,
+  "agrCap": null,
+  "drillAtCap": null,
+  "civTechExempt": false,
+  "src": "https://www.ksrevenue.gov/pdf/k-40es26.pdf ; https://myarmybenefits.us.army.mil/Benefit-Library/State/Territory-Benefits/Kansas",
+  "confidence": "secondary"
+ },
+ "KY": {
+  "name": "Kentucky",
+  "year": 2026,
+  "brackets": {
+   "single": [
+    [
+     0.035,
+     0
+    ]
+   ],
+   "married": [
+    [
+     0.035,
+     0
+    ]
+   ]
+  },
+  "ded": {
+   "single": 3360,
+   "married": 3360
+  },
+  "credit": {
+   "single": 0,
+   "married": 0
+  },
+  "dedPhase": null,
+  "recapture": "Two-earner couples can file separately on one form and each take the $3,360. Most cities and counties add 1-2.5% on wages; not included.",
+  "agrExempt": true,
+  "drillExempt": true,
+  "atExempt": true,
+  "agrCap": null,
+  "drillAtCap": null,
+  "civTechExempt": false,
+  "src": "https://revenue.ky.gov/Individual/Pages/Military-Tax-Issues.aspx ; https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/",
+  "confidence": "confirmed"
+ },
+ "LA": {
+  "name": "Louisiana",
+  "year": 2026,
+  "brackets": {
+   "single": [
+    [
+     0.03,
+     0
+    ]
+   ],
+   "married": [
+    [
+     0.03,
+     0
+    ]
+   ]
+  },
+  "ded": {
+   "single": 12875,
+   "married": 25750
+  },
+  "credit": {
+   "single": 0,
+   "married": 0
+  },
+  "dedPhase": null,
+  "recapture": "Deduction is the figure in the 2026 withholding tables; the state says the return figure \"may be slightly different\" (effect about $1).",
+  "agrExempt": false,
+  "drillExempt": false,
+  "atExempt": false,
+  "agrCap": null,
+  "drillAtCap": null,
+  "civTechExempt": false,
+  "src": "https://dam.ldr.la.gov/lawspolicies/RIB%2026-005-Updated%20Withholding%20Tables.pdf ; https://legis.la.gov/legis/Law.aspx?d=101760 (R.S. 47:293(9)(e)) ; https://dam.ldr.la.gov/lawspolicies/RIB%2022-015%20Military%20Pay%20Exclusion%20from%20Louisiana%20Individual%20Income%20Tax.pdf",
+  "confidence": "confirmed"
+ },
+ "MA": {
+  "name": "Massachusetts",
+  "year": 2026,
+  "brackets": {
+   "single": [
+    [
+     0.05,
+     0
+    ]
+   ],
+   "married": [
+    [
+     0.05,
+     0
+    ]
+   ]
+  },
+  "ded": {
+   "single": 6400,
+   "married": 10800
+  },
+  "credit": {
+   "single": 0,
+   "married": 0
+  },
+  "dedPhase": null,
+  "recapture": "ded = exemption ($4,400/$8,800) plus the deduction of up to $2,000 for Social Security, Medicare or federal retirement contributions (one earner).",
+  "agrExempt": false,
+  "drillExempt": false,
+  "atExempt": false,
+  "agrCap": null,
+  "drillAtCap": null,
+  "civTechExempt": false,
+  "src": "https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/ ; https://myarmybenefits.us.army.mil/Benefit-Library/State/Territory-Benefits/Massachusetts",
+  "confidence": "secondary"
+ },
+ "MD": {
+  "name": "Maryland",
+  "year": 2026,
+  "brackets": {
+   "single": [
+    [
+     0.02,
+     0
+    ],
+    [
+     0.03,
+     1000
+    ],
+    [
+     0.04,
+     2000
+    ],
+    [
+     0.0475,
+     3000
+    ],
+    [
+     0.05,
+     100000
+    ],
+    [
+     0.0525,
+     125000
+    ],
+    [
+     0.055,
+     150000
+    ]
+   ],
+   "married": [
+    [
+     0.02,
+     0
+    ],
+    [
+     0.03,
+     1000
+    ],
+    [
+     0.04,
+     2000
+    ],
+    [
+     0.0475,
+     3000
+    ],
+    [
+     0.05,
+     150000
+    ],
+    [
+     0.0525,
+     175000
+    ],
+    [
+     0.055,
+     225000
+    ]
+   ]
+  },
+  "ded": {
+   "single": 6550,
+   "married": 13100
+  },
+  "credit": {
+   "single": 0,
+   "married": 0
+  },
+  "dedPhase": {
+   "single": [
+    100000,
+    150000,
+    3350
+   ],
+   "married": [
+    150000,
+    200000,
+    6700
+   ]
+  },
+  "recapture": "STATE TAX ONLY. Every county and Baltimore City adds 2.25% to 3.30% of the same taxable income on the same return: about $1,540-$2,260 at $75,000 single. Show it or say it is left out.",
+  "agrExempt": false,
+  "drillExempt": false,
+  "atExempt": false,
+  "agrCap": null,
+  "drillAtCap": null,
+  "civTechExempt": false,
+  "src": "https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/ ; https://myarmybenefits.us.army.mil/Benefit-Library/State/Territory-Benefits/Maryland",
+  "confidence": "secondary"
+ },
+ "ME": {
+  "name": "Maine",
+  "year": 2026,
+  "brackets": {
+   "single": [
+    [
+     0.058,
+     0
+    ],
+    [
+     0.0675,
+     27400
+    ],
+    [
+     0.0715,
+     64850
+    ]
+   ],
+   "married": [
+    [
+     0.058,
+     0
+    ],
+    [
+     0.0675,
+     54850
+    ],
+    [
+     0.0715,
+     129750
+    ]
+   ]
+  },
+  "ded": {
+   "single": 21000,
+   "married": 42000
+  },
+  "credit": {
+   "single": 0,
+   "married": 0
+  },
+  "dedPhase": {
+   "single": [
+    102250,
+    177250,
+    5300
+   ],
+   "married": [
+    204550,
+    354550,
+    10600
+   ]
+  },
+  "recapture": null,
+  "agrExempt": false,
+  "drillExempt": false,
+  "atExempt": false,
+  "agrCap": null,
+  "drillAtCap": null,
+  "civTechExempt": false,
+  "src": "https://www.maine.gov/revenue/sites/maine.gov.revenue/files/2026-05/ind_tax_rate_sched_2026_rev.pdf ; https://myarmybenefits.us.army.mil/Benefit-Library/State/Territory-Benefits/Maine",
+  "confidence": "secondary"
+ },
+ "MI": {
+  "name": "Michigan",
+  "year": 2026,
+  "brackets": {
+   "single": [
+    [
+     0.0425,
+     0
+    ]
+   ],
+   "married": [
+    [
+     0.0425,
+     0
+    ]
+   ]
+  },
+  "ded": {
+   "single": 5900,
+   "married": 11800
+  },
+  "credit": {
+   "single": 0,
+   "married": 0
+  },
+  "dedPhase": null,
+  "recapture": "24 cities add their own tax (Detroit 2.4%, most others 1%); not included.",
+  "agrExempt": true,
+  "drillExempt": true,
+  "atExempt": true,
+  "agrCap": null,
+  "drillAtCap": null,
+  "civTechExempt": false,
+  "src": "https://www.michigan.gov/taxes/questions/iit/accordion/military/is-national-guard-pay-considered-military-compensation ; https://www.michigan.gov/taxes/-/media/Project/Websites/taxes/Forms/SUW/TY2026/446_Withholding-Guide_2026.pdf",
+  "confidence": "confirmed"
+ },
+ "MN": {
+  "name": "Minnesota",
+  "year": 2026,
+  "brackets": {
+   "single": [
+    [
+     0.0535,
+     0
+    ],
+    [
+     0.068,
+     33310
+    ],
+    [
+     0.0785,
+     109430
+    ],
+    [
+     0.0985,
+     203150
+    ]
+   ],
+   "married": [
+    [
+     0.0535,
+     0
+    ],
+    [
+     0.068,
+     48700
+    ],
+    [
+     0.0785,
+     193480
+    ],
+    [
+     0.0985,
+     337930
+    ]
+   ]
+  },
+  "ded": {
+   "single": 15300,
+   "married": 30600
+  },
+  "credit": {
+   "single": 0,
+   "married": 0
+  },
+  "dedPhase": null,
+  "recapture": "Technician civilian pay: the state says it \"may qualify\" for the military subtraction; treated here as taxable until confirmed.",
+  "agrExempt": true,
+  "drillExempt": true,
+  "atExempt": true,
+  "agrCap": null,
+  "drillAtCap": null,
+  "civTechExempt": false,
+  "src": "https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/ ; https://www.revenue.state.mn.us/military-pay-subtraction ; https://www.revisor.mn.gov/statutes/cite/290.0132",
+  "confidence": "unconfirmed"
+ },
+ "MO": {
+  "name": "Missouri",
+  "year": 2026,
+  "brackets": {
+   "single": [
+    [
+     0,
+     0
+    ],
+    [
+     0.0186,
+     1348
+    ],
+    [
+     0.023775,
+     2696
+    ],
+    [
+     0.028425,
+     4044
+    ],
+    [
+     0.033075,
+     5392
+    ],
+    [
+     0.037725,
+     6740
+    ],
+    [
+     0.045525,
+     8088
+    ],
+    [
+     0.045599,
+     9436
+    ],
+    [
+     0.082062,
+     33900
+    ],
+    [
+     0.046154,
+     34400
+    ],
+    [
+     0.045449,
+     50400
+    ],
+    [
+     0.170281,
+     83900
+    ],
+    [
+     0.046483,
+     84400
+    ],
+    [
+     0.046436,
+     105700
+    ],
+    [
+     0.13505,
+     108900
+    ],
+    [
+     0.047,
+     109400
+    ]
+   ],
+   "married": [
+    [
+     0,
+     0
+    ],
+    [
+     0.019,
+     1348
+    ],
+    [
+     0.024125,
+     2696
+    ],
+    [
+     0.028875,
+     4044
+    ],
+    [
+     0.033625,
+     5392
+    ],
+    [
+     0.038375,
+     6740
+    ],
+    [
+     0.043125,
+     8088
+    ],
+    [
+     0.045769,
+     9436
+    ],
+    [
+     0.063027,
+     17800
+    ],
+    [
+     0.046295,
+     18300
+    ],
+    [
+     0.046154,
+     24800
+    ],
+    [
+     0.118534,
+     67800
+    ],
+    [
+     0.046718,
+     68300
+    ],
+    [
+     0.097008,
+     92800
+    ],
+    [
+     0.047,
+     93300
+    ]
+   ]
+  },
+  "ded": {
+   "single": 16100,
+   "married": 32200
+  },
+  "credit": {
+   "single": 0,
+   "married": 0
+  },
+  "dedPhase": null,
+  "recapture": "Brackets have the partial federal-tax deduction built in (15% of federal tax at $50,000-$100,000 of income, 5% to $125,000, none above); worth $20-$95. The very steep slivers at $50,000, $100,000 and $125,000 are those steps. St. Louis and Kansas City add 1%.",
+  "agrExempt": true,
+  "drillExempt": true,
+  "atExempt": true,
+  "agrCap": null,
+  "drillAtCap": null,
+  "civTechExempt": false,
+  "src": "https://dor.mo.gov/military/income-deduction-information.html ; https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/",
+  "confidence": "confirmed",
+  "statutory": {
+   "single": [
+    [
+     0,
+     0
+    ],
+    [
+     0.02,
+     1348
+    ],
+    [
+     0.025,
+     2696
+    ],
+    [
+     0.03,
+     4044
+    ],
+    [
+     0.035,
+     5392
+    ],
+    [
+     0.04,
+     6740
+    ],
+    [
+     0.045,
+     8088
+    ],
+    [
+     0.047,
+     9436
+    ]
+   ],
+   "married": [
+    [
+     0,
+     0
+    ],
+    [
+     0.02,
+     1348
+    ],
+    [
+     0.025,
+     2696
+    ],
+    [
+     0.03,
+     4044
+    ],
+    [
+     0.035,
+     5392
+    ],
+    [
+     0.04,
+     6740
+    ],
+    [
+     0.045,
+     8088
+    ],
+    [
+     0.047,
+     9436
+    ]
+   ]
+  }
+ },
+ "MS": {
+  "name": "Mississippi",
+  "year": 2026,
+  "brackets": {
+   "single": [
+    [
+     0,
+     0
+    ],
+    [
+     0.04,
+     10000
+    ]
+   ],
+   "married": [
+    [
+     0,
+     0
+    ],
+    [
+     0.04,
+     10000
+    ]
+   ]
+  },
+  "ded": {
+   "single": 8300,
+   "married": 16600
+  },
+  "credit": {
+   "single": 0,
+   "married": 0
+  },
+  "dedPhase": null,
+  "recapture": "The $15,000 exclusion does not apply to full-time Guard (AGR) pay.",
+  "agrExempt": false,
+  "drillExempt": false,
+  "atExempt": false,
+  "agrCap": null,
+  "drillAtCap": 15000,
+  "civTechExempt": false,
+  "src": "https://www.dor.ms.gov/individual/individual-income-tax-faqs ; https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/",
+  "confidence": "confirmed"
+ },
+ "MT": {
+  "name": "Montana",
+  "year": 2026,
+  "brackets": {
+   "single": [
+    [
+     0.047,
+     0
+    ],
+    [
+     0.0565,
+     47500
+    ]
+   ],
+   "married": [
+    [
+     0.047,
+     0
+    ],
+    [
+     0.0565,
+     95000
+    ]
+   ]
+  },
+  "ded": {
+   "single": 16100,
+   "married": 32200
+  },
+  "credit": {
+   "single": 0,
+   "married": 0
+  },
+  "dedPhase": null,
+  "recapture": "Title 10 orders are exempt; Title 32 AGR and ordinary drill and annual training are not.",
+  "agrExempt": false,
+  "drillExempt": false,
+  "atExempt": false,
+  "agrCap": null,
+  "drillAtCap": null,
+  "civTechExempt": false,
+  "src": "https://revenuefiles.mt.gov/taxes/military ; https://mca.legmt.gov/bills/mca/title_0150/chapter_0300/part_0210/section_0200/0150-0300-0210-0200.html ; https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/",
+  "confidence": "confirmed"
+ },
+ "NC": {
+  "name": "North Carolina",
+  "year": 2026,
+  "brackets": {
+   "single": [
+    [
+     0.0399,
+     0
+    ]
+   ],
+   "married": [
+    [
+     0.0399,
+     0
+    ]
+   ]
+  },
+  "ded": {
+   "single": 12750,
+   "married": 25500
+  },
+  "credit": {
+   "single": 0,
+   "married": 0
+  },
+  "dedPhase": null,
+  "recapture": null,
+  "agrExempt": false,
+  "drillExempt": false,
+  "atExempt": false,
+  "agrCap": null,
+  "drillAtCap": null,
+  "civTechExempt": false,
+  "src": "https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/ ; https://myarmybenefits.us.army.mil/Benefit-Library/State/Territory-Benefits/North-Carolina",
+  "confidence": "secondary"
+ },
+ "ND": {
+  "name": "North Dakota",
+  "year": 2026,
+  "brackets": {
+   "single": [
+    [
+     0,
+     0
+    ],
+    [
+     0.0195,
+     49575
+    ],
+    [
+     0.025,
+     250400
+    ]
+   ],
+   "married": [
+    [
+     0,
+     0
+    ],
+    [
+     0.0195,
+     82800
+    ],
+    [
+     0.025,
+     304850
+    ]
+   ]
+  },
+  "ded": {
+   "single": 16100,
+   "married": 32200
+  },
+  "credit": {
+   "single": 0,
+   "married": 0
+  },
+  "dedPhase": null,
+  "recapture": null,
+  "agrExempt": true,
+  "drillExempt": true,
+  "atExempt": true,
+  "agrCap": null,
+  "drillAtCap": null,
+  "civTechExempt": true,
+  "src": "https://www.tax.nd.gov/sites/www/files/documents/forms/individual/2025-iit/28709-form-nd-1es-2026.pdf ; https://www.tax.nd.gov/sites/www/files/documents/guidelines/individual/military-service-members.pdf",
+  "confidence": "confirmed"
+ },
+ "NE": {
+  "name": "Nebraska",
+  "year": 2026,
+  "brackets": {
+   "single": [
+    [
+     0.0246,
+     0
+    ],
+    [
+     0.0351,
+     4130
+    ],
+    [
+     0.0455,
+     24760
+    ]
+   ],
+   "married": [
+    [
+     0.0246,
+     0
+    ],
+    [
+     0.0351,
+     8250
+    ],
+    [
+     0.0455,
+     49530
+    ]
+   ]
+  },
+  "ded": {
+   "single": 8850,
+   "married": 17700
+  },
+  "credit": {
+   "single": 176,
+   "married": 352
+  },
+  "dedPhase": null,
+  "recapture": "The exemption is for Nebraska National Guard members in Title 32 or state status; Title 10 orders are added in 2027.",
+  "agrExempt": true,
+  "drillExempt": true,
+  "atExempt": true,
+  "agrCap": null,
+  "drillAtCap": null,
+  "civTechExempt": true,
+  "src": "https://nebraskalegislature.gov/FloorDocs/109/PDF/Slip/LB998.pdf ; https://revenue.nebraska.gov/node/1341 ; https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/",
+  "confidence": "confirmed"
+ },
+ "NH": {
+  "name": "New Hampshire",
+  "year": 2026,
+  "brackets": {
+   "single": [],
+   "married": []
+  },
+  "ded": {
+   "single": 0,
+   "married": 0
+  },
+  "credit": {
+   "single": 0,
+   "married": 0
+  },
+  "dedPhase": null,
+  "recapture": null,
+  "agrExempt": true,
+  "drillExempt": true,
+  "atExempt": true,
+  "agrCap": null,
+  "drillAtCap": null,
+  "civTechExempt": true,
+  "src": "https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/",
+  "confidence": "secondary"
+ },
+ "NJ": {
+  "name": "New Jersey",
+  "year": 2026,
+  "brackets": {
+   "single": [
+    [
+     0.014,
+     0
+    ],
+    [
+     0.0175,
+     20000
+    ],
+    [
+     0.035,
+     35000
+    ],
+    [
+     0.05525,
+     40000
+    ],
+    [
+     0.0637,
+     75000
+    ]
+   ],
+   "married": [
+    [
+     0.014,
+     0
+    ],
+    [
+     0.0175,
+     20000
+    ],
+    [
+     0.0245,
+     50000
+    ],
+    [
+     0.035,
+     70000
+    ],
+    [
+     0.05525,
+     80000
+    ],
+    [
+     0.0637,
+     150000
+    ]
+   ]
+  },
+  "ded": {
+   "single": 1000,
+   "married": 2000
+  },
+  "credit": {
+   "single": 0,
+   "married": 0
+  },
+  "dedPhase": null,
+  "recapture": "PRE-TAX NOT ALLOWED: New Jersey taxes traditional TSP contributions and FEHB premiums paid pre-tax. Use full wages.",
+  "agrExempt": false,
+  "drillExempt": false,
+  "atExempt": false,
+  "agrCap": null,
+  "drillAtCap": null,
+  "civTechExempt": false,
+  "src": "https://nj.gov/treasury/taxation/pdf/pubs/tb/tb39r.pdf ; https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/ ; https://myarmybenefits.us.army.mil/Benefit-Library/State/Territory-Benefits/New-Jersey",
+  "confidence": "secondary"
+ },
+ "NM": {
+  "name": "New Mexico",
+  "year": 2026,
+  "brackets": {
+   "single": [
+    [
+     0.015,
+     0
+    ],
+    [
+     0.032,
+     5500
+    ],
+    [
+     0.043,
+     16500
+    ],
+    [
+     0.047,
+     33500
+    ],
+    [
+     0.049,
+     66500
+    ],
+    [
+     0.059,
+     210000
+    ]
+   ],
+   "married": [
+    [
+     0.015,
+     0
+    ],
+    [
+     0.032,
+     8000
+    ],
+    [
+     0.043,
+     25000
+    ],
+    [
+     0.047,
+     50000
+    ],
+    [
+     0.049,
+     100000
+    ],
+    [
+     0.059,
+     315000
+    ]
+   ]
+  },
+  "ded": {
+   "single": 16100,
+   "married": 32200
+  },
+  "credit": {
+   "single": 0,
+   "married": 0
+  },
+  "dedPhase": null,
+  "recapture": "Drill treated as taxable: the instructions exempt \"full-time duty\", naming full-time Guard duty and annual training but not weekend drill.",
+  "agrExempt": true,
+  "drillExempt": false,
+  "atExempt": true,
+  "agrCap": null,
+  "drillAtCap": null,
+  "civTechExempt": false,
+  "src": "https://realfile.tax.newmexico.gov/2025pit-adj-ins.pdf (line 17) ; https://help.nfc.usda.gov/bulletins/2026/1776874663.htm ; https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/",
+  "confidence": "confirmed"
+ },
+ "NV": {
+  "name": "Nevada",
+  "year": 2026,
+  "brackets": {
+   "single": [],
+   "married": []
+  },
+  "ded": {
+   "single": 0,
+   "married": 0
+  },
+  "credit": {
+   "single": 0,
+   "married": 0
+  },
+  "dedPhase": null,
+  "recapture": null,
+  "agrExempt": true,
+  "drillExempt": true,
+  "atExempt": true,
+  "agrCap": null,
+  "drillAtCap": null,
+  "civTechExempt": true,
+  "src": "https://www.leg.state.nv.us/const/nvconst.html (Art. 10, sec. 1(9)); https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/",
+  "confidence": "confirmed"
+ },
+ "NY": {
+  "name": "New York",
+  "year": 2026,
+  "brackets": {
+   "single": [
+    [
+     0.039,
+     0
+    ],
+    [
+     0.044,
+     8500
+    ],
+    [
+     0.0515,
+     11700
+    ],
+    [
+     0.054,
+     13900
+    ],
+    [
+     0.059,
+     80650
+    ],
+    [
+     0.070365,
+     99650
+    ],
+    [
+     0.059,
+     149650
+    ]
+   ],
+   "married": [
+    [
+     0.039,
+     0
+    ],
+    [
+     0.044,
+     17150
+    ],
+    [
+     0.0515,
+     23600
+    ],
+    [
+     0.054,
+     27900
+    ],
+    [
+     0.06065,
+     91600
+    ],
+    [
+     0.054,
+     141600
+    ],
+    [
+     0.183192,
+     161550
+    ],
+    [
+     0.075155,
+     163950
+    ],
+    [
+     0.059,
+     195500
+    ]
+   ]
+  },
+  "ded": {
+   "single": 8000,
+   "married": 16050
+  },
+  "credit": {
+   "single": 0,
+   "married": 0
+  },
+  "dedPhase": null,
+  "recapture": "Brackets include the state's recapture: between $107,650 and $157,650 of income the lower-rate benefit is taken back (about $570 single, $330 joint). New York City adds 3.1-3.9% and Yonkers a surcharge; not included. AGR: ordinary Title 32 AGR is not addressed by the state, so treated as taxable.",
+  "agrExempt": false,
+  "drillExempt": false,
+  "atExempt": false,
+  "agrCap": null,
+  "drillAtCap": null,
+  "civTechExempt": false,
+  "src": "https://www.tax.ny.gov/pdf/current_forms/it/it2105i.pdf ; https://tax.ny.gov/pubs_and_bulls/advisory_opinions/income/24-6i.htm",
+  "confidence": "unconfirmed",
+  "statutory": {
+   "single": [
+    [
+     0.039,
+     0
+    ],
+    [
+     0.044,
+     8500
+    ],
+    [
+     0.0515,
+     11700
+    ],
+    [
+     0.054,
+     13900
+    ],
+    [
+     0.059,
+     80650
+    ],
+    [
+     0.0685,
+     215400
+    ]
+   ],
+   "married": [
+    [
+     0.039,
+     0
+    ],
+    [
+     0.044,
+     17150
+    ],
+    [
+     0.0515,
+     23600
+    ],
+    [
+     0.054,
+     27900
+    ],
+    [
+     0.059,
+     161550
+    ],
+    [
+     0.0685,
+     323200
+    ]
+   ]
+  }
+ },
+ "OH": {
+  "name": "Ohio",
+  "year": 2026,
+  "brackets": {
+   "single": [
+    [
+     0,
+     0
+    ],
+    [
+     0.332,
+     25050
+    ],
+    [
+     0.0275,
+     26050
+    ]
+   ],
+   "married": [
+    [
+     0,
+     0
+    ],
+    [
+     0.332,
+     25050
+    ],
+    [
+     0.0275,
+     26050
+    ]
+   ]
+  },
+  "ded": {
+   "single": 1900,
+   "married": 3800
+  },
+  "credit": {
+   "single": 0,
+   "married": 0
+  },
+  "dedPhase": null,
+  "recapture": "The law charges $332 plus 2.75% above $26,050 of taxable income; the steep $1,000-wide bracket is that $332. Exemption is $2,150 each (not $1,900) at $40,000-$80,000 of income, $7-$14 less tax. Most cities add 1-3%; not included. Pay while stationed outside Ohio is exempt.",
+  "agrExempt": false,
+  "drillExempt": false,
+  "atExempt": false,
+  "agrCap": null,
+  "drillAtCap": null,
+  "civTechExempt": false,
+  "src": "https://codes.ohio.gov/ohio-revised-code/section-5747.02 ; https://dam.assets.ohio.gov/image/upload/tax.ohio.gov/ohio_individual/individual/information_releases/it2008-02ir.pdf ; https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/",
+  "confidence": "confirmed",
+  "statutory": {
+   "single": [
+    [
+     0,
+     0
+    ],
+    [
+     0.0275,
+     26050
+    ]
+   ],
+   "married": [
+    [
+     0,
+     0
+    ],
+    [
+     0.0275,
+     26050
+    ]
+   ]
+  }
+ },
+ "OK": {
+  "name": "Oklahoma",
+  "year": 2026,
+  "brackets": {
+   "single": [
+    [
+     0,
+     0
+    ],
+    [
+     0.025,
+     3750
+    ],
+    [
+     0.035,
+     4900
+    ],
+    [
+     0.045,
+     7200
+    ]
+   ],
+   "married": [
+    [
+     0,
+     0
+    ],
+    [
+     0.025,
+     7500
+    ],
+    [
+     0.035,
+     9800
+    ],
+    [
+     0.045,
+     14400
+    ]
+   ]
+  },
+  "ded": {
+   "single": 7350,
+   "married": 14700
+  },
+  "credit": {
+   "single": 0,
+   "married": 0
+  },
+  "dedPhase": null,
+  "recapture": null,
+  "agrExempt": true,
+  "drillExempt": true,
+  "atExempt": true,
+  "agrCap": null,
+  "drillAtCap": null,
+  "civTechExempt": false,
+  "src": "https://oklahoma.gov/content/dam/ok/en/tax/documents/forms/software-developers/Dev511-Pkt-26.pdf (Schedule 511-C, C1) ; https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/",
+  "confidence": "confirmed"
+ },
+ "OR": {
+  "name": "Oregon",
+  "year": 2026,
+  "brackets": {
+   "single": [
+    [
+     0.0475,
+     0
+    ],
+    [
+     0.0675,
+     4550
+    ],
+    [
+     0.079854,
+     11400
+    ],
+    [
+     0.077,
+     25590
+    ],
+    [
+     0.06825,
+     63590
+    ],
+    [
+     0.0875,
+     76999
+    ],
+    [
+     0.3475,
+     96590
+    ],
+    [
+     0.0875,
+     97590
+    ],
+    [
+     0.125781,
+     122090
+    ],
+    [
+     0.142312,
+     130201
+    ],
+    [
+     0.099,
+     142090
+    ]
+   ],
+   "married": [
+    [
+     0.0475,
+     0
+    ],
+    [
+     0.0675,
+     9100
+    ],
+    [
+     0.0875,
+     22800
+    ],
+    [
+     0.07875,
+     26380
+    ],
+    [
+     0.077,
+     51180
+    ],
+    [
+     0.0875,
+     103430
+    ]
+   ]
+  },
+  "ded": {
+   "single": 2910,
+   "married": 5820
+  },
+  "credit": {
+   "single": 260,
+   "married": 520
+  },
+  "dedPhase": null,
+  "recapture": "Brackets include the subtraction for federal income tax (up to $8,750, phased out at $125,000-$145,000 single) and the loss of the $260 credit above $100,000 single. 2026 amounts are the state's own estimates.",
+  "agrExempt": false,
+  "drillExempt": false,
+  "atExempt": false,
+  "agrCap": 6000,
+  "drillAtCap": 6000,
+  "civTechExempt": false,
+  "src": "https://www.oregon.gov/dor/forms/FormsPubs/publication-or-estimate_101-026_2026.pdf ; https://www.oregon.gov/dor/forms/FormsPubs/publication-or-17_101-431_2025.pdf",
+  "confidence": "confirmed",
+  "statutory": {
+   "single": [
+    [
+     0.0475,
+     0
+    ],
+    [
+     0.0675,
+     4550
+    ],
+    [
+     0.0875,
+     11400
+    ],
+    [
+     0.099,
+     125000
+    ]
+   ],
+   "married": [
+    [
+     0.0475,
+     0
+    ],
+    [
+     0.0675,
+     9100
+    ],
+    [
+     0.0875,
+     22800
+    ],
+    [
+     0.099,
+     250000
+    ]
+   ]
+  }
+ },
+ "PA": {
+  "name": "Pennsylvania",
+  "year": 2026,
+  "brackets": {
+   "single": [
+    [
+     0.0307,
+     0
+    ]
+   ],
+   "married": [
+    [
+     0.0307,
+     0
+    ]
+   ]
+  },
+  "ded": {
+   "single": 0,
+   "married": 0
+  },
+  "credit": {
+   "single": 0,
+   "married": 0
+  },
+  "dedPhase": null,
+  "recapture": "PRE-TAX NOT ALLOWED for TSP: traditional TSP contributions are taxed. FEHB premiums paid pre-tax are excluded. Nearly every municipality adds 1% or more (Philadelphia about 3.7%); not included. Title 10/32 active duty outside Pennsylvania is exempt.",
+  "agrExempt": false,
+  "drillExempt": false,
+  "atExempt": false,
+  "agrCap": null,
+  "drillAtCap": null,
+  "civTechExempt": false,
+  "src": "https://www.pa.gov/agencies/revenue/resources/tax-types-and-information/personal-income-tax/military-pay.html ; https://www.pa.gov/agencies/revenue/forms-and-publications/pa-personal-income-tax-guide/gross-compensation.html ; https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/",
+  "confidence": "confirmed"
+ },
+ "RI": {
+  "name": "Rhode Island",
+  "year": 2026,
+  "brackets": {
+   "single": [
+    [
+     0.0375,
+     0
+    ],
+    [
+     0.0475,
+     82050
+    ],
+    [
+     0.0599,
+     186450
+    ]
+   ],
+   "married": [
+    [
+     0.0375,
+     0
+    ],
+    [
+     0.0475,
+     82050
+    ],
+    [
+     0.0599,
+     186450
+    ]
+   ]
+  },
+  "ded": {
+   "single": 16450,
+   "married": 32900
+  },
+  "credit": {
+   "single": 0,
+   "married": 0
+  },
+  "dedPhase": null,
+  "recapture": null,
+  "agrExempt": false,
+  "drillExempt": false,
+  "atExempt": false,
+  "agrCap": null,
+  "drillAtCap": null,
+  "civTechExempt": false,
+  "src": "https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/ ; https://myarmybenefits.us.army.mil/Benefit-Library/State/Territory-Benefits/Rhode-Island",
+  "confidence": "secondary"
+ },
+ "SC": {
+  "name": "South Carolina",
+  "year": 2026,
+  "brackets": {
+   "single": [
+    [
+     0.0199,
+     0
+    ],
+    [
+     0.0521,
+     30000
+    ]
+   ],
+   "married": [
+    [
+     0.0199,
+     0
+    ],
+    [
+     0.0521,
+     30000
+    ]
+   ]
+  },
+  "ded": {
+   "single": 15000,
+   "married": 30000
+  },
+  "credit": {
+   "single": 0,
+   "married": 0
+  },
+  "dedPhase": {
+   "single": [
+    40000,
+    95000,
+    0
+   ],
+   "married": [
+    80000,
+    190000,
+    0
+   ]
+  },
+  "recapture": "AGR may deduct up to 15 days of annual training plus 24 days of weekend drill at the daily rate (39/360 of yearly basic pay). The deduction shrinks on FEDERAL income, so measure dedPhase on income before the drill or 39-day exclusion (using the reduced figure understates tax by about $190 for a technician).",
+  "agrExempt": false,
+  "drillExempt": true,
+  "atExempt": true,
+  "agrCap": {
+   "days": 39
+  },
+  "drillAtCap": null,
+  "civTechExempt": false,
+  "src": "https://dor.sc.gov/sites/dor/files/policies/IL26-20.pdf ; https://dor.sc.gov/sites/dor/files/forms/IITPacket_2025.pdf (line n) ; https://dor.sc.gov/resources-site/lawandpolicy/Advisory%20Opinions/RR09-16.pdf",
+  "confidence": "confirmed",
+  "dedPhaseOn": "income before military exclusions"
+ },
+ "SD": {
+  "name": "South Dakota",
+  "year": 2026,
+  "brackets": {
+   "single": [],
+   "married": []
+  },
+  "ded": {
+   "single": 0,
+   "married": 0
+  },
+  "credit": {
+   "single": 0,
+   "married": 0
+  },
+  "dedPhase": null,
+  "recapture": null,
+  "agrExempt": true,
+  "drillExempt": true,
+  "atExempt": true,
+  "agrCap": null,
+  "drillAtCap": null,
+  "civTechExempt": true,
+  "src": "https://dor.sd.gov/ ; https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/",
+  "confidence": "confirmed"
+ },
+ "TN": {
+  "name": "Tennessee",
+  "year": 2026,
+  "brackets": {
+   "single": [],
+   "married": []
+  },
+  "ded": {
+   "single": 0,
+   "married": 0
+  },
+  "credit": {
+   "single": 0,
+   "married": 0
+  },
+  "dedPhase": null,
+  "recapture": null,
+  "agrExempt": true,
+  "drillExempt": true,
+  "atExempt": true,
+  "agrCap": null,
+  "drillAtCap": null,
+  "civTechExempt": true,
+  "src": "https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/",
+  "confidence": "secondary"
+ },
+ "TX": {
+  "name": "Texas",
+  "year": 2026,
+  "brackets": {
+   "single": [],
+   "married": []
+  },
+  "ded": {
+   "single": 0,
+   "married": 0
+  },
+  "credit": {
+   "single": 0,
+   "married": 0
+  },
+  "dedPhase": null,
+  "recapture": null,
+  "agrExempt": true,
+  "drillExempt": true,
+  "atExempt": true,
+  "agrCap": null,
+  "drillAtCap": null,
+  "civTechExempt": true,
+  "src": "https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/",
+  "confidence": "secondary"
+ },
+ "UT": {
+  "name": "Utah",
+  "year": 2026,
+  "brackets": {
+   "single": [
+    [
+     0,
+     0
+    ],
+    [
+     0.013002,
+     18696
+    ],
+    [
+     0.0575,
+     21708
+    ],
+    [
+     0.0445,
+     93004
+    ]
+   ],
+   "married": [
+    [
+     0,
+     0
+    ],
+    [
+     0.013002,
+     37392
+    ],
+    [
+     0.0575,
+     43416
+    ],
+    [
+     0.0445,
+     186007
+    ]
+   ]
+  },
+  "ded": {
+   "single": 0,
+   "married": 0
+  },
+  "credit": {
+   "single": 0,
+   "married": 0
+  },
+  "dedPhase": null,
+  "recapture": "Flat 4.45%. The taxpayer credit (6% of the federal standard deduction: $966 / $1,932, shrinking 1.3 cents per dollar above a base amount) is built into the brackets, so ded and credit are 0. The 2026 base amounts ($18,696 / $37,392) are the 2025 ones indexed, not yet seen on a state form.",
+  "agrExempt": false,
+  "drillExempt": false,
+  "atExempt": false,
+  "agrCap": null,
+  "drillAtCap": null,
+  "civTechExempt": false,
+  "src": "https://le.utah.gov/xcode/Title59/Chapter10/C59-10-S104_2026050620260506.pdf ; https://le.utah.gov/xcode/Title59/Chapter10/C59-10-S1018_2026050620260506.html ; https://tax.utah.gov/forms-pubs/pub-57",
+  "confidence": "confirmed",
+  "statutory": {
+   "single": [
+    [
+     0.0445,
+     0
+    ]
+   ],
+   "married": [
+    [
+     0.0445,
+     0
+    ]
+   ]
+  }
+ },
+ "VA": {
+  "name": "Virginia",
+  "year": 2026,
+  "brackets": {
+   "single": [
+    [
+     0.02,
+     0
+    ],
+    [
+     0.03,
+     3000
+    ],
+    [
+     0.05,
+     5000
+    ],
+    [
+     0.0575,
+     17000
+    ]
+   ],
+   "married": [
+    [
+     0.02,
+     0
+    ],
+    [
+     0.03,
+     3000
+    ],
+    [
+     0.05,
+     5000
+    ],
+    [
+     0.0575,
+     17000
+    ]
+   ]
+  },
+  "ded": {
+   "single": 9680,
+   "married": 19360
+  },
+  "credit": {
+   "single": 0,
+   "married": 0
+  },
+  "dedPhase": null,
+  "recapture": "Cap is the LESSER of $5,500 or the pay for 39 days, Virginia National Guard, rank O-6 and below. The separate $15,000 basic-pay subtraction is gone once basic pay reaches $30,000.",
+  "agrExempt": false,
+  "drillExempt": false,
+  "atExempt": false,
+  "agrCap": 5500,
+  "drillAtCap": 5500,
+  "civTechExempt": false,
+  "src": "https://law.lis.virginia.gov/vacode/title58.1/chapter3/section58.1-320/ ; https://law.lis.virginia.gov/vacode/title58.1/chapter3/section58.1-322.02/ ; https://law.lis.virginia.gov/vacode/title58.1/chapter3/section58.1-322.03/",
+  "confidence": "confirmed"
+ },
+ "VT": {
+  "name": "Vermont",
+  "year": 2026,
+  "brackets": {
+   "single": [
+    [
+     0.0335,
+     0
+    ],
+    [
+     0.066,
+     50750
+    ],
+    [
+     0.076,
+     122850
+    ],
+    [
+     0.0875,
+     256300
+    ]
+   ],
+   "married": [
+    [
+     0.0335,
+     0
+    ],
+    [
+     0.066,
+     84700
+    ],
+    [
+     0.076,
+     204750
+    ],
+    [
+     0.0875,
+     312050
+    ]
+   ]
+  },
+  "ded": {
+   "single": 13050,
+   "married": 26100
+  },
+  "credit": {
+   "single": 0,
+   "married": 0
+  },
+  "dedPhase": null,
+  "recapture": "Standard deduction ($7,650/$15,300) is the 2025 figure; 2026 not found (effect about $13). Brackets and the $5,400 exemption are 2026. The $2,000 drill-pay exemption applies only below $50,000 of income.",
+  "agrExempt": false,
+  "drillExempt": false,
+  "atExempt": false,
+  "agrCap": null,
+  "drillAtCap": null,
+  "civTechExempt": false,
+  "src": "https://tax.vermont.gov/sites/tax/files/documents/TaxTables-2026.pdf ; https://myarmybenefits.us.army.mil/Benefit-Library/State/Territory-Benefits/Vermont",
+  "confidence": "secondary"
+ },
+ "WA": {
+  "name": "Washington",
+  "year": 2026,
+  "brackets": {
+   "single": [],
+   "married": []
+  },
+  "ded": {
+   "single": 0,
+   "married": 0
+  },
+  "credit": {
+   "single": 0,
+   "married": 0
+  },
+  "dedPhase": null,
+  "recapture": "No tax on wages; only long-term capital gains are taxed.",
+  "agrExempt": true,
+  "drillExempt": true,
+  "atExempt": true,
+  "agrCap": null,
+  "drillAtCap": null,
+  "civTechExempt": true,
+  "src": "https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/",
+  "confidence": "secondary"
+ },
+ "WI": {
+  "name": "Wisconsin",
+  "year": 2026,
+  "brackets": {
+   "single": [
+    [
+     0.035,
+     0
+    ],
+    [
+     0.044,
+     15110
+    ],
+    [
+     0.053,
+     51950
+    ],
+    [
+     0.0765,
+     332720
+    ]
+   ],
+   "married": [
+    [
+     0.035,
+     0
+    ],
+    [
+     0.044,
+     20150
+    ],
+    [
+     0.053,
+     69260
+    ],
+    [
+     0.0765,
+     443630
+    ]
+   ]
+  },
+  "ded": {
+   "single": 14660,
+   "married": 27240
+  },
+  "credit": {
+   "single": 0,
+   "married": 0
+  },
+  "dedPhase": {
+   "single": [
+    20119,
+    136453,
+    700
+   ],
+   "married": [
+    29039,
+    159690,
+    1400
+   ]
+  },
+  "recapture": null,
+  "agrExempt": true,
+  "drillExempt": true,
+  "atExempt": true,
+  "agrCap": null,
+  "drillAtCap": null,
+  "civTechExempt": false,
+  "src": "https://www.revenue.wi.gov/Pages/FAQS/pcs-military.aspx ; https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/",
+  "confidence": "confirmed"
+ },
+ "WV": {
+  "name": "West Virginia",
+  "year": 2026,
+  "brackets": {
+   "single": [
+    [
+     0.0211,
+     0
+    ],
+    [
+     0.0281,
+     10000
+    ],
+    [
+     0.0316,
+     25000
+    ],
+    [
+     0.0422,
+     40000
+    ],
+    [
+     0.0458,
+     60000
+    ]
+   ],
+   "married": [
+    [
+     0.0211,
+     0
+    ],
+    [
+     0.0281,
+     10000
+    ],
+    [
+     0.0316,
+     25000
+    ],
+    [
+     0.0422,
+     40000
+    ],
+    [
+     0.0458,
+     60000
+    ]
+   ]
+  },
+  "ded": {
+   "single": 2000,
+   "married": 4000
+  },
+  "credit": {
+   "single": 0,
+   "married": 0
+  },
+  "dedPhase": null,
+  "recapture": "Guard pay is exempt only on Title 10 orders.",
+  "agrExempt": false,
+  "drillExempt": false,
+  "atExempt": false,
+  "agrCap": null,
+  "drillAtCap": null,
+  "civTechExempt": false,
+  "src": "https://www.wvlegislature.gov/Bill_Text_HTML/2026_SESSIONS/RS/bills/sb392%20sub1%20enr.pdf ; https://tax.wv.gov/Documents/TSD/tsd443.pdf",
+  "confidence": "confirmed"
+ },
+ "WY": {
+  "name": "Wyoming",
+  "year": 2026,
+  "brackets": {
+   "single": [],
+   "married": []
+  },
+  "ded": {
+   "single": 0,
+   "married": 0
+  },
+  "credit": {
+   "single": 0,
+   "married": 0
+  },
+  "dedPhase": null,
+  "recapture": null,
+  "agrExempt": true,
+  "drillExempt": true,
+  "atExempt": true,
+  "agrCap": null,
+  "drillAtCap": null,
+  "civTechExempt": true,
+  "src": "https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/",
+  "confidence": "secondary"
+ }
+}
