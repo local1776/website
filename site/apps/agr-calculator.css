@@ -344,8 +344,21 @@ footer{border-top:1px solid var(--ink);margin-top:22px;padding:14px 0;font-size:
   .wys em{font-style:normal;font-family:var(--sans);font-size:12.5px;color:var(--muted);line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 }
 @media print{.wys{display:none!important}}
-/* calculator switched off while it is being updated (Dec 17 2026): remove with the "disabled" marks in the page */
-fieldset:disabled input,fieldset:disabled select{background:#e4e7eb!important;color:#8a919c!important;border-color:#dcdfe4!important;cursor:not-allowed;opacity:1}
-fieldset:disabled label,fieldset:disabled legend,fieldset:disabled .hint{color:#8a919c!important}
-#go:disabled,#go:disabled:hover{background:#c3c8cf!important;border-color:#c3c8cf!important;color:#fff!important;cursor:not-allowed;box-shadow:none}
-.ack:has(input:disabled){color:#8a919c;cursor:not-allowed}
+/* the COLA switch and its percent box (1.6): three parts in one row, one height */
+.colaSeg{display:flex;white-space:nowrap}
+.colaSeg .segbtn{height:30px;padding:0 10px}
+.colaSeg .segbtn+.segbtn{border-radius:0;margin-left:-1px}
+.colaPct{position:relative;display:block;margin-left:-1px}
+.colaPct input[type=number]{width:62px;height:30px;padding:0 22px 0 8px;border:1px solid var(--navy);border-radius:0 4px 4px 0;font-size:.82rem;font-weight:700;color:var(--navy);text-align:right;-moz-appearance:textfield;appearance:textfield}
+.colaPct input::-webkit-outer-spin-button,.colaPct input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.colaPct span{position:absolute;right:8px;top:0;line-height:30px;font-family:var(--sans);font-size:.76rem;font-weight:700;color:var(--navy);pointer-events:none}
+@media (max-width:700px){.colaSeg .segbtn,.colaPct input[type=number]{height:36px}.colaPct input[type=number]{font-size:16px;width:68px}.colaPct span{line-height:36px}}
+#printDoc .colaSeg{display:none!important}
+/* printing (1.6): nothing left alone on an extra page */
+#printDoc .pPage.tall .callout p{font-size:8.4pt;line-height:1.38}
+#printDoc .pPage.tall .callout .small{font-size:6.2pt;line-height:1.34}
+#printDoc .pPage.first .callout{margin-bottom:5pt;padding:5pt 9pt}
+#printDoc .pPage.first .callout p{line-height:1.36}
+#printDoc .fineprint{font-size:6pt;line-height:1.3}
+#printDoc .fineMethod li,#printDoc .fineMethod .inner,#printDoc .fineMethod p{font-size:6.3pt;line-height:1.3}
+#printDoc .fineMethod .noteItem{font-size:6.1pt;line-height:1.3;margin:0 0 1.4pt}
