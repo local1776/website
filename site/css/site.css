@@ -1814,6 +1814,7 @@ h2,h3,h4,dt,figcaption{text-wrap:balance}
 .deck.sub,.deck.g-wide{text-wrap:balance}
 /* Active Cases: agency, type and status never wrap (Dec 8 2026); the subject takes what is left and breaks "pretty" */
 .cases td[data-l="Agency"],.cases td[data-l="Type"],.cases td[data-l="Status"]{white-space:nowrap}
+.cases td[data-l="Agency"]:has(.ph){white-space:normal}   /* a two-part name breaks after its comma, never cut off (Dec 17 2026) */
 .cases td[data-l="Subject"]{text-wrap:pretty}
 /* two lists (Dec 14 2026): each under its own heading, the columns of both lined up */
 .active-h{margin:24px 0 8px;white-space:nowrap}
