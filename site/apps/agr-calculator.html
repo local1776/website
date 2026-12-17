@@ -17,10 +17,11 @@
   </div>
 </header>
 <div class="wrap">
+<div class="callout warn" role="note"><h3>We Are Updating This Calculator</h3><p>We're making it even better and more accurate. Check back soon.</p></div>
 
 <div class="privacy"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><div><strong>Your Privacy:</strong> Nothing you type leaves your device. No server, no account, no cookies, no tracking. All the math happens right here in your browser. Close the page and it's gone.</div></div>
 
-<fieldset>
+<fieldset disabled>
 <legend><svg class="ico" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-right:6px"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>Let's Start with You</legend>
 <div class="grid">
   <div><label class="iconlbl" for="fname"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 19a4 4 0 0 0-8 0"/><path d="M16 10h2"/><path d="M16 14h2"/><circle cx="9" cy="12" r="3"/><rect x="2" y="5" width="20" height="14" rx="2"/></svg> What's Your First Name?</label><input type="text" id="fname" maxlength="20" placeholder="First name"></div>
@@ -40,7 +41,7 @@
 </fieldset>
 
 <div class="split">
-<fieldset>
+<fieldset disabled>
 <legend><svg class="ico" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-right:6px"><path d="M12 12h.01"/><path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M22 13a18.15 18.15 0 0 1-20 0"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg>Your Civilian Job</legend>
 <div class="grid2">
   <div><label for="paysys">Civilian Pay System</label><select id="paysys"><option value="" disabled selected>Select</option><option value="WG">WG (Wage Grade)</option><option value="WL">WL (Leader)</option><option value="WS">WS (Supervisor)</option><option value="GS">GS (General Schedule)</option></select></div>
@@ -54,7 +55,7 @@
   <div><label for="tspBalCiv">Civilian TSP Balance ($): Optional</label><input type="number" id="tspBalCiv" min="0" step="1" placeholder="Optional"><div class="hint">It's yours on every path, so it doesn't change who comes out ahead. Enter it to see what your whole TSP could be worth at 60.</div></div>
 </div>
 </fieldset>
-<fieldset>
+<fieldset disabled>
 <legend><svg class="ico" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-right:6px"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg>Your Military Job</legend>
 <div class="grid2">
   <div><label for="grade">Military Grade</label><select id="grade"></select><div class="hint">Pick the grade you currently hold.</div></div>
@@ -79,16 +80,17 @@
 <p style="margin-top:6px"><b>What's not counted:</b> your current TSP balance (it's yours and goes with you on every path), future raises, civilian promotions, and inflation. Military rank follows the highest grade you say you expect to reach, the same way on every path in uniform. Also not counted: any job you take after you leave full-time duty, and special pays and allowances your particular job or career field may draw: hazardous duty pay, environmental differentials, incentive pays, or bonuses. Everything is in today's dollars.</p>
 <p style="margin-top:6px"><b>Career-length assumptions:</b> the Technician works to Minimum Retirement Age, or to the same day the AGR path would end when that is later, so neither side gets extra years. <b>The AGR figure is a best case.</b> It assumes the Guard keeps you until you finish 20 years of active service. Nobody can promise you that. An AGR serves at the pleasure of the Guard, so the results also show what happens if your AGR tour gets cut short. Full details on every assumption are in the methodology at the bottom of the page.</p>
 <div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--line)">
-  <label class="ack"><input type="checkbox" id="ack1"> <span>I've read what this tool does and doesn't count.</span></label>
-  <label class="ack"><input type="checkbox" id="ack2"> <span>I understand this is an educational estimate, not financial, tax, or legal advice.</span></label>
+  <label class="ack"><input type="checkbox" id="ack1" disabled> <span>I've read what this tool does and doesn't count.</span></label>
+  <label class="ack"><input type="checkbox" id="ack2" disabled> <span>I understand this is an educational estimate, not financial, tax, or legal advice.</span></label>
 </div>
 </div>
 
 <div class="callout hide" id="formMsg" style="border-left-color:var(--bad)" role="alert"></div>
 
-<div style="margin:0 0 14px"><button id="go">Show Me the Numbers</button></div>
+<div style="margin:0 0 14px"><button id="go" disabled>Show Me the Numbers</button></div>
 
 <div id="results" class="hide">
+<div class="callout warn" role="note"><h3>We Are Updating This Calculator</h3><p>We're making it even better and more accurate. Check back soon.</p></div>
 
 <div class="callout warn hide" id="softNote"></div>
 
@@ -893,7 +895,7 @@ function agrColHTML(a,ret,inp){
   const govNoteSec=inp.retsys==='brs'?`<div class="sec nosep"><div class="plain" style="font-size:.78rem">BRS reality check: this is not the retirement the old-timers got. The old system guaranteed 2.5% per year of service. BRS cut the guaranteed pension to 2%, and the difference is supposed to come out of <i>your own</i> TSP contributions. Put nothing in, and you'll retire with less than any pre-2018 military retiree ever did.</div></div>`:'<div class="sec"></div>';
   return paySec+noteSec+bankSec+govSec+govNoteSec;
 }
-function render(scroll){
+function render(scroll){ return; /* switched off while the calculator is being updated (Dec 17 2026) */
   { const chk=checkForm(); if(chk.missing.length||chk.problems.length){ showFormMsg(chk); $('results').classList.add('hide'); $('methodBox').classList.add('hide'); $('formMsg').scrollIntoView({behavior:'smooth',block:'center'}); return; } hideFormMsg(); }
   const inp=inputs();
   if(scroll!==false) JOB_W=null; // a fresh run starts the job card at the top-step pay of the member's own Technician grade
@@ -1407,7 +1409,7 @@ function buildPrintDoc(){
   // ---- PAGE 1: title, bottom line, three paths, read-first fine print footer ----
   const p1=mk('pPage first');
   p1.appendChild(mk('pTitle',"Technician vs. AGR: The Math They Don't Want You to Know"));
-  p1.appendChild(mk('pSub','LIUNA Local 1776 \u00b7 local1776.org/agr-calculator \u00b7 2026 pay tables, updated Dec. 16, 2026 \u00b7 printed '+new Date().toLocaleDateString()));
+  p1.appendChild(mk('pSub','LIUNA Local 1776 \u00b7 local1776.org/agr-calculator \u00b7 2026 pay tables \u00b7 We are updating this calculator to make it even better and more accurate. \u00b7 printed '+new Date().toLocaleDateString()));
   const hd=cloneById('headline'); harvest(hd,'The Bottom Line'); p1.appendChild(hd);
   const rp=cloneById('reality'); harvest(rp,'Three Paths'); rp.classList.add('threePaths'); p1.appendChild(rp);
   const rf=cloneById('readFirst'); rf.className='fineprint'; rf.removeAttribute('style');
