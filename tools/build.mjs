@@ -474,7 +474,7 @@ function casesHtml() {
   // every open case the Local is working on, as the app writes it and in its order (by agency, then type: Ben, Dec 8 2026);
   // no Filed column any more (the app stopped sending a date)
   // short names for the long National Guard Bureau ones, to save space (Ben, Dec 18 2026)
-  const SHORT_UNIT = { 'National Guard Bureau, Army National Guard': 'NGB ARNG', 'National Guard Bureau, Army National Guard Professional Education Center': 'Professional Education Center ARNG' };
+  const SHORT_UNIT = { 'National Guard Bureau, Army National Guard': 'National Guard Bureau (ARNG)', 'National Guard Bureau, Army National Guard Professional Education Center': 'Professional Education Center (ARNG)' };
   const unitName = u => SHORT_UNIT[u] || u;
   const row = k => `<tr><td data-l="Agency">${unitName(k.unit).includes(', ') ? phrases(unitName(k.unit)) : esc(unitName(k.unit))}</td><td data-l="Type">${esc(k.type)}</td><td data-l="Subject">${esc(k.subject)}</td><td data-l="Status">${esc(k.status)}</td></tr>`;
   const group = (name, list) => `<h3 class="rhead active-h">${name} &middot; ${list.length} ${list.length === 1 ? 'Case' : 'Cases'}</h3>
