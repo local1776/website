@@ -476,9 +476,22 @@ function casesHtml() {
   // short names for the long National Guard Bureau ones, to save space (Ben, Dec 18 2026)
   const SHORT_UNIT = { 'National Guard Bureau, Army National Guard': 'National Guard Bureau (ARNG)', 'National Guard Bureau, Army National Guard Professional Education Center': 'Professional Education Center (ARNG)' };
   const unitName = u => SHORT_UNIT[u] || u;
-  const row = k => `<tr><td data-l="Agency">${unitName(k.unit).includes(', ') ? phrases(unitName(k.unit)) : esc(unitName(k.unit))}</td><td data-l="Type">${esc(k.type)}</td><td data-l="Subject">${esc(k.subject)}</td><td data-l="Status">${esc(k.status)}</td></tr>`;
+  // grouped by agency (Ben, Dec 19 2026): the agency's name once, its cases under it with no line between them, a line
+  // between agencies. Agencies A to Z by the app's full name, so the two short Guard Bureau names stay together.
+  const row = (k, first) => `<tr><td data-l="Agency">${first ? esc(unitName(k.unit)) : `<span class="ag-sr">${esc(unitName(k.unit))}</span>`}</td><td data-l="Type">${esc(k.type)}</td><td data-l="Subject">${esc(k.subject)}</td><td data-l="Status">${esc(k.status)}</td></tr>`;
+  const byAgency = list => {
+    const m = new Map();
+    for (const k of list) { if (!m.has(k.unit)) m.set(k.unit, []); m.get(k.unit).push(k); }
+    return [...m].sort((x, y) => x[0].localeCompare(y[0], 'en'))
+      .map(([, l]) => `<tbody class="ag-g">${l.map((k, i) => row(k, i === 0)).join('')}</tbody>`).join('\n        ');
+  };
   const group = (name, list) => `<h3 class="rhead active-h">${name} &middot; ${list.length} ${list.length === 1 ? 'Case' : 'Cases'}</h3>
-    ${table(list.length ? list.map(row).join('') : note('No open cases right now.'))}`;
+    ${list.length ? `<div class="cases ag-list">
+      <table>
+        <thead><tr><th>Agency</th><th>Type</th><th>Subject</th><th>Status</th></tr></thead>
+        ${byAgency(list)}
+      </table>
+    </div>` : table(note('No open cases right now.'))}`;
   return group('Individual Employee Representation', AGENCIES.cases.filter(k => !isFlra(k))) + '\n    ' +
     group('Union Cases Before the FLRA', AGENCIES.cases.filter(isFlra));
 }

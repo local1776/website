@@ -1849,6 +1849,23 @@ h2,h3,h4,dt,figcaption{text-wrap:balance}
   .cases .empty-row{display:block}
 }
 
+/* Active Cases grouped by agency (Ben, Dec 19 2026): the name once, its cases with no line between them, a line between agencies */
+.ag-list tbody.ag-g{border-bottom:1px solid var(--rule)}
+.ag-list tbody.ag-g:last-child{border-bottom:0}
+.ag-list tbody.ag-g td{border-bottom:0;padding-top:5px;padding-bottom:5px}
+.ag-list tbody.ag-g tr:first-child td{padding-top:11px}
+.ag-list tbody.ag-g tr:last-child td{padding-bottom:11px}
+.ag-list td[data-l="Agency"]{font-weight:600}
+.ag-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:900px){
+  .ag-list tbody.ag-g{display:block}
+  .ag-list tbody.ag-g tr{border-bottom:0;padding:5px 14px}
+  .ag-list tbody.ag-g tr:first-child{padding-top:11px}
+  .ag-list tbody.ag-g tr:last-child{padding-bottom:11px}
+  .ag-list tbody.ag-g td,.ag-list tbody.ag-g tr:first-child td,.ag-list tbody.ag-g tr:last-child td{padding:0}
+  .ag-list tbody.ag-g tr:not(:first-child) td[data-l="Agency"]{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+}
+
 /* Agencies panel: representatives in two compact lines each (name · title / phone · email); past four, a fold */
 .plist.rplist li{display:block;padding:8px 0}
 .rp-h{display:flex;align-items:baseline;gap:8px;min-width:0;white-space:nowrap}
