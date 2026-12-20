@@ -235,6 +235,10 @@ details.branch .plist{padding:0 14px 6px}
 .pane.p0{grid-row:1/3}
 .pane img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%;opacity:0;transition:opacity 1.6s ease;filter:saturate(1.15) contrast(1.08) brightness(1.04)}   /* a little more color and snap: the photos looked "anemic" (Ben, Nov 22 2026) */
 .pane img.on{opacity:1}
+/* the F-15's afterburner (photo 02, Dec 20 2026): a layer over the plume only, laid over the photo's crop by site.js */
+.burner{position:absolute;pointer-events:none;opacity:0;transition:opacity 1.6s ease}
+.burner.on{opacity:1}
+.burner .add{mix-blend-mode:screen}
 .pane.p0::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(5,16,34,.34) 0%,rgba(5,16,34,.08) 30%,rgba(5,16,34,0) 55%);pointer-events:none}   /* darker only behind the card, so it pops (Ben, Nov 20 2026) */
 @media (min-width:641px) and (max-width:1199px){.hero{--edge:8px}.panes{grid-template-columns:max(56%,394px) minmax(0,1fr) minmax(0,1fr)}}
 @media (min-width:641px) and (max-width:1023px){.panes{height:400px}}

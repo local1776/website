@@ -54,14 +54,14 @@
     var swap = function (p) {
       var old = p.im; p.next.offsetWidth; p.next.classList.add('on'); old.classList.remove('on');
       setTimeout(function () { (old.parentNode.tagName === 'PICTURE' ? old.parentNode : old).remove(); }, 2000);
-      queue.push(p.id); p.im = p.next; p.id = p.nextId; p.next = null; prep(p);
+      queue.push(p.id); p.im = p.next; p.id = p.nextId; p.next = null; prep(p); burnSync();
     };
     var schedule = function () { var n = Date.now(); panes.forEach(function (p) { p.due = n + (phone.matches ? 6000 : START[p.i]); }); };
     var begin = function () {   // at the start, and when a phone is turned
       panes.forEach(drop);
       var up = shown().map(function (p) { return p.id; });
       queue = SD.order.filter(function (x) { return !has(up, x); });
-      shown().forEach(prep); schedule();
+      shown().forEach(prep); schedule(); burnSync();
     };
     setInterval(function () {
       if (!playing || document.hidden) return;
@@ -74,8 +74,109 @@
     var wake = function () { if (!document.hidden) shown().forEach(function (p) { [p.im, p.next].forEach(function (im) { if (im && im.complete) again(im); }); }); };
     ['online', 'pageshow'].forEach(function (e) { window.addEventListener(e, wake); });
     document.addEventListener('visibilitychange', function () { if (!document.hidden) { wake(); schedule(); } });
-    var set = function (on) { playing = on; if (on) schedule(); ctl.innerHTML = on ? PAUSE : PLAY; ctl.setAttribute('aria-label', on ? 'Pause the photos' : 'Play the photos'); ctl.title = on ? 'Pause' : 'Play'; };
+    var set = function (on) { playing = on; if (on) { schedule(); burnGo(); } ctl.innerHTML = on ? PAUSE : PLAY; ctl.setAttribute('aria-label', on ? 'Pause the photos' : 'Play the photos'); ctl.title = on ? 'Pause' : 'Play'; };
     ctl.addEventListener('click', function () { set(!playing); });
+    // ---------- the F-15's afterburner comes alive (photo 02; Ben, Dec 20 2026) ----------
+    // Over the plume only: the flame's glow flickers unevenly, the plume's length pulses a little, faint shock diamonds come and
+    // go, and the air in and behind the plume shimmers (the photo itself, rippled by moving noise). The rest of the photo is
+    // untouched. Places are in the photo's own 1800 x 1200 frame, laid over the window's crop. Stops with the pause button,
+    // for reduced motion, and while the page is hidden.
+    var BURN = '02', NS = 'http://www.w3.org/2000/svg', burners = [], burnRaf = 0, burnN = 0;
+    var sv = function (tag, at, parent) { var e = document.createElementNS(NS, tag); for (var k in at) e.setAttribute(k, at[k]); if (parent) parent.appendChild(e); return e; };
+    var PLUME = '40,702 200,684 352,670 470,674 470,762 352,750 232,724 120,712';
+    var flick = function (lo, hi) {   // smooth random flicker: eases toward a new random level every 40-140 ms
+      var v = Math.random(), to = Math.random(), next = 0;
+      return function (now) { if (now > next) { to = Math.random(); next = now + lo + Math.random() * (hi - lo); } v += (to - v) * 0.35; return v; };
+    };
+    var placeBurner = function (b) {
+      var W = b.pane.clientWidth, H = b.pane.clientHeight, s = Math.max(W / 1800, H / 1200);
+      var pos = (b.im.style.objectPosition || SD.focus[BURN] || '50% 35%').split(' ').map(function (x) { return parseFloat(x) / 100; });
+      b.svg.style.width = 1800 * s + 'px'; b.svg.style.height = 1200 * s + 'px';
+      b.svg.style.left = (W - 1800 * s) * pos[0] + 'px'; b.svg.style.top = (H - 1200 * s) * (pos[1] || 0.5) + 'px';
+    };
+    var addBurner = function (p) {
+      var im = p.im, href = src(p, p.id), n = ++burnN, id = function (x) { return 'ab' + n + x; };
+      var svg = sv('svg', { 'class': 'burner', viewBox: '0 0 1800 1200', 'aria-hidden': 'true', focusable: 'false' });
+      var defs = sv('defs', {}, svg);
+      // shimmer: fractal noise stretched along the plume, moved by translating the copy while its picture stays put
+      var haze = sv('filter', { id: id('h'), filterUnits: 'userSpaceOnUse', x: 0, y: 600, width: 520, height: 220, 'color-interpolation-filters': 'sRGB' }, defs);
+      var turb = sv('feTurbulence', { type: 'fractalNoise', baseFrequency: '0.008 0.05', numOctaves: 2, seed: 7, result: 'n' }, haze);
+      var disp = sv('feDisplacementMap', { 'in': 'SourceGraphic', in2: 'n', scale: 8, xChannelSelector: 'R', yChannelSelector: 'G' }, haze);
+      var look = function (f) {
+        sv('feColorMatrix', { type: 'saturate', values: 1.15 }, f);
+        var ct = sv('feComponentTransfer', {}, f);
+        ['feFuncR', 'feFuncG', 'feFuncB'].forEach(function (c) { sv(c, { type: 'linear', slope: (1.08 * 1.04).toFixed(4), intercept: (-0.04 * 1.04).toFixed(4) }, ct); });
+      };
+      look(haze);
+      // the flame copy: only warm pixels count (red over blue), so the gray sky around the plume never lightens
+      var warm = sv('filter', { id: id('w'), filterUnits: 'userSpaceOnUse', x: 0, y: 600, width: 520, height: 220, 'color-interpolation-filters': 'sRGB' }, defs);
+      look(warm);
+      sv('feColorMatrix', { type: 'matrix', values: '1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  2.6 0 -2.6 0 -0.06' }, warm);
+      var soft = sv('filter', { id: id('s'), x: '-50%', y: '-50%', width: '200%', height: '200%' }, defs);
+      sv('feGaussianBlur', { stdDeviation: 16 }, soft);
+      var soft2 = sv('filter', { id: id('t'), x: '-20%', y: '-50%', width: '140%', height: '200%' }, defs);
+      sv('feGaussianBlur', { stdDeviation: 5 }, soft2);
+      var hm = sv('mask', { id: id('hm'), maskUnits: 'userSpaceOnUse', x: 0, y: 0, width: 1800, height: 1200 }, defs);
+      sv('ellipse', { cx: 215, cy: 712, rx: 215, ry: 46, fill: '#fff', filter: 'url(#' + id('s') + ')' }, hm);
+      sv('ellipse', { cx: 372, cy: 714, rx: 32, ry: 44, fill: '#000', filter: 'url(#' + id('t') + ')' }, hm);   // the nozzle rims stay crisp
+      var fm = sv('mask', { id: id('fm'), maskUnits: 'userSpaceOnUse', x: 0, y: 0, width: 1800, height: 1200 }, defs);
+      sv('polygon', { points: PLUME, fill: '#fff', filter: 'url(#' + id('t') + ')' }, fm);
+      var glow = sv('radialGradient', { id: id('g') }, defs);
+      [['0', '#fff6dc', '.95'], ['.3', '#ffc27a', '.6'], ['.65', '#ff7b2e', '.22'], ['1', '#ff5a1a', '0']].forEach(function (st) { sv('stop', { offset: st[0], 'stop-color': st[1], 'stop-opacity': st[2] }, glow); });
+      var core = sv('radialGradient', { id: id('c') }, defs);
+      [['0', '#fffbe8', '.9'], ['.5', '#ffd59a', '.35'], ['1', '#ffb070', '0']].forEach(function (st) { sv('stop', { offset: st[0], 'stop-color': st[1], 'stop-opacity': st[2] }, core); });
+      // layers, bottom to top
+      var hg = sv('g', { mask: 'url(#' + id('hm') + ')' }, svg);
+      var hi = sv('image', { href: href, x: 0, y: 0, width: 1800, height: 1200, preserveAspectRatio: 'none', filter: 'url(#' + id('h') + ')' }, hg);
+      var fg = sv('g', { mask: 'url(#' + id('fm') + ')', 'class': 'add' }, svg);
+      var fi = sv('image', { href: href, x: 0, y: 0, width: 1800, height: 1200, preserveAspectRatio: 'none', filter: 'url(#' + id('w') + ')' }, fg);
+      var long = sv('ellipse', { cx: 230, cy: 708, rx: 200, ry: 22, fill: 'url(#' + id('g') + ')', 'class': 'add' }, svg);
+      var dia = [312, 262, 214, 170].map(function (x, i) { return sv('ellipse', { cx: x, cy: 707 - i, rx: 15 - i * 2, ry: 7 - i, fill: 'url(#' + id('c') + ')', 'class': 'add' }, svg); });
+      var noz = sv('ellipse', { cx: 372, cy: 714, rx: 78, ry: 62, fill: 'url(#' + id('g') + ')', 'class': 'add' }, svg);
+      p.el.appendChild(svg);
+      var b = { pane: p.el, im: im, svg: svg, t0: performance.now(), dx: 0, dy: 0, last: 0,
+        turb: turb, disp: disp, haze: haze, hi: hi, fi: fi, long: long, dia: dia, noz: noz,
+        f1: flick(40, 110), f2: flick(90, 220), fd: dia.map(function () { return flick(50, 160); }) };
+      placeBurner(b); burners.push(b);
+      svg.getBoundingClientRect(); svg.classList.add('on');
+      burnGo();
+    };
+    var dropBurner = function (b) {
+      burners = burners.filter(function (x) { return x !== b; });
+      b.svg.classList.remove('on'); setTimeout(function () { b.svg.remove(); }, 2000);
+    };
+    var burnFrame = function (now) {
+      burnRaf = 0;
+      if (!burners.length || !playing || document.hidden) return;
+      burnRaf = requestAnimationFrame(burnFrame);
+      burners.forEach(function (b) {
+        if (now - b.last < 33) return;   // about 30 frames a second is plenty
+        var dt = Math.min(0.1, (now - (b.last || now)) / 1000), t = (now - b.t0) / 1000; b.last = now;
+        var a = b.f1(now), c = b.f2(now);
+        // heat moves back with the exhaust and rises a little
+        b.dx -= 70 * dt; b.dy -= 14 * dt;
+        b.hi.setAttribute('x', -b.dx); b.hi.setAttribute('y', -b.dy); b.hi.setAttribute('transform', 'translate(' + b.dx.toFixed(1) + ' ' + b.dy.toFixed(1) + ')');
+        b.haze.setAttribute('x', -b.dx); b.haze.setAttribute('y', 600 - b.dy);
+        b.turb.setAttribute('baseFrequency', (0.008 + 0.0012 * Math.sin(t * 0.9)).toFixed(5) + ' ' + (0.05 + 0.006 * Math.sin(t * 1.3 + 1)).toFixed(5));
+        b.disp.setAttribute('scale', (6 + 3 * c + 1.5 * Math.sin(t * 2.7)).toFixed(2));
+        // the flame: its length pulses from the nozzle, its glow flickers
+        b.fi.setAttribute('transform', 'translate(372 0) scale(' + (1 + 0.045 * (c - 0.5) + 0.02 * a).toFixed(4) + ' ' + (1 + 0.025 * (a - 0.5)).toFixed(4) + ') translate(-372 0)');
+        b.fi.style.opacity = (0.18 + 0.32 * a).toFixed(3);
+        b.long.style.opacity = (0.12 + 0.2 * c + 0.08 * a).toFixed(3);
+        b.noz.style.opacity = (0.3 + 0.35 * a + 0.06 * Math.sin(t * 5.1)).toFixed(3);
+        b.dia.forEach(function (d, i) { d.style.opacity = ((0.08 + 0.3 * b.fd[i](now)) * (0.6 + 0.4 * a)).toFixed(3); });
+      });
+    };
+    var burnGo = function () { if (!burnRaf && burners.length && playing && !document.hidden) burnRaf = requestAnimationFrame(burnFrame); };
+    var burnSync = function () {   // after any photo change: a burner on the F-15 wherever it shows, none anywhere else
+      burners.slice().forEach(function (b) { if (!panes.some(function (p) { return p.el === b.pane && p.im === b.im && p.id === BURN; })) dropBurner(b); });
+      if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      shown().forEach(function (p) { if (p.id === BURN && !burners.some(function (b) { return b.im === p.im; })) addBurner(p); });
+    };
+    // re-laid whenever a window changes size (the large one settles its width after the fonts load)
+    var burnRO = window.ResizeObserver ? new ResizeObserver(function () { burners.forEach(placeBurner); }) : null;
+    if (burnRO) panes.forEach(function (p) { burnRO.observe(p.el); }); else window.addEventListener('resize', function () { burners.forEach(placeBurner); });
+    document.addEventListener('visibilitychange', burnGo);
     // the large photo ends under the end of the word Contact, and the grill is drawn in the screen's own dots
     var contact = document.querySelector('.nav a[href="/contact-us"]'), heroEl = document.querySelector('.hero');
     var fit = function () {
