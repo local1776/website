@@ -479,16 +479,21 @@ function casesHtml() {
   // grouped by agency (Ben, Dec 19 2026): the agency's name once, its cases under it with no line between them, a line
   // between agencies. Agencies A to Z by the app's full name, so the two short Guard Bureau names stay together.
   const row = (k, first) => `<tr><td data-l="Agency">${first ? esc(unitName(k.unit)) : `<span class="ag-sr">${esc(unitName(k.unit))}</span>`}</td><td data-l="Type">${esc(k.type)}</td><td data-l="Subject">${esc(k.subject)}</td><td data-l="Status">${esc(k.status)}</td></tr>`;
+  // which map unit each agency belongs to, so picking a unit on the map shows only its cases (Ben, Dec 20 2026).
+  // The National Guard Bureau cases (NGB, NGB ARNG, PEC) go with the Army National Guard unit (PEC and TARC), whose contract is with NGB.
+  const unitOf = name => /^National Guard Bureau/.test(name) ? 'ARNG'
+    : (units.find(u => u.code !== 'ARNG' && name.startsWith(u.line1 + ' ')) || {}).code || '';
   const byAgency = list => {
     const m = new Map();
     for (const k of list) { if (!m.has(k.unit)) m.set(k.unit, []); m.get(k.unit).push(k); }
     return [...m].sort((x, y) => x[0].localeCompare(y[0], 'en'))
-      .map(([, l]) => `<tbody class="ag-g">${l.map((k, i) => row(k, i === 0)).join('')}</tbody>`).join('\n        ');
+      .map(([u, l]) => `<tbody class="ag-g" data-unit="${unitOf(u)}">${l.map((k, i) => row(k, i === 0)).join('')}</tbody>`).join('\n        ');
   };
-  const group = (name, list) => `<h3 class="rhead active-h">${name} &middot; ${list.length} ${list.length === 1 ? 'Case' : 'Cases'}</h3>
+  const group = (name, list) => `<h3 class="rhead active-h">${name} &middot; <span class="ag-c">${list.length} ${list.length === 1 ? 'Case' : 'Cases'}</span></h3>
     ${list.length ? `<div class="cases ag-list">
       <table>
         <thead><tr><th>Agency</th><th>Type</th><th>Subject</th><th>Status</th></tr></thead>
+        <tbody class="ag-none" hidden><tr><td colspan="4" class="empty-row">No open cases right now.</td></tr></tbody>
         ${byAgency(list)}
       </table>
     </div>` : table(note('No open cases right now.'))}`;

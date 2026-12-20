@@ -409,11 +409,26 @@
         (sites.length ? '' : '<p class="panel-note">No work sites on file for this unit yet.</p>');
     };
 
+    // Active Cases follow the map (Ben, Dec 20 2026): a unit picked shows only its agencies' cases; the full map shows them all
+    var filterCases = function (code) {
+      document.querySelectorAll('.ag-list').forEach(function (list) {
+        var n = 0, last = null, none = list.querySelector('tbody.ag-none'), head = list.previousElementSibling;
+        list.querySelectorAll('tbody.ag-g').forEach(function (tb) {
+          var on = !code || tb.getAttribute('data-unit') === code;
+          tb.hidden = !on; tb.classList.remove('ag-last');
+          if (on) { n += tb.rows.length; last = tb; }
+        });
+        if (last) last.classList.add('ag-last');
+        if (none) none.hidden = n > 0;
+        var c = head && head.querySelector('.ag-c');
+        if (c) c.textContent = n + (n === 1 ? ' Case' : ' Cases');
+      });
+    };
     var select = function (code, fromClick) {
       var u = DATA.units.filter(function (x) { return x.code === code; })[0];
       if (!u) return;
       current = u; closeCard();
-      render(u);
+      render(u); filterCases(code);
       atlas.querySelectorAll('[data-unit]').forEach(function (el) {
         var on = el.getAttribute('data-unit') === code;
         if (el.tagName === 'A') { if (on) el.setAttribute('aria-current', 'true'); else el.removeAttribute('aria-current'); }
@@ -438,7 +453,7 @@
     var showUS = function () {
       closeCard(); pinsG.innerHTML = ''; roadsG.innerHTML = ''; labelsG.innerHTML = ''; waterG.innerHTML = ''; streetsG.innerHTML = ''; if (credit) credit.hidden = true;
       if (selLine) { selLine.remove(); selLine = null; }
-      current = null; stateVB = null;
+      current = null; stateVB = null; filterCases(null);
       svg.classList.remove('zoomed', 'z2', 'z3', 'z5'); mapBox.classList.remove('zoomed');
       atlas.querySelectorAll('[data-unit]').forEach(function (el) { el.classList.remove('sel'); if (el.tagName === 'A') el.removeAttribute('aria-current'); });
       animateTo(HOME);

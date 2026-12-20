@@ -1851,7 +1851,8 @@ h2,h3,h4,dt,figcaption{text-wrap:balance}
 
 /* Active Cases grouped by agency (Ben, Dec 19 2026): the name once, its cases with no line between them, a line between agencies */
 .ag-list tbody.ag-g{border-bottom:1px solid var(--rule)}
-.ag-list tbody.ag-g:last-child{border-bottom:0}
+.ag-list tbody.ag-g:last-child,.ag-list tbody.ag-g.ag-last{border-bottom:0}
+.ag-list tbody[hidden]{display:none!important}   /* a unit picked on the map shows only its cases (Dec 20 2026) */
 .ag-list tbody.ag-g td{border-bottom:0;padding-top:5px;padding-bottom:5px}
 .ag-list tbody.ag-g tr:first-child td{padding-top:11px}
 .ag-list tbody.ag-g tr:last-child td{padding-bottom:11px}
