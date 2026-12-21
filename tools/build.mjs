@@ -347,30 +347,54 @@ const unCdata = s => s.replace(/^\s*<!\[CDATA\[([\s\S]*?)\]\]>\s*$/, '$1');
 const plain = s => unCdata(s).replace(/<[^>]+>/g, '').replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(+d)).replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16)))
   .replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
 const pick = (s, t) => { const m = s.match(new RegExp(`<${t}[^>]*>([\\s\\S]*?)</${t}>`)); return m ? plain(m[1]) : ''; };
-async function readFeed(f, n = 5) {
+// Each story: its headline, the outlet's own one-line summary, its day, its writer, and the address of its picture with the credit.
+// ⛔ The picture is never copied: the page shows it from the outlet's own site (like the Union App's News page), and only from
+// that outlet's own address. Government Executive's feed gives a 618px picture; its own 860px copy is used when it answers.
+const words = (s, n) => { s = s || ''; if (s.length <= n) return s; const c = s.slice(0, n); return c.slice(0, c.lastIndexOf(' ')).replace(/[,;:\s]+$/, '') + '\u2026'; };
+async function readFeed(f, n = 6) {
   const r = await fetch(f.url, { headers: { 'User-Agent': 'Mozilla/5.0 (LIUNA Local 1776 site build)' }, signal: AbortSignal.timeout(20000) });
   if (!r.ok) throw new Error(`${f.url} ${r.status}`);
-  const xml = await r.text();
-  return [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].slice(0, n).map(m => ({
-    title: pick(m[1], 'title'), link: pick(m[1], 'link'), by: pick(m[1], 'dc:creator'), date: new Date(pick(m[1], 'pubDate')),
-  })).filter(i => i.title && i.link);
+  const xml = await r.text(), host = new URL(f.home).hostname.replace(/^www\./, '');
+  const items = [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].slice(0, n).map(m => {
+    const it = m[1], pic = ((it.match(/<media:content\b[^>]*\burl="([^"]+)"/) || [])[1] || '').replace(/&amp;/g, '&');
+    const own = /^https:\/\//.test(pic) && (u => u === host || u.endsWith('.' + host))(new URL(pic).hostname);
+    const title = pick(it, 'title'), sum = pick(it, 'description');
+    return { title, link: pick(it, 'link'), by: pick(it, 'dc:creator'), date: new Date(pick(it, 'pubDate')),
+      sum: sum && sum !== title ? words(sum, 300) : '', pic: own ? pic : '', credit: own ? words(pick(it, 'media:credit').replace(/^photo by\s+/i, ''), 90) : '' };
+  }).filter(i => i.title && i.link);
+  await Promise.all(items.map(async i => {   // the sharper copy, only if the outlet really has it
+    const big = /cdn\.govexec\.com\/.+\/large\.(jpg|png)$/.test(i.pic) && i.pic.replace(/large\.(jpg|png)$/, '860x394.$1');
+    if (big) try { const h = await fetch(big, { method: 'HEAD', signal: AbortSignal.timeout(8000) }); if (h.ok && /^image\//.test(h.headers.get('content-type') || '')) i.pic = big; } catch { /* keep the feed's own */ }
+  }));
+  return items;
 }
 let FEED_ITEMS = [];
+// ⭐ A NEWSPAPER FRONT (Ben, Dec 20 2026: "more of a newspaper look, with a headline, an image… similar to what the app is going to
+// have"): the lead story (the newest Workforce story with a picture, as the app picks it) with its picture, headline, summary and
+// writer; then a column for each source: its first story with picture and summary, then three more headlines. Each opens the
+// original story. A picture that fails to load is dropped and the story stays.
 async function feedsHtml() {
   if (OFFLINE) return '<p class="note">Headlines are fetched when the site is published.</p>';
   const blocks = await Promise.all(FEEDS.map(async f => {
     try { return { f, items: await readFeed(f) }; } catch (e) { console.warn('  headline feed failed:', e.message); return { f, items: [] }; }
   }));
   FEED_ITEMS = blocks;   // the header's rotating line uses the newest of these too
-  const col = (list) => list.map(({ f, items }) => `
+  const day = d => `${MONTHS[easternDay(d).getUTCMonth()].replace('.', '')} ${easternDay(d).getUTCDate()}`;
+  const when = d => `<time datetime="${d.toISOString()}">${day(d)}</time>`;
+  const pic = (i, eager) => i.pic ? `<figure class="nwp-pic"><span><img src="${esc(i.pic)}" alt="" ${eager ? '' : 'loading="lazy" '}decoding="async" referrerpolicy="no-referrer" onerror="this.closest('.nwp-pic').remove()"></span>${i.credit ? `<figcaption>${esc(i.credit)}</figcaption>` : ''}</figure>` : '';
+  const story = (i, f, cls, eager) => `<a class="${cls}" href="${esc(i.link)}" rel="noopener">${pic(i, eager)}<div class="nwp-txt"><div class="nwp-m">${f ? `<b>${esc(f.name)}</b> &middot; ` : ''}${when(i.date)}</div><h3>${esc(i.title)}</h3>${i.sum ? `<p>${esc(i.sum)}</p>` : ''}${i.by ? `<small>${esc(i.by)}</small>` : ''}</div></a>`;
+  const first = blocks.find(x => x.items.length);
+  const lead = first ? (first.items.find(i => i.pic) || first.items[0]) : null;
+  const leadF = lead ? first.f : null;
+  const col = ({ f, items }) => { const L = items.filter(i => i !== lead).slice(0, 4); return `
         <div class="feed">
           <h3><span>${esc(f.name)}</span><a class="more" href="${f.home}" rel="noopener">More &rsaquo;</a></h3>
           <p class="sub">${esc(f.sub)}</p>
-          <ul>${items.length ? items.map(i => `
-            <li><time datetime="${i.date.toISOString()}">${MONTHS[easternDay(i.date).getUTCMonth()].replace('.', '')} ${easternDay(i.date).getUTCDate()}</time><a href="${esc(i.link)}" rel="noopener">${esc(i.title)}${i.by ? `<small>${esc(i.by)}</small>` : ''}</a></li>`).join('') : '<li><span></span><span class="note">Headlines are unavailable right now.</span></li>'}
-          </ul>
-        </div>`).join('');
-  return `<div class="feeds">${col(blocks)}</div>`;
+          ${L.length ? story(L[0], null, 'nwp-first') + `<ul>${L.slice(1).map(i => `
+            <li>${when(i.date)}<a href="${esc(i.link)}" rel="noopener">${esc(i.title)}${i.by ? `<small>${esc(i.by)}</small>` : ''}</a></li>`).join('')}
+          </ul>` : '<ul><li><span></span><span class="note">Headlines are unavailable right now.</span></li></ul>'}
+        </div>`; };
+  return `${lead ? story(lead, leadF, 'nwp-lead', true) : ''}<div class="feeds">${blocks.map(col).join('')}</div>`;
 }
 
 // ---------- units, work sites and the US map ----------

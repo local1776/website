@@ -361,6 +361,27 @@ h1{font-family:var(--display);font-weight:800;font-size:clamp(32px,5.2vw,56px);l
 .feed li a{font-family:var(--serif);font-size:16px;line-height:1.35;color:var(--ink);text-decoration:none}
 .feed li a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
 .feed li small{display:block;font-size:12px;color:var(--muted);margin-top:3px}
+/* the newspaper front (Ben, Dec 20 2026): a lead story with its picture, then each source's first story with its picture.
+   The pictures show from the outlets' own sites, with their credits. */
+.nwp-lead{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:34px;align-items:center;margin-top:26px;padding-bottom:30px;border-bottom:1px solid var(--rule);color:var(--ink);text-decoration:none}
+.nwp-lead:not(:has(.nwp-pic)){grid-template-columns:1fr}
+.feed .nwp-first:not(:has(.nwp-pic)){display:block}   /* a picture that failed: the story takes the whole width, at every size */
+.nwp-pic{margin:0;min-width:0}
+.nwp-pic>span{display:block;aspect-ratio:16/9;overflow:hidden;background:#eceef1}
+.nwp-pic img{display:block;width:100%;height:100%;object-fit:cover}
+.nwp-pic figcaption{font-family:var(--sans);font-size:11px;line-height:1.3;color:var(--muted);margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-wrap:nowrap}
+.nwp-txt{min-width:0}
+.nwp-m{font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.nwp-m b{color:var(--navy);font-weight:700}
+.nwp-lead h3{font-family:var(--display);font-weight:800;font-size:clamp(26px,2.9vw,36px);line-height:1.12;letter-spacing:-.005em;margin:10px 0 12px}
+.nwp-txt p{font-family:var(--serif);font-size:17px;line-height:1.5;color:var(--body-ink);margin:0}
+.nwp-txt small{display:block;font-size:12px;color:var(--muted);margin-top:8px}
+.feed .nwp-first{display:block;color:var(--ink);text-decoration:none;border-top:1px solid var(--rule);padding:12px 0 14px}
+.feed .nwp-first .nwp-pic{margin-bottom:10px}
+.feed .nwp-first h3{display:block;font-family:var(--serif);font-weight:700;font-size:19px;line-height:1.28;margin:6px 0 6px}
+.feed .nwp-first p{font-size:15px;line-height:1.45}
+.feed .nwp-first small{margin-top:6px}
+.nwp-lead:hover h3,.nwp-first:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
 
 /* Jump tabs (underline, never pills) */
 .tabs{display:flex;gap:0;border-bottom:1px solid var(--rule);margin-top:24px;overflow-x:auto;scrollbar-width:none}
@@ -536,6 +557,9 @@ figure.lead img{display:block;width:100%;max-height:560px;object-fit:contain;bor
   .ucats{grid-template-columns:1fr 1fr}
   .dir-people{grid-template-columns:1fr 1fr}
   .feeds{grid-template-columns:1fr}
+  .nwp-lead{gap:24px}
+  .feed .nwp-first{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:20px;align-items:start}
+  .feed .nwp-first .nwp-pic{margin:0}
   .split{grid-template-columns:1fr;gap:28px}
   .story-side{position:static;margin-top:20px}
   .lede{grid-template-columns:1fr;gap:24px}
@@ -597,7 +621,15 @@ figure.lead img{display:block;width:100%;max-height:560px;object-fit:contain;bor
   .stats.stack{grid-template-columns:1fr}
   .stats.stack .stat{border-left:0;padding:14px 0;border-top:1px solid var(--rule)}
   .stats.stack .stat:first-child{border-top:0}
-  .feed li:nth-child(n+4){display:none}
+  .feed li:nth-child(n+3){display:none}   /* the first story + two headlines from each source on a phone */
+  .nwp-lead{grid-template-columns:1fr;gap:14px;padding-bottom:22px}
+  .nwp-lead h3{font-size:26px;margin:8px 0 10px}
+  .nwp-txt p{font-size:16px}
+  .feed .nwp-first{grid-template-columns:120px minmax(0,1fr);gap:14px}
+  .feed .nwp-first .nwp-pic figcaption{display:none}
+  .feed .nwp-first .nwp-pic>span{aspect-ratio:4/3}
+  .feed .nwp-first h3{font-size:16.5px;margin:4px 0 0}
+  .feed .nwp-first p{display:none}
   .tile b{font-size:24px}
   .site-card{position:static;width:auto;box-shadow:none;border-left:0;border-right:0;border-bottom:0;border-radius:0}
   .zm-title{font-size:19px}
