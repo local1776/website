@@ -11,6 +11,21 @@
   'use strict';
   var finder = document.getElementById('find');
 
+  // ---------------------------------------------------------------- News in the menu
+  // The home page's News section (Ben, Dec 20 2026: "it should scroll down to the news, not just pop up"). On the home page the
+  // page glides down to it; from any other page the home page opens at the top, grows in, then glides down.
+  var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var toNews = function (wait) { var s = document.getElementById('News'); if (s) setTimeout(function () { s.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' }); }, wait || 0); return !!s; };
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href="/#News"]');
+    if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    if (toNews()) return;
+    try { sessionStorage.setItem('l1776-to', 'News'); } catch (x) { location.href = '/#News'; return; }
+    location.href = '/';
+  });
+  try { if (sessionStorage.getItem('l1776-to') === 'News') { sessionStorage.removeItem('l1776-to'); if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; toNews(calm ? 0 : 520); } } catch (x) {}
+
   // ---------------------------------------------------------------- on the home screen, as an app
   // No browser means no Back button, so a PDF opened by itself is a dead end (Ben, Nov 24 2026): every PDF link on every page
   // opens in our own reader (/document), which keeps the header, the menu and a Back button. In a browser nothing changes.

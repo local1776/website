@@ -68,8 +68,10 @@ const apDate = d => `${MONTHS[d.getUTCMonth()]} ${d.getUTCDate()}, ${d.getUTCFul
 const easternDay = d => d && !isNaN(d) ? new Date(d.toLocaleDateString('en-US', { timeZone: 'America/New_York' }) + ' UTC') : null;
 
 // ---------- the menu (Ben, Nov 20 2026) ----------
+// News = the home page's News section (Ben, Dec 20 2026: "when somebody clicks on news, it should scroll down to the news"):
+// header.js glides there; the full archive (/blog) is "All News and Commentary" under the stories.
 const NAV = [
-  ['home', '/', 'Home'], ['news', '/blog', 'News'], ['legislation', '/legislation', 'Legislation'],
+  ['home', '/', 'Home'], ['news', '/#News', 'News'], ['legislation', '/legislation', 'Legislation'],
   // the two sister sites, folded in (Ben, Nov 22 2026); on their own pages the menu becomes Home + that page's sections
   ['reform', '/reform', 'Reform'], ['agr', '/agr-calculator', 'AGR'],
   ['agencies', '/agencies', 'Agencies'], ['resources', '/resources', 'Resources'],
@@ -1004,7 +1006,8 @@ if (APPS.length) {
   const sample = layout({ title: 'x', description: '', path: '/x', app: 'agr', menu: [['#a', 'A'], ['#b', 'B']], current: '#a', css: '' }, '')
     + '<div class="find"><div class="find-out"><div class="find-g"></div><a class="find-r find-m on"><b><mark></mark></b><span><a></a></span></a><p class="find-none"></p></div></div><a class="hl-item out"></a><span class="hl-k out"><span class="hl-d"></span></span><div class="ptr set spin"><svg></svg></div>';
   fs.writeFileSync(path.join(OUT, 'css', 'chrome.css'), '/* Built from site.css by tools/build.mjs — the header, menu, contact strip and footer only (app pages). Do not edit. */\n'
-    + chromeCss(fs.readFileSync(path.join(SRC, 'css', 'site.css'), 'utf8'), sample) + '\n');
+    + chromeCss(fs.readFileSync(path.join(SRC, 'css', 'site.css'), 'utf8').replace(/\/\* page change: start[\s\S]*?page change: end \*\//, ''), sample) + '\n'
+    + (fs.readFileSync(path.join(SRC, 'css', 'site.css'), 'utf8').replace(/\r\n/g, '\n').match(/\/\* page change: start[\s\S]*?page change: end \*\//) || [''])[0] + '\n');
 }
 // ---------- case pages (/cases/<slug>; Ben, Nov 24 2026: "an individual page for each case. Make it look nice") ----------
 // site/data/cases.json. draft:true shows only with --cases (this PC), so nothing is public until Ben has seen it.

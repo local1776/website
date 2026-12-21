@@ -642,6 +642,17 @@ figure.lead img{display:block;width:100%;max-height:560px;object-fit:contain;bor
   .logo{height:46px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* page change: start. Going from page to page (Ben, Dec 20 2026: "it should grow onto the screen"): the browser's own page-change
+   animation (View Transitions; Chrome, Edge, Safari; Firefox changes pages as before). The header, menu and footer switch at once
+   and hold still; the page under the menu grows in from just under it. Copied into chrome.css by the build (Reform, AGR). */
+@view-transition{navigation:auto}
+#main{view-transition-name:page}
+::view-transition-old(root),::view-transition-new(root),::view-transition-group(page){animation:none}
+::view-transition-old(page){display:none}
+::view-transition-new(page){animation:page-in .42s cubic-bezier(.2,.7,.2,1) both;transform-origin:50% 0}
+@keyframes page-in{from{opacity:0;transform:scale(.965)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+/* page change: end */
 
 /* Two-line titles broken on purpose at the phrase boundary (house rule): one line on a wide screen, two on a phone */
 @media (max-width:900px){.brk span{display:block;white-space:nowrap}}
