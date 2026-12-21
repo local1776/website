@@ -61,7 +61,16 @@
       panes.forEach(drop);
       var up = shown().map(function (p) { return p.id; });
       queue = SD.order.filter(function (x) { return !has(up, x); });
-      shown().forEach(prep); schedule(); burnSync();
+      after(function () { shown().forEach(prep); }); schedule(); burnSync();
+    };
+    // The photos on screen come first: the next photo for each window is asked for only once they are in (or after 5 s), so
+    // they don't share the connection with them (Ben, Dec 20 2026: the windows were slow to fill).
+    var after = function (fn) {
+      var wait = shown().map(function (p) { return p.im; }).filter(function (im) { return im && !im.complete; }), left = wait.length, done = false;
+      var fire = function () { if (!done) { done = true; fn(); } };
+      if (!left) return fire();
+      wait.forEach(function (im) { ['load', 'error'].forEach(function (e) { im.addEventListener(e, function () { if (--left <= 0) fire(); }, { once: true }); }); });
+      setTimeout(fire, 5000);
     };
     setInterval(function () {
       if (!playing || document.hidden) return;
