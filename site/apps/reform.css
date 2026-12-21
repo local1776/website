@@ -802,3 +802,21 @@ select{height:32px;padding:0 8px;font-size:12.5px}
 @media (max-width:860px){.tabs{gap:18px}}
 @media screen and (max-width:1023px),screen and (pointer:coarse){.tabs button{padding-top:15px}}
 .tabs button:first-child{align-items:flex-start}
+
+/* "The Fall in One Line" beside the headline (Ben, Dec 20 2026: "fill this dead space"): wide screens only, where the headline
+   leaves the right side empty, like the AGR calculator's "What You'll See". A small copy of the Numbers chart (same OPM figures);
+   the whole panel opens Numbers. */
+.fall{display:none}
+@media (min-width:1240px){
+  header.top .has-fall{display:grid;grid-template-columns:minmax(0,1fr) 340px;column-gap:48px}
+  header.top .has-fall>.kicker,header.top .has-fall>h1,header.top .has-fall>.deck{grid-column:1}
+  header.top .has-fall>.byline,header.top .has-fall>.stats{grid-column:1/-1}
+  .fall{display:block;grid-column:2;grid-row:1/4;align-self:end;margin:0 0 22px;border:1px solid var(--rule);border-radius:6px;padding:14px 16px 12px;background:#fff;color:inherit;text-decoration:none;transition:border-color .15s}
+  .fall:hover,.fall:focus-visible{border-color:var(--navy)}
+  .fall-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding-bottom:10px;border-bottom:1px solid var(--navy);white-space:nowrap}
+  .fall-k{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-text)}
+  .fall-m{font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--navy)}
+  .fall svg{display:block;width:100%;height:auto;margin:12px 0 6px;overflow:visible}
+  .fall-s{display:block;font-family:var(--serif);font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+@media print{.fall{display:none!important}}
