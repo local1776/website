@@ -354,8 +354,13 @@ const pick = (s, t) => { const m = s.match(new RegExp(`<${t}[^>]*>([\\s\\S]*?)</
 // that outlet's own address. Government Executive's feed gives a 618px picture; its own 860px copy is used when it answers.
 const words = (s, n) => { s = s || ''; if (s.length <= n) return s; const c = s.slice(0, n); return c.slice(0, c.lastIndexOf(' ')).replace(/[,;:\s]+$/, '') + '\u2026'; };
 async function readFeed(f, n = 6) {
-  const r = await fetch(f.url, { headers: { 'User-Agent': 'Mozilla/5.0 (LIUNA Local 1776 site build)' }, signal: AbortSignal.timeout(20000) });
-  if (!r.ok) throw new Error(`${f.url} ${r.status}`);
+  // a slow or failed answer gets a second try (Ben, Dec 21 2026: the Workforce column came up empty when GovExec timed out once)
+  let r, err;
+  for (let k = 0; k < 2 && !r; k++) {
+    try { r = await fetch(f.url, { headers: { 'User-Agent': 'Mozilla/5.0 (LIUNA Local 1776 site build)' }, signal: AbortSignal.timeout(20000) }); if (!r.ok) { err = new Error(`${f.url} ${r.status}`); r = null; } }
+    catch (e) { err = e; }
+  }
+  if (!r) throw err;
   const xml = await r.text(), host = new URL(f.home).hostname.replace(/^www\./, '');
   const items = [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].slice(0, n).map(m => {
     const it = m[1], pic = ((it.match(/<media:content\b[^>]*\burl="([^"]+)"/) || [])[1] || '').replace(/&amp;/g, '&');
@@ -377,8 +382,19 @@ let FEED_ITEMS = [];
 // original story. A picture that fails to load is dropped and the story stays.
 async function feedsHtml() {
   if (OFFLINE) return '<p class="note">Headlines are fetched when the site is published.</p>';
+  // A feed that still fails keeps the headlines of the last good build: every build saves its headlines as /data/feeds.json, and
+  // this one reads that file from the live site. No copy either = the "unavailable" note (Ben, Dec 21 2026).
+  let lastGood = null;
+  const fromLive = async f => {
+    lastGood = lastGood || fetch(SITE + '/data/feeds.json', { signal: AbortSignal.timeout(15000) }).then(r => r.ok ? r.json() : {}).catch(() => ({}));
+    return ((await lastGood)[f.url] || []).map(i => ({ ...i, date: new Date(i.date) }));
+  };
   const blocks = await Promise.all(FEEDS.map(async f => {
-    try { return { f, items: await readFeed(f) }; } catch (e) { console.warn('  headline feed failed:', e.message); return { f, items: [] }; }
+    try { return { f, items: await readFeed(f) }; } catch (e) {
+      const items = await fromLive(f);
+      console.warn('  headline feed failed:', e.message, items.length ? `(kept the last good ${items.length} headlines)` : '(no saved copy)');
+      return { f, items };
+    }
   }));
   FEED_ITEMS = blocks;   // the header's rotating line uses the newest of these too
   const day = d => `${MONTHS[easternDay(d).getUTCMonth()].replace('.', '')} ${easternDay(d).getUTCDate()}`;
@@ -1206,6 +1222,8 @@ function fill(src) {
     if (news[i]) line.push(news[i]);
   }
   fs.writeFileSync(path.join(OUT, 'data', 'header-line.json'), JSON.stringify({ items: line }));
+  // this build's outside headlines, for the next build to fall back on if a feed fails (see feedsHtml)
+  fs.writeFileSync(path.join(OUT, 'data', 'feeds.json'), JSON.stringify(Object.fromEntries(FEED_ITEMS.filter(b => b.items.length).map(({ f, items }) => [f.url, items]))));
 }
 for (const [from, to] of Object.entries(REDIRECTS)) {
   fs.writeFileSync(path.join(OUT, from + '.html'), `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Moved</title><link rel="canonical" href="${SITE}${to}"><meta http-equiv="refresh" content="0; url=${to}"><meta name="robots" content="noindex"></head><body><p>This page moved to <a href="${to}">${SITE}${to}</a>.</p></body></html>\n`);
