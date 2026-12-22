@@ -69,7 +69,7 @@ export function unionDocs(src, { esc, button, ICON, lawLinks, phrases }) {
       .replace(/(explained in the )(Glossary)\b/g, (m, w, g) => w + to(MANUAL, 'aG', g))
       .replace(new RegExp(`(Article [^<]{0,40}<\\/a>,? of the )?(?:LIUNA )?(?:Uniform (?:Local Union|Local|District Council)|International Union) Constitution\\b`, 'g'), (m, cite) => cite ? m : to(named(m), '', m))
       .replace(/\b(ULUC|UDCC|IUC)\b/g, m => to({ ULUC: LOCAL, UDCC: COUNCIL, IUC: INTL }[m], '', m))
-      .replace(/\bapp\.local1776\.org\b/g, m => `<a href="https://${m}/">${m}</a>`);
+      ;   // app.local1776.org stays plain words: no link to the Union App on the site (Ben, Dec 22 2026)
     const say = (t, art) => {
       let h = cites(esc(t));
       if (d.roman) h = within(h, art.n); else h = manualRefs(h);
