@@ -401,7 +401,7 @@
       },
       {
        "lv": 1,
-       "t": "2. LIUNA Local 1776 officers, Executive Board members, stewards, and employees will complete initial Standards of Conduct Certification in the LU membership app (app.local1776.org) no later than (NLT) 30 days after their election, appointment, or initial full-time employment. Initial certification is completed by reviewing the Standards of Conduct in the app and accepting the LIUNA Local 1776 Standards of Conduct Certification Statement of Understanding (Appendix B) electronically. The app records the date and time of each acceptance and notifies the Business Manager by email. Recurring certification will be accomplished in accordance with Subparagraph 2-1(3), below."
+       "t": "2. LIUNA Local 1776 officers, Executive Board members, stewards, and employees will complete initial Standards of Conduct Certification in the LU membership app no later than (NLT) 30 days after their election, appointment, or initial full-time employment. Initial certification is completed by reviewing the Standards of Conduct in the app and accepting the LIUNA Local 1776 Standards of Conduct Certification Statement of Understanding (Appendix B) electronically. The app records the date and time of each acceptance and notifies the Business Manager by email. Recurring certification will be accomplished in accordance with Subparagraph 2-1(3), below."
       },
       {
        "lv": 1,
@@ -1886,7 +1886,7 @@
       },
       {
        "lv": 1,
-       "t": "3. (4Q 2026) The LU membership app (app.local1776.org) is also an official mode of communication for the LU. Official notices, reports, forms, and the documents kept in the app library may be issued to members through the app."
+       "t": "3. (4Q 2026) The LU membership app is also an official mode of communication for the LU. Official notices, reports, forms, and the documents kept in the app library may be issued to members through the app."
       }
      ]
     },
@@ -1897,7 +1897,7 @@
      "paras": [
       {
        "lv": 1,
-       "t": "1. The LU maintains member records in the LU membership app (app.local1776.org), a secure application. A member record may include the member’s name, the last four digits of their Social Security number, date of birth, home address, employing agency, work location, branch of service (for dual-status technicians), position, length of membership, and membership status (such as active, suspended, or on military furlough)."
+       "t": "1. The LU maintains member records in the LU membership app, a secure application. A member record may include the member’s name, the last four digits of their Social Security number, date of birth, home address, employing agency, work location, branch of service (for dual-status technicians), position, length of membership, and membership status (such as active, suspended, or on military furlough)."
       },
       {
        "lv": 1,
@@ -2719,7 +2719,7 @@
     },
     {
      "lv": 0,
-     "t": "Note: The LIUNA International Union Constitution, the Uniform Local Union Constitution, this Operating Manual, and the Accounting and Finance Manual are kept in the library of the LU membership app (app.local1776.org) and are available to all members."
+     "t": "Note: The LIUNA International Union Constitution, the Uniform Local Union Constitution, this Operating Manual, and the Accounting and Finance Manual are kept in the library of the LU membership app and are available to all members."
     },
     {
      "lv": 0,
@@ -3002,7 +3002,7 @@
      "lv": 0,
      "k": "term",
      "t": "LU Membership App",
-     "v": "The LU’s secure membership application, located at app.local1776.org."
+     "v": "The LU’s secure membership application."
     }
    ],
    "sections": []

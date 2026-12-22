@@ -124,6 +124,9 @@ const extNewTab = html => html.replace(/<a\b[^>]*>/gi, tag => {
   if (!m || OWN_HOST.test(m[1]) || /\starget=/i.test(tag)) return tag;
   return tag.replace(/>$/, ' target="_blank"' + (/\srel=/i.test(tag) ? '' : ' rel="noopener"') + '>');
 });
+// Pages that open by their address but are not listed anywhere: no link to them, not in search engines, the sitemap or the site
+// search. The Union App's own policy pages (Intuit's review of the app links to them) until the app is live (Ben, Dec 22 2026).
+const UNLISTED = ['/app-privacy', '/app-terms'];
 const pdfNewTab = html => html.replace(/<a ((?:(?!target=)[^>])*?)href="([^"]+\.pdf)"((?:(?!target=)[^>])*)>/gi, '<a $1href="$2" target="_blank" rel="noopener"$3>');
 function layout(meta, body) {
   // section rules: only the FIRST one on a page is thick; the rest are thin (Ben, Nov 22 2026: thick dividers only where needed)
@@ -131,7 +134,7 @@ function layout(meta, body) {
   // the header tile filled navy (amber icon) means ONLY "you are here": AGR on the calculator, Uniform on the Uniform Request,
   // Help on the Help page and the Representation Request; on every other page all three are outlined. Amber means "notice
   // this" and belongs to Join alone, on every page (Ben, Nov 22 2026: "We need to be consistent… Let's do it your way").
-  if (OFF_PAGES.includes(meta.path)) meta.noindex = true;
+  if (OFF_PAGES.includes(meta.path) || UNLISTED.includes(meta.path)) meta.noindex = true;
   const onTile = meta.app === 'agr' ? 'agr' : meta.path === FORM_PAGE.uniform && FORMS_ON.uniform ? 'uniform'
     : FORMS_ON.representation && [HELP, FORM_PAGE.representation].includes(meta.path) ? 'help' : '';
   const url = SITE + (meta.path === '/' ? '/' : meta.path);
@@ -1083,7 +1086,7 @@ posts.forEach((p, i) => {
   count++;
 });
 // a story withdrawn in the app: its address says so (kept out of search engines and the sitemap)
-const NOSITEMAP = new Set(['404.html', 'document.html', ...OFF_PAGES.map(p => p.slice(1) + '.html')]);
+const NOSITEMAP = new Set(['404.html', 'document.html', ...OFF_PAGES.map(p => p.slice(1) + '.html'), ...UNLISTED.map(p => p.slice(1) + '.html')]);
 for (const slug of NEWS.withdrawn) {
   if (taken.has(slug)) continue;
   const html = `<header class="top"><div class="wrap"><div class="kicker">News</div><h1>This Story Is No Longer Available</h1>
