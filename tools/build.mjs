@@ -167,11 +167,11 @@ ${LIVE && !meta.noindex ? '' : '<meta name="robots" content="noindex">\n'}<link 
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=Libre+Franklin:wght@400;500;600;700&display=swap" rel="stylesheet">
 ${meta.app ? `<link rel="stylesheet" href="/css/chrome.css">\n<style>\n${meta.css}\n</style>` : '<link rel="stylesheet" href="/css/site.css">'}${meta.paper ? `
-<style>@page paper{@bottom-left{content:"${new Date(meta.paper + 'T12:00:00Z').toLocaleDateString('en-US', { timeZone: 'UTC', month: 'long', day: 'numeric', year: 'numeric' })}"}@bottom-center{content:"\\00A9  ${new Date().getFullYear()} LIUNA Local 1776. All rights reserved."}}</style>` : ''}
+<style>@page paper{@top-right{content:url(/img/logo-print.svg)}@bottom-left{content:"\\00A9  ${new Date().getFullYear()} LIUNA Local 1776. All rights reserved."}}@page paper:first{@top-right{content:none}}</style>` : ''}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="print-head" aria-hidden="true"><img src="/img/logo.png" width="624" height="160" alt=""><div><b>LIUNA Local 1776</b><span>PO Box 1794, Abita Springs, LA 70420 &middot; 1 (800) 569-5861 &middot; www.local1776.org</span></div></div>
+${meta.paper ? '<img class="paper-logo" src="/img/logo-print.svg" width="106" height="27" alt="" aria-hidden="true">' : ''}<div class="print-head" aria-hidden="true"><img src="/img/logo.png" width="624" height="160" alt="">${meta.paper ? `<p class="paper-date">${new Date(meta.paper + 'T12:00:00Z').toLocaleDateString('en-US', { timeZone: 'UTC', month: 'long', day: 'numeric', year: 'numeric' })}</p>` : ''}<div><b>LIUNA Local 1776</b><span>PO Box 1794, Abita Springs, LA 70420 &middot; 1 (800) 569-5861 &middot; www.local1776.org</span></div></div>
 <div class="mast"><div class="wrap">
   <a class="logo-link" href="/"><img class="logo" src="/img/logo-white.png" width="624" height="160" alt="LIUNA Local 1776. We represent U.S. government employees. Feel the power."></a>
   <div class="hline" hidden><div class="hl-top"><span class="hl-k"></span><span class="hl-ctl"><button type="button" class="hl-b" data-go="-1" aria-label="Previous" title="Previous">${ICON.prev}</button><button type="button" class="hl-b hl-p" aria-label="Pause" title="Pause">${ICON.pause}</button><button type="button" class="hl-b" data-go="1" aria-label="Next" title="Next">${ICON.next}</button></span></div><a class="hl-item" href="/"><span class="hl-t"></span></a></div>

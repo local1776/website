@@ -1042,6 +1042,8 @@ p,li,.deck,.rnote{text-wrap:pretty}
    Anything printed from the site, and every downloadable PDF (tools/make-pdfs.mjs), looks the same:
    current logo + contact line at the top, white paper, navy/amber accents, no menus or buttons. */
 .print-head{display:none}
+/* the small logo of a printed paper's later pages, kept ready on the page (invisible) so Chrome has it when it prints the header (Ben, Dec 23 2026) */
+.paper-logo{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none}
 @media print{
   @page{size:letter;margin:.5in .6in .6in}
   html,body{background:#fff}
@@ -1158,13 +1160,14 @@ p,li,.deck,.rnote{text-wrap:pretty}
    foot, headings 1-1., paragraphs 1., a.; no cover or front matter for one- and two-page papers, Ben, Dec 23 2026). Only pages whose
    settings carry a "paper" date (html.paper); the screen is unchanged, and so is every other page's printout. The date at the foot
    is written into each page's head by the build. ---------- */
-@page paper{size:letter;margin:1in 1in .9in;
-  @top-right{content:"LIUNA Local 1776";font:10pt "Times New Roman",Times,serif;color:#000}
-  @bottom-left{font:12pt "Times New Roman",Times,serif;color:#000}
-  @bottom-center{font:9pt "Times New Roman",Times,serif;color:#000}
-  @bottom-right{content:counter(page) " of " counter(pages);font:12pt "Times New Roman",Times,serif;color:#000}}
-/* page one already has the logo at the top: no "LIUNA Local 1776" there (Ben, Dec 23 2026); the copyright is at the foot of every page */
-@page paper:first{@top-right{content:none}}
+/* Round 2 (Ben, Dec 23 2026: "maximize the area on the page"): tight top and bottom; page one starts with the logo at the very top
+   and the paper's date right under it; every later page has a small copy of the real logo at the top right; the foot holds only
+   the copyright (left; written into each page's head by the build) and the page numbers (right). */
+@page paper{size:letter;margin:.7in .75in .6in;
+  @top-right{vertical-align:bottom;padding-bottom:10pt}   /* its picture is written into each page's head by the build */
+  @bottom-left{font:9pt "Times New Roman",Times,serif;color:#000;vertical-align:top;padding-top:10pt}
+  @bottom-right{content:counter(page) " of " counter(pages);font:11pt "Times New Roman",Times,serif;color:#000;vertical-align:top;padding-top:9pt}}
+@page paper:first{margin-top:.35in;@top-right{content:none}}
 @media print{
   html.paper body{page:paper}
   html.paper main,html.paper main *,html.paper .print-head{font-family:"Times New Roman",Times,serif!important;color:#000!important;background:none!important;box-shadow:none!important;text-shadow:none!important;letter-spacing:normal!important;text-transform:none!important}
@@ -1173,8 +1176,9 @@ p,li,.deck,.rnote{text-wrap:pretty}
   html.paper main a{text-decoration:none}
   html.paper main .ph{display:inline!important;white-space:normal!important}   /* the screen's set line breaks: paper lines run full width */
   /* page one: the logo over the title, as on the manual's cover, smaller */
-  html.paper .print-head{display:block!important;text-align:center;border:0!important;padding:0!important;margin:0 0 14pt!important}
-  html.paper .print-head img{height:.85in;width:auto}
+  html.paper .print-head{display:block!important;text-align:center;border:0!important;padding:0!important;margin:0 0 10pt!important}
+  html.paper .print-head img{height:.8in;width:auto;display:block;margin:0 auto}
+  html.paper .print-head .paper-date{display:block!important;margin:4pt 0 0!important;font:11pt "Times New Roman",Times,serif!important;color:#000!important}
   html.paper .print-head div{display:none!important}
   html.paper header.top{padding:0!important;text-align:center}
   html.paper header.top .kicker,html.paper .sec-head .kicker{display:none!important}
@@ -1182,10 +1186,10 @@ p,li,.deck,.rnote{text-wrap:pretty}
   html.paper header.top .deck,html.paper .g-row{display:block!important;text-align:left;margin:0 0 6pt!important;max-width:none!important}
   /* sections: "1-1. Heading", bold, like the manual's paragraphs */
   html.paper .sec{padding:0!important;margin:0!important;border:0!important}
-  html.paper .sec-head{border:0!important;padding:0!important;margin:12pt 0 12pt!important}
+  html.paper .sec-head{border:0!important;padding:0!important;margin:10pt 0 9pt!important}
   html.paper .sec-head h2{font-size:12pt!important;line-height:1.15!important;font-weight:700!important;margin:0!important}
   html.paper .sec-head h2::before{counter-increment:par;content:"1-" counter(par) ". "}
-  html.paper main h3,html.paper main h4,html.paper .g-h{font-weight:700!important;margin:12pt 0!important}
+  html.paper main h3,html.paper main h4,html.paper .g-h{font-weight:700!important;margin:10pt 0 9pt!important}
   html.paper main p{margin:0 0 12pt!important;max-width:none!important}
   /* one column; numbered paragraphs at the margin, lettered ones half an inch in, as in the manual */
   html.paper :is(.g-two,.g-wide,.g-row,.prose){display:block!important;columns:auto!important;max-width:none!important}
@@ -1200,7 +1204,7 @@ p,li,.deck,.rnote{text-wrap:pretty}
   html.paper .g-qa dt{font-weight:700!important;margin:0 0 4pt!important}
   html.paper .g-qa dd{margin:0 0 12pt!important}
   /* forms and signature lines keep their lines, in black */
-  html.paper .t-form{border:0!important;padding:0!important;margin:0 0 12pt!important}
+  html.paper .t-form{border:0!important;padding:0!important;margin:0 0 12pt!important;break-inside:avoid}   /* a form to sign stays on one page */
   html.paper main :is(input,select,textarea){border-color:#000!important}
   html.paper main p:has(>a:only-child[href^="/"]){display:none!important}   /* "Read the full … ›": a link for the screen */
   /* a form (the Emergency Leave Tracker) keeps its own lettered sections (C-1., D., E.) and its grid's own sizes */
