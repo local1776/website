@@ -1153,6 +1153,71 @@ p,li,.deck,.rnote{text-wrap:pretty}
 .g-fine{font-size:13px;line-height:1.5;color:var(--muted)}
 @media print{.g-fine{font-size:8pt;line-height:1.35}}
 
+/* ---------- papers in the Operating Manual's style (Ben, Dec 22 2026: printed papers follow his two templates; a handout follows
+   the Operating Manual: Times New Roman 12, all black, "LIUNA Local 1776" at the top of every page, the date and "n of N" at the
+   foot, headings 1-1., paragraphs 1., a.; no cover or front matter for one- and two-page papers, Ben, Dec 23 2026). Only pages whose
+   settings carry a "paper" date (html.paper); the screen is unchanged, and so is every other page's printout. The date at the foot
+   is written into each page's head by the build. ---------- */
+@page paper{size:letter;margin:1in 1in .9in;
+  @top-right{content:"LIUNA Local 1776";font:10pt "Times New Roman",Times,serif;color:#000}
+  @bottom-left{font:12pt "Times New Roman",Times,serif;color:#000}
+  @bottom-center{font:9pt "Times New Roman",Times,serif;color:#000}
+  @bottom-right{content:counter(page) " of " counter(pages);font:12pt "Times New Roman",Times,serif;color:#000}}
+/* page one already has the logo at the top: no "LIUNA Local 1776" there (Ben, Dec 23 2026); the copyright is at the foot of every page */
+@page paper:first{@top-right{content:none}}
+@media print{
+  html.paper body{page:paper}
+  html.paper main,html.paper main *,html.paper .print-head{font-family:"Times New Roman",Times,serif!important;color:#000!important;background:none!important;box-shadow:none!important;text-shadow:none!important;letter-spacing:normal!important;text-transform:none!important}
+  html.paper main{font-size:12pt;line-height:1.15;counter-reset:par}
+  html.paper main :is(p,li,dt,dd,td,th,span,b,i,em,strong,a,div,h3,h4,cite,small):not(.lt *){font-size:12pt!important;line-height:1.15!important}
+  html.paper main a{text-decoration:none}
+  html.paper main .ph{display:inline!important;white-space:normal!important}   /* the screen's set line breaks: paper lines run full width */
+  /* page one: the logo over the title, as on the manual's cover, smaller */
+  html.paper .print-head{display:block!important;text-align:center;border:0!important;padding:0!important;margin:0 0 14pt!important}
+  html.paper .print-head img{height:.85in;width:auto}
+  html.paper .print-head div{display:none!important}
+  html.paper header.top{padding:0!important;text-align:center}
+  html.paper header.top .kicker,html.paper .sec-head .kicker{display:none!important}
+  html.paper header.top h1{font-size:16pt!important;line-height:1.2!important;font-weight:700!important;margin:0 0 10pt!important;max-width:none!important}
+  html.paper header.top .deck,html.paper .g-row{display:block!important;text-align:left;margin:0 0 6pt!important;max-width:none!important}
+  /* sections: "1-1. Heading", bold, like the manual's paragraphs */
+  html.paper .sec{padding:0!important;margin:0!important;border:0!important}
+  html.paper .sec-head{border:0!important;padding:0!important;margin:12pt 0 12pt!important}
+  html.paper .sec-head h2{font-size:12pt!important;line-height:1.15!important;font-weight:700!important;margin:0!important}
+  html.paper .sec-head h2::before{counter-increment:par;content:"1-" counter(par) ". "}
+  html.paper main h3,html.paper main h4,html.paper .g-h{font-weight:700!important;margin:12pt 0!important}
+  html.paper main p{margin:0 0 12pt!important;max-width:none!important}
+  /* one column; numbered paragraphs at the margin, lettered ones half an inch in, as in the manual */
+  html.paper :is(.g-two,.g-wide,.g-row,.prose){display:block!important;columns:auto!important;max-width:none!important}
+  html.paper main ol,html.paper main ul{margin:0!important;padding:0!important;list-style-position:inside}
+  html.paper main li{margin:0 0 12pt!important;padding:0!important}
+  html.paper main li::marker{font-weight:400}
+  html.paper main :is(ol[type="a"],ol ol,ul ul,li ol,li ul){margin-left:.5in!important}
+  html.paper main ul{list-style-type:disc}
+  html.paper main ul>li{margin-bottom:4pt!important}   /* a bulleted list of short items stays together; numbered paragraphs keep the blank line */
+  /* question-and-answer rows: the question in bold, its answer under it */
+  html.paper .g-qa,html.paper .g-qa>div{display:block!important;border:0!important;padding:0!important;margin:0!important}
+  html.paper .g-qa dt{font-weight:700!important;margin:0 0 4pt!important}
+  html.paper .g-qa dd{margin:0 0 12pt!important}
+  /* forms and signature lines keep their lines, in black */
+  html.paper .t-form{border:0!important;padding:0!important;margin:0 0 12pt!important}
+  html.paper main :is(input,select,textarea){border-color:#000!important}
+  html.paper main p:has(>a:only-child[href^="/"]){display:none!important}   /* "Read the full … ›": a link for the screen */
+  /* a form (the Emergency Leave Tracker) keeps its own lettered sections (C-1., D., E.) and its grid's own sizes */
+  html.paper.form .sec-head .kicker{display:block!important;font-size:12pt!important;font-weight:700!important;margin:0!important}
+  html.paper.form .sec-head .kicker span{display:inline!important}
+  html.paper.form .sec-head h2{display:none!important}
+  html.paper.form main .lt :is(input,select){border-radius:0!important;font-family:"Times New Roman",Times,serif!important;font-weight:400!important}
+  html.paper.form main .lt :is(fieldset,.lt-f,.lt-pp,.lt-sig,.lt-sign,.lt-head,.t-form,table){border-color:#000!important;border-radius:0!important}
+  html.paper.form .lt-pps{grid-template-columns:1fr!important}                       /* each pay period the full width of the page */
+  html.paper.form .lt-t{table-layout:fixed!important;width:100%!important}
+  html.paper.form .lt-t th:nth-child(1){width:.6in!important}html.paper.form .lt-t th:nth-child(3),html.paper.form .lt-t th:nth-child(5){width:.85in!important}
+  html.paper.form .lt-t th:nth-child(6){width:.6in!important}
+  html.paper.form .lt-t :is(input,select){width:100%!important;box-sizing:border-box!important}
+  /* a heading never sits alone at the foot of a page */
+  html.paper :is(.sec-head,h3,h4,dt){break-after:avoid}
+}
+
 /* ---------- contract pages (Ben, Nov 21 2026: the full text on the page, same look for all eleven) ---------- */
 .ct-tiles{margin:18px 0 0}
 .ct-tiles .tile b{font-size:22px;white-space:nowrap}

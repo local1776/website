@@ -51,7 +51,9 @@ for (const d of DOCS.filter(d => !only.length || only.some(o => d.page.includes(
   for (let i = 0; i < 100 && !events.some(e => e.method === 'Page.loadEventFired'); i++) await sleep(100);
   await send('Runtime.evaluate', { expression: 'document.fonts.ready.then(()=>true)', awaitPromise: true });
   await sleep(300);
-  const { data } = await send('Page.printToPDF', {
+  // a page in the Operating Manual's style (html.paper) brings its own margins, header and footer from its print styles
+  const paper = (await send('Runtime.evaluate', { expression: "document.documentElement.classList.contains('paper')", returnByValue: true })).result.value;
+  const { data } = await send('Page.printToPDF', paper ? { printBackground: true, preferCSSPageSize: true, displayHeaderFooter: false } : {
     printBackground: true, preferCSSPageSize: true, paperWidth: 8.5, paperHeight: 11,
     marginTop: 0.5, marginBottom: 0.6, marginLeft: 0.6, marginRight: 0.6,
     displayHeaderFooter: true, headerTemplate: '<span></span>', footerTemplate: footer(d.page),

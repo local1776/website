@@ -149,7 +149,7 @@ function layout(meta, body) {
   </div></nav>\n` : '';
   const nav = NAV.map(([k, href, label]) => `<a href="${href}" data-t="${label}"${k === meta.nav ? ' aria-current="page"' : ''}>${label}</a>`).join('\n    ');
   return offLinks(`<!DOCTYPE html>
-<html lang="en">
+<html lang="en"${meta.paper ? ` class="paper${meta.paperForm ? ' form' : ''}"` : ''}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -166,7 +166,8 @@ ${LIVE && !meta.noindex ? '' : '<meta name="robots" content="noindex">\n'}<link 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=Libre+Franklin:wght@400;500;600;700&display=swap" rel="stylesheet">
-${meta.app ? `<link rel="stylesheet" href="/css/chrome.css">\n<style>\n${meta.css}\n</style>` : '<link rel="stylesheet" href="/css/site.css">'}
+${meta.app ? `<link rel="stylesheet" href="/css/chrome.css">\n<style>\n${meta.css}\n</style>` : '<link rel="stylesheet" href="/css/site.css">'}${meta.paper ? `
+<style>@page paper{@bottom-left{content:"${new Date(meta.paper + 'T12:00:00Z').toLocaleDateString('en-US', { timeZone: 'UTC', month: 'long', day: 'numeric', year: 'numeric' })}"}@bottom-center{content:"\\00A9  ${new Date().getFullYear()} LIUNA Local 1776. All rights reserved."}}</style>` : ''}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
