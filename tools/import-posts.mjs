@@ -221,6 +221,10 @@ for (const it of items) {
     body = end >= 0 ? body.slice(0, end + 1) + embed + body.slice(end + 1) : body + embed;
     video = true;
   }
+  // passages taken out of a story on Ben's word, so a new import can't bring them back (Ben, Dec 23 2026: no reference to the
+  // 2020 use-of-force article's author or his firm anywhere on the site)
+  if (slug === 'understanding-your-state-or-territorys-rules-for-the-use-of-force') body = body.replace(/<em>\s*About the Author[\s\S]*?547-7265\.\s*<\/em>\s*<br>\s*/, '')
+    .replace(/we asked Attorney Doug O.Connell, Local 1776.s Military Counsel, for some general guidance (on what[\s\S]*?general public)\. Doug provided the following:/, 'we put together some general guidance $1:');
   fs.writeFileSync(path.join(ROOT, 'site', 'posts', slug + '.html'), body);
   // the main picture (feed enclosure) for cards and the top of the story
   const enc = it.match(/<enclosure url="([^"]+)"/);

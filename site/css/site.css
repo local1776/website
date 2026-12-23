@@ -1186,15 +1186,15 @@ p,li,.deck,.rnote{text-wrap:pretty}
   html.paper header.top .deck,html.paper .g-row{display:block!important;text-align:left;margin:0 0 6pt!important;max-width:none!important}
   /* sections: "1-1. Heading", bold, like the manual's paragraphs */
   html.paper .sec{padding:0!important;margin:0!important;border:0!important}
-  html.paper .sec-head{border:0!important;padding:0!important;margin:10pt 0 9pt!important}
+  html.paper .sec-head{border:0!important;padding:0!important;margin:9pt 0 6pt!important}
   html.paper .sec-head h2{font-size:12pt!important;line-height:1.15!important;font-weight:700!important;margin:0!important}
   html.paper .sec-head h2::before{counter-increment:par;content:"1-" counter(par) ". "}
-  html.paper main h3,html.paper main h4,html.paper .g-h{font-weight:700!important;margin:10pt 0 9pt!important}
-  html.paper main p{margin:0 0 12pt!important;max-width:none!important}
+  html.paper main h3,html.paper main h4,html.paper .g-h{font-weight:700!important;margin:8pt 0 5pt!important}
+  html.paper main p{margin:0 0 9pt!important;max-width:none!important}
   /* one column; numbered paragraphs at the margin, lettered ones half an inch in, as in the manual */
   html.paper :is(.g-two,.g-wide,.g-row,.prose){display:block!important;columns:auto!important;max-width:none!important}
   html.paper main ol,html.paper main ul{margin:0!important;padding:0!important;list-style-position:inside}
-  html.paper main li{margin:0 0 12pt!important;padding:0!important}
+  html.paper main li{margin:0 0 9pt!important;padding:0!important}
   html.paper main li::marker{font-weight:400}
   html.paper main :is(ol[type="a"],ol ol,ul ul,li ol,li ul){margin-left:.5in!important}
   html.paper main ul{list-style-type:disc}
@@ -1202,7 +1202,8 @@ p,li,.deck,.rnote{text-wrap:pretty}
   /* question-and-answer rows: the question in bold, its answer under it */
   html.paper .g-qa,html.paper .g-qa>div{display:block!important;border:0!important;padding:0!important;margin:0!important}
   html.paper .g-qa dt{font-weight:700!important;margin:0 0 4pt!important}
-  html.paper .g-qa dd{margin:0 0 12pt!important}
+  html.paper .g-qa dd{margin:0 0 9pt!important}
+  html.paper main .paper-status{break-inside:avoid}   /* the status lines stay in one piece */
   /* forms and signature lines keep their lines, in black */
   html.paper .t-form{border:0!important;padding:0!important;margin:0 0 12pt!important;break-inside:avoid}   /* a form to sign stays on one page */
   html.paper main :is(input,select,textarea){border-color:#000!important}
