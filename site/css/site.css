@@ -642,16 +642,20 @@ figure.lead img{display:block;width:100%;max-height:560px;object-fit:contain;bor
   .logo{height:46px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-/* page change: start. Going from page to page (Ben, Dec 20 2026: "it should grow onto the screen"): the browser's own page-change
-   animation (View Transitions; Chrome, Edge, Safari; Firefox changes pages as before). The header, menu and footer switch at once
-   and hold still; the page under the menu grows in from just under it. Copied into chrome.css by the build (Reform, AGR). */
-@view-transition{navigation:auto}
+/* page change: start. Going from page to page (Ben, Dec 20 2026: "it should grow onto the screen"; Dec 25 2026: "it doesn't flow"):
+   the browser's own page-change animation (View Transitions; Chrome, Edge, Safari; Firefox changes pages as before). The header,
+   menu and footer hold still; the page being left fades out right where the reader sees it (0.16 s), and as it goes the new page
+   grows in from just under the menu ("fade through": the two barely overlap), over 0.6 s with the movement spread across the time. The switch that turns it on, and the
+   script that lets the page being left fade out in place, are in each page's head (PAGE_FLOW in build.mjs). Copied into
+   chrome.css by the build (Reform, AGR). */
 #main{view-transition-name:page}
-::view-transition-old(root),::view-transition-new(root),::view-transition-group(page){animation:none}
+::view-transition-group(page),::view-transition-new(root){animation:none}
+::view-transition-old(root),::view-transition-new(root){mix-blend-mode:normal}
+::view-transition-old(root){z-index:1;animation:page-out .16s cubic-bezier(0,0,.2,1) both}
 ::view-transition-old(page){display:none}
-::view-transition-new(page){animation:page-in .42s cubic-bezier(.2,.7,.2,1) both;transform-origin:50% 0}
-@keyframes page-in{from{opacity:0;transform:scale(.965)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+::view-transition-new(page){animation:page-in .6s cubic-bezier(.4,0,.2,1) both;transform-origin:50% 0}
+@keyframes page-out{to{opacity:0}}
+@keyframes page-in{0%{opacity:0;transform:scale(.94)}15%{opacity:0}60%{opacity:1}100%{opacity:1;transform:none}}
 /* page change: end */
 
 /* Two-line titles broken on purpose at the phrase boundary (house rule): one line on a wide screen, two on a phone */
@@ -1968,7 +1972,7 @@ h2,h3,h4,dt,figcaption{text-wrap:balance}
 
 /* Active Cases grouped by agency (Ben, Dec 19 2026): the name once, its cases with no line between them, a line between agencies */
 .ag-list tbody.ag-g{border-bottom:1px solid var(--rule)}
-.ag-list tbody.ag-g:last-child,.ag-list tbody.ag-g.ag-last{border-bottom:0}
+.ag-list tbody.ag-g:last-child,.ag-list tbody.ag-g.ag-last{border-bottom:0}
 .ag-list tbody[hidden]{display:none!important}   /* a unit picked on the map shows only its cases (Dec 20 2026) */
 .ag-list tbody.ag-g td{border-bottom:0;padding-top:5px;padding-bottom:5px}
 .ag-list tbody.ag-g tr:first-child td{padding-top:11px}

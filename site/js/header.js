@@ -24,7 +24,7 @@
     try { sessionStorage.setItem('l1776-to', 'News'); } catch (x) { location.href = '/#News'; return; }
     location.href = '/';
   });
-  try { if (sessionStorage.getItem('l1776-to') === 'News') { sessionStorage.removeItem('l1776-to'); if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; toNews(calm ? 0 : 520); } } catch (x) {}
+  try { if (sessionStorage.getItem('l1776-to') === 'News') { sessionStorage.removeItem('l1776-to'); if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; toNews(calm ? 0 : 650); } } catch (x) {}
   // On the home page the menu follows the reader (Ben, Dec 25 2026: News glided down but Home stayed marked): Home while above
   // the News section, News once that section reaches the menu bar (the outside headlines under it are news too), and Home
   // again on the way back up. The same in every way of getting there: the News link, a link from another page, plain scrolling.

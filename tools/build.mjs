@@ -128,6 +128,17 @@ const extNewTab = html => html.replace(/<a\b[^>]*>/gi, tag => {
 // search. The Union App's own policy pages (Intuit's review of the app links to them) until the app is live (Ben, Dec 22 2026).
 const UNLISTED = ['/app-privacy', '/app-terms'];
 const pdfNewTab = html => html.replace(/<a ((?:(?!target=)[^>])*?)href="([^"]+\.pdf)"((?:(?!target=)[^>])*)>/gi, '<a $1href="$2" target="_blank" rel="noopener"$3>');
+// Page change (Ben, Dec 25 2026: "only working some of the time… so quick you can't even notice it. It doesn't flow"). The switch
+// that turns on the browser's page-change animation sits in each page's head, not in site.css: the browser decides when the new
+// page arrives, and a style file still on its way read as "off" (the animation was dropped on most clicks over a slow line).
+// The script, written into the head of every page:
+//  - arriving from one of our own pages, the page waits to show until all of it is in (up to #main-end), so it grows in whole
+//    rather than in pieces (a first visit from outside is not held back);
+//  - leaving a page, its #main gives up its name, so the page being left is captured exactly as the reader sees it and fades out
+//    where it is, under the new page growing in (site.css, "page change"); the name comes back if Back brings the page back.
+const PAGE_FLOW = `(function(){try{if(navigation.activation.from){var l=document.createElement('link');l.rel='expect';l.href='#main-end';l.setAttribute('blocking','render');document.head.appendChild(l)}}catch(e){}`
+  + `addEventListener('pageswap',function(e){var m=document.getElementById('main');if(e.viewTransition&&m)m.style.viewTransitionName='none'});`
+  + `addEventListener('pagereveal',function(){var m=document.getElementById('main');if(m)m.style.viewTransitionName=''})})()`;
 function layout(meta, body) {
   // section rules: only the FIRST one on a page is thick; the rest are thin (Ben, Nov 22 2026: thick dividers only where needed)
   if (!meta.app) body = body.replace('class="sec-head', 'class="sec-head lead');
@@ -153,6 +164,8 @@ function layout(meta, body) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<style>@view-transition{navigation:auto}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}</style>
+<script>${PAGE_FLOW}</script>
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(meta.description)}">
 ${LIVE && !meta.noindex ? '' : '<meta name="robots" content="noindex">\n'}<link rel="canonical" href="${url}">
@@ -194,6 +207,7 @@ ${subnav}<div class="strip"><div class="wrap">
 <main id="main">
 ${pdfNewTab(body)}
 </main>
+<span id="main-end" hidden></span>
 <footer class="site-foot">
   <div class="wrap ft-grid">
     <div class="ft-brand">
