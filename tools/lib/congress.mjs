@@ -71,10 +71,16 @@ export async function congressData(src, offline) {
       vv[bio] = { x: Math.round(x * 1000) / 1000, n, c, ch: f[ix('chamber')], id: f[ix('icpsr')] };
     }
   }
+  // contact forms a senator's or representative's office moved before the open data caught up (Dec 25 2026 link check). Keyed by
+  // the old address, so a fix retires by itself once the data has the new one.
+  const MOVED = {
+    'https://www.duckworth.senate.gov/content/contact-senator': 'https://www.duckworth.senate.gov/connect/email-tammy/',
+    'https://www.shaheen.senate.gov/contact/contact-jeanne': 'https://www.shaheen.senate.gov/contact',
+  };
   const person = l => {
     const t = l.terms[l.terms.length - 1];
     return { bio: l.id.bioguide, vv: vv[l.id.bioguide] || null, name: l.name.official_full || `${l.name.nickname || l.name.first} ${l.name.last}`, party: PARTY[t.party] || t.party?.[0] || '',
-      phone: t.phone || '', url: t.url || '', contact: t.contact_form || '', office: t.address || '' };
+      phone: t.phone || '', url: t.url || '', contact: MOVED[t.contact_form] || t.contact_form || '', office: t.address || '' };
   };
   const live120 = legs.filter(l => l.terms.at(-1).type === 'rep' && l.terms.at(-1).start >= CONGRESS.start).length > 300;
   const elect = !live120 && fs.existsSync(path.join(src, 'data', 'congress-elect.json'))
