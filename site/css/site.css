@@ -647,13 +647,16 @@ figure.lead img{display:block;width:100%;max-height:560px;object-fit:contain;bor
    menu and footer hold still; the page being left fades out right where the reader sees it (0.16 s), and as it goes the new page
    grows in from just under the menu ("fade through": the two barely overlap), over 0.6 s with the movement spread across the time. The switch that turns it on, and the
    script that lets the page being left fade out in place, are in each page's head (PAGE_FLOW in build.mjs). Copied into
-   chrome.css by the build (Reform, AGR). */
+   chrome.css by the build (Reform, AGR). Reform's sections switch inside one page and use the same animation (go() in
+   site/apps/reform.html); its section bar ("subnav") changes in one step. */
 #main{view-transition-name:page}
 ::view-transition-group(page),::view-transition-new(root){animation:none}
 ::view-transition-old(root),::view-transition-new(root){mix-blend-mode:normal}
 ::view-transition-old(root){z-index:1;animation:page-out .16s cubic-bezier(0,0,.2,1) both}
 ::view-transition-old(page){display:none}
 ::view-transition-new(page){animation:page-in .6s cubic-bezier(.4,0,.2,1) both;transform-origin:50% 0}
+::view-transition-group(subnav),::view-transition-new(subnav){animation:none}
+::view-transition-old(subnav){display:none}
 @keyframes page-out{to{opacity:0}}
 @keyframes page-in{0%{opacity:0;transform:scale(.94)}15%{opacity:0}60%{opacity:1}100%{opacity:1;transform:none}}
 /* page change: end */

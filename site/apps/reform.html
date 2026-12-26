@@ -1252,22 +1252,38 @@ function each(list,fn){Array.prototype.forEach.call(list,fn);}
 /* ---------- pages: one section shown at a time, routed on the hash ---------- */
 var nav=$("nav"), links=nav.querySelectorAll("a"), order=[], tab={}, cur=null, hero=$("hero");
 each(links,function(a){var id=a.getAttribute("href").slice(1); if($("v-"+id)){order.push(id);tab[id]=a;}});
-function go(id,setHash){
+/* Changing sections flows like changing pages (Ben, Dec 26 2026: "It's not animating when you go to the next section"): the same
+   page-change animation as the rest of the site (the page-change block in site.css), started here because the sections live in
+   one page. The section being left fades out where the reader sees it while the new one grows in under the menu and the section
+   bar, which hold still; the section bar moves to the new tab in one step (on a phone it slides sideways, and a fade would show
+   the old and new tab names over each other). "now" = no animation (the first section shown, and a footnote's jump to its note). */
+var flows=0;
+function go(id,setHash,now){
   if(!tab[id]) id=order[0];
   if(id===cur) return; cur=id;
-  order.forEach(function(k){$("v-"+k).hidden=k!==id; tab[k].setAttribute("aria-current",k===id?"true":"false");});
-  if(hero) hero.hidden=id!==order[0];
-  var w=nav.firstElementChild,a=tab[id]; w.scrollLeft=Math.max(0,a.offsetLeft-w.clientWidth/2+a.offsetWidth/2);
-  try{window.scrollTo({top:0,left:0,behavior:"instant"});}catch(e){window.scrollTo(0,0);}
-  if(setHash){try{location.hash=id;}catch(e){}}
-  window.dispatchEvent(new Event("resize"));
+  var main=document.getElementById("main");
+  var show=function(){
+    if(main) main.style.viewTransitionName="";
+    order.forEach(function(k){$("v-"+k).hidden=k!==id; tab[k].setAttribute("aria-current",k===id?"true":"false");});
+    if(hero) hero.hidden=id!==order[0];
+    var w=nav.firstElementChild,a=tab[id]; w.scrollLeft=Math.max(0,a.offsetLeft-w.clientWidth/2+a.offsetWidth/2);
+    try{window.scrollTo({top:0,left:0,behavior:"instant"});}catch(e){window.scrollTo(0,0);}
+    if(setHash){try{location.hash=id;}catch(e){}}
+    window.dispatchEvent(new Event("resize"));
+  };
+  if(!now&&main&&document.startViewTransition&&!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)){
+    main.style.viewTransitionName="none"; nav.style.viewTransitionName="subnav";
+    try{var n=++flows, done=function(){if(n===flows) nav.style.viewTransitionName="";}; document.startViewTransition(show).finished.then(done,done); return;}
+    catch(e){nav.style.viewTransitionName="";}
+  }
+  show();
 }
 document.addEventListener("click",function(ev){
-  var a=ev.target.closest?ev.target.closest('a[href^="#"]'):null; if(!a) return;
+  var a=ev.target.closest?ev.target.closest('a[href^="#"]'):null; if(!a||a.closest("sup.fn")) return;   /* a footnote jumps to its note: its own handler below */
   var id=a.getAttribute("href").slice(1); if(!tab[id]) return;
   ev.preventDefault(); go(id,true);
 });
-window.addEventListener("hashchange",function(){var id=location.hash.slice(1); if(tab[id]) go(id,false);});
+window.addEventListener("hashchange",function(){var id=location.hash.slice(1); if(tab[id]||!id) go(id,false);});   /* no section in the address (Back to /reform) = the first one */
 order.forEach(function(id,i){
   var p=order[i-1], n=order[i+1], h='<div class="wrap"><div class="pager">';
   h+=p?'<a href="#'+p+'"><span>Previous page</span>'+tab[p].textContent+'</a>':'<span></span>';
@@ -1503,12 +1519,12 @@ $("mythList").innerHTML=MYTHS.map(function(m,mi){
   if(rest.length){$("srcRest").innerHTML=rest.map(function(s){return '<li>'+lab(s)+'</li>';}).join(""); $("srcRestWrap").hidden=false;}
   document.addEventListener("click",function(ev){
     var a=ev.target.closest?ev.target.closest("sup.fn a"):null; if(!a) return;
-    ev.preventDefault(); var n=a.getAttribute("data-n"); go("sources",true);
+    ev.preventDefault(); var n=a.getAttribute("data-n"); go("sources",true,true);
     setTimeout(function(){var li=$("fn-"+n); if(!li) return; li.scrollIntoView({block:"center"}); li.classList.add("hit"); setTimeout(function(){li.classList.remove("hit");},2600);},60);
   });
   window.FN_COUNT=[list.length,rest.length];
 })();
 
-go(location.hash.slice(1)||order[0],false);
+go(location.hash.slice(1)||order[0],false,true);
 })();
 </script>
