@@ -58,14 +58,14 @@ export function leaveChart(root) {
     ['Weather and safety', 'Storms and other conditions that keep employees from working safely', y.weather],
     ['Investigations', 'Employees kept off the job while under investigation', y.investigations],
     ['Notice periods', 'Employees waiting on a proposed removal or suspension', y.notice],
-    ['Official time', `Representing coworkers, ${OFFICIAL.year}, the latest year reported`, OFFICIAL.hours / 8, 1],
+    ['Official time', `Representing coworkers, ${OFFICIAL.year}, the last year reported`, OFFICIAL.hours / 8, 1],
    ].sort((a, b) => b[2] - a[2]);
   // The total goes first, so the largest reason is not read as a second total beside the 2024 chart (Ben, Dec 27 2026).
   rows.unshift(['All administrative leave', 'The four kinds of leave below, added together', y.general + y.weather + y.investigations + y.notice, 2]);
   const max = rows[0][2];
   return `<figure class="fig fact-wide">
-        <h3>Paid administrative leave by reason, next to official time</h3>
-        <p class="sub">Paid workdays across the government, 12 months ending ${date(y.to)}</p>
+        <h3><span style="display:inline-block">Administrative leave by reason,</span> <span style="display:inline-block">12 months ending ${y.to.toLocaleDateString('en-US', { timeZone: 'UTC', month: 'long', year: 'numeric' })}</span></h3>
+        <p class="sub">Paid workdays across the government through ${date(y.to)}, next to official time for ${OFFICIAL.year}, the last year reported</p>
         <div class="lv">${rows.map(([t, s, n, o]) => `
           <div class="lv-r${o === 1 ? ' on' : o === 2 ? ' all' : ''}"><div class="lv-t"><b>${t}</b><span>${s}</span></div><div class="lv-b"><i style="width:${(n / max * 100).toFixed(1)}%"></i><em>${show(n)}</em></div></div>`).join('')}
         </div>
