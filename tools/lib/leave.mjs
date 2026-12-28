@@ -58,17 +58,21 @@ export function leaveChart(root) {
     ['Weather and safety', 'Storms and other conditions that keep employees from working safely', y.weather],
     ['Investigations', 'Employees kept off the job while under investigation', y.investigations],
     ['Notice periods', 'Employees waiting on a proposed removal or suspension', y.notice],
-    ['Official time', `Representing coworkers, ${OFFICIAL.year}, the last year reported`, OFFICIAL.hours / 8, 1],
-   ].sort((a, b) => b[2] - a[2]);
+  ].sort((a, b) => b[2] - a[2]);
   // The total goes first, so the largest reason is not read as a second total beside the 2024 chart (Ben, Dec 27 2026).
   rows.unshift(['All administrative leave', 'The four kinds of leave below, added together', y.general + y.weather + y.investigations + y.notice, 2]);
+  // Nobody has reported official time for these months, so it gets an empty dashed bar, never a solid one (Ben, Dec 27 2026).
+  // The outline marks the last reported level. Reword the line under it when OFFICIAL moves to a year after the 2025 orders.
+  const last = show(OFFICIAL.hours / 8);
+  const unknown = `
+          <div class="lv-r unk"><div class="lv-t"><b>Official time</b><span>Not reported for these 12 months. It was ${last} in ${OFFICIAL.year}, before about a million federal workers lost bargaining rights</span></div><div class="lv-b"><i style="width:${(OFFICIAL.hours / 8 / rows[0][2] * 100).toFixed(1)}%">?</i><em>Likely well under ${last}</em></div></div>`;
   const max = rows[0][2];
   return `<figure class="fig fact-wide">
         <h3><span style="display:inline-block">Administrative leave by reason,</span> <span style="display:inline-block">12 months ending ${y.to.toLocaleDateString('en-US', { timeZone: 'UTC', month: 'long', year: 'numeric' })}</span></h3>
-        <p class="sub">Paid workdays across the government through ${date(y.to)}, next to official time for ${OFFICIAL.year}, the last year reported</p>
+        <p class="sub">Paid workdays across the government through ${date(y.to)}</p>
         <div class="lv">${rows.map(([t, s, n, o]) => `
-          <div class="lv-r${o === 1 ? ' on' : o === 2 ? ' all' : ''}"><div class="lv-t"><b>${t}</b><span>${s}</span></div><div class="lv-b"><i style="width:${(n / max * 100).toFixed(1)}%"></i><em>${show(n)}</em></div></div>`).join('')}
+          <div class="lv-r${o === 2 ? ' all' : ''}"><div class="lv-t"><b>${t}</b><span>${s}</span></div><div class="lv-b"><i style="width:${(n / max * 100).toFixed(1)}%"></i><em>${show(n)}</em></div></div>`).join('')}${unknown}
         </div>
-        <figcaption>This chart covers a newer period than the 2024 chart above and comes from a different source, so the two totals should not be compared. Source: OPM payroll data, updated monthly. OPM does not split the general reasons any further. Some agencies still record public holidays as administrative leave, so pay periods with a holiday are counted here at the level of an ordinary one. OPM says the data should be used with caution.${fn('opmleave', 'gao26', 'opm24')}</figcaption>
+        <figcaption>This chart covers a newer period than the 2024 chart above and comes from a different source, so the two totals should not be compared. The dashed bar marks the ${OFFICIAL.year} level of official time, the last one reported. Source: OPM payroll data, updated monthly. OPM does not split the general reasons any further. Some agencies still record public holidays as administrative leave, so pay periods with a holiday are counted here at the level of an ordinary one. OPM says the data should be used with caution.${fn('opmleave', 'gao26', 'opm24')}</figcaption>
       </figure>`;
 }

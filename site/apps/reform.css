@@ -472,7 +472,8 @@ select{border-radius:6px;height:42px;padding:0 10px}
 .lv-b{display:flex;align-items:center;gap:10px;padding-right:86px}
 .lv-b i{flex:none;height:20px;min-width:3px;border-radius:0 4px 4px 0;background:#8a9bb5}
 .lv-b em{flex:none;margin-right:-86px;font-style:normal;font-size:13px;font-weight:700;color:var(--ink);white-space:nowrap;font-variant-numeric:lining-nums tabular-nums}
-.lv-r.on .lv-b i{background:var(--navy)}
+.lv-r.unk{padding-top:14px;border-top:1px solid #dcdfe4}
+.lv-r.unk .lv-b i{height:24px;min-width:24px;box-sizing:border-box;border:1.5px dashed var(--navy);background:none;color:var(--navy);font-style:normal;font-weight:700;font-size:13px;line-height:21px;text-align:center}
 .lv-r.all{padding-bottom:14px;border-bottom:1px solid #dcdfe4}
 .lawq{border-left:3px solid var(--gold);padding:2px 0 2px 16px;margin:16px 0}
 .lawq .lbl{font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--navy)}
