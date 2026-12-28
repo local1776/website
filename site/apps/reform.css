@@ -28,6 +28,7 @@ button,select{font:inherit;color:inherit}
 .top{padding:36px 0 0}
 .kicker{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--navy)}
 h1{font-family:var(--display);font-weight:800;font-size:clamp(32px,5.2vw,56px);line-height:1.06;letter-spacing:-.012em;margin:12px 0 16px;text-wrap:balance;max-width:17em}
+h2,h3,h4{text-wrap:balance}
 .deck{font-family:var(--serif);font-size:20px;line-height:1.45;color:var(--body-ink);max-width:62ch;margin:0 0 22px}
 .byline{display:flex;flex-wrap:wrap;gap:6px 0;border-top:1px solid var(--ink);padding:10px 0;font-size:13px;color:var(--muted)}
 .byline span{padding-right:14px;margin-right:14px;border-right:1px solid var(--rule)}

@@ -634,7 +634,7 @@ function congressHtml() {
     <div class="cg-replist" hidden></div>
     <div class="cg-comm">
       <h3>The Armed Services Committees</h3>
-      <p class="cg-note">These committees write the defense bill every year, including the laws that govern National Guard technicians. If your senator or representative sits on one, your call carries extra weight.${leaving ? ' The lists show the current members; the new Congress sets its committees in January, and these lists update on their own when it does.' : ''}</p>
+      <p class="cg-note">These committees write the defense bill every year, including the laws that govern National Guard technicians. If your senator or representative sits on one, your call matters more.${leaving ? ' The lists show the current members; the new Congress sets its committees in January, and these lists update on their own when it does.' : ''}</p>
       <div class="tabs dir-tabs cg-tabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-tab="sasc" data-t="Senate">Senate</button><button type="button" role="tab" aria-selected="false" data-tab="hasc" data-t="House">House</button></div>
       ${roster(congress.sasc, 'sasc', false)}${roster(congress.hasc, 'hasc', true)}
     </div>
