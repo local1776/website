@@ -37,6 +37,21 @@ jobs:
         run: command -v magick >/dev/null || command -v convert >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick)
         continue-on-error: true
         timeout-minutes: 3
+      # Paid administrative leave by type, for the Reform page (Ben, Dec 27 2026): OPM updates it monthly, so look once a day.
+      # The first build of the day reads it and the later ones reuse that copy. If OPM's page fails, the last good copy stays.
+      - id: day
+        run: echo "d=$(TZ=America/Chicago date +%F)" >> "$GITHUB_OUTPUT"
+      - id: leave
+        uses: actions/cache@v4
+        with:
+          path: .leave-cache
+          key: leave-${{ steps.day.outputs.d }}
+          restore-keys: leave-
+      - name: Read OPM's leave figures (once a day)
+        if: steps.leave.outputs.cache-hit != 'true'
+        run: mkdir -p .leave-cache && node tools/fetch-leave.mjs --out=.leave-cache/leave.json
+        continue-on-error: true
+        timeout-minutes: 3
       - name: Build the site
         run: node tools/build.mjs
       - name: Check the site's own links (a broken one stops the publish)

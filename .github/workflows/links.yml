@@ -20,6 +20,19 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
+      # the Reform page's leave chart reads OPM's site by itself; say so if that stops working or OPM stops updating
+      - name: Check OPM's leave figures
+        id: leave
+        run: |
+          set +e
+          node tools/fetch-leave.mjs --max-age=100 > leave.txt 2>&1 || { sleep 60; node tools/fetch-leave.mjs --max-age=100 > leave.txt 2>&1; }
+          echo "code=$?" >> "$GITHUB_OUTPUT"
+          cat leave.txt
+      - name: Open an issue if the leave figures no longer update
+        if: steps.leave.outputs.code != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh issue create --title "OPM leave figures on the Reform page did not update ($(date -u +%Y-%m-%d))" --body-file leave.txt
       - name: Build the site
         run: node tools/build.mjs
       - name: Check every link

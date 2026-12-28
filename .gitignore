@@ -22,5 +22,7 @@ tools/.resize-list.txt
 
 # The last good news index, rewritten by every build
 site/data/news-cache/
+# OPM's leave figures as last read by tools/fetch-leave.mjs --out (GitHub keeps its own daily copy; the committed one is site/data/leave.json)
+.leave-cache/
 # The last good Agencies feeds (cases, reps, work sites), rewritten by every online build
 site/data/agencies-cache/

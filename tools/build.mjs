@@ -13,6 +13,7 @@ import { lobbyData, lobbyLines } from './lib/lobby.mjs';
 import { appNews } from './lib/news.mjs';
 import { storyPhotos } from './lib/photos.mjs';
 import { scopeCss, chromeCss } from './lib/scope-css.mjs';
+import { leaveChart } from './lib/leave.mjs';
 import { appAgencies, mergeAgencies } from './lib/agencies.mjs';
 import { unionDocs, UNION_DOCS } from './lib/union-docs.mjs';
 import { project as albers, round as rnd } from './lib/albers.mjs';
@@ -1027,7 +1028,8 @@ for (const file of fs.readdirSync(path.join(SRC, 'pages')).filter(f => f.endsWit
 // App pages (Ben, Nov 22 2026: the Reform and AGR Calculator sites folded into this one): site/apps/<name>.html is the
 // page's own content and scripts, site/apps/<name>.css its own stylesheet. The stylesheet is limited to the content
 // (<main id="main">) and written into the page; the header, menu and footer get chrome.css, the part of site.css that
-// styles only them — so neither stylesheet reaches the other's part of the page. No placeholders are filled in.
+// styles only them — so neither stylesheet reaches the other's part of the page. One placeholder is filled in:
+// {{LEAVE_CHART}} on Reform (tools/lib/leave.mjs, OPM's leave data).
 for (const name of APPS) {
   let src = fs.readFileSync(path.join(SRC, 'apps', name + '.html'), 'utf8');
   const m = src.match(/^<!--page\s*([\s\S]*?)-->\s*/);
@@ -1035,7 +1037,7 @@ for (const name of APPS) {
   const meta = JSON.parse(m[1]);
   meta.path = '/' + name;
   meta.css = scopeCss(fs.readFileSync(path.join(SRC, 'apps', name + '.css'), 'utf8'), '#main').replace(/<\/style/gi, '<\\/style');
-  fs.writeFileSync(path.join(OUT, name + '.html'), layout(meta, src.slice(m[0].length)));
+  fs.writeFileSync(path.join(OUT, name + '.html'), layout(meta, src.slice(m[0].length).replace('{{LEAVE_CHART}}', () => leaveChart(path.resolve(SRC, '..')))));
   count++;
 }
 if (APPS.length) {

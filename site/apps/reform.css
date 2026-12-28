@@ -461,6 +461,18 @@ select{border-radius:6px;height:42px;padding:0 10px}
 .fact-t > h3{font-family:var(--display);font-size:30px;line-height:1.14;margin:6px 0 10px;text-wrap:balance}
 .fact-t > p{font-family:var(--serif);font-size:17px;line-height:1.58;color:var(--body-ink);margin:0 0 12px;max-width:62ch}
 .fact .fig{border-top:1px solid var(--rule)}
+.fact-figs{display:grid;gap:34px;min-width:0;align-content:start}
+.fact-figs .lawq{margin:0}
+/* paid administrative leave by reason, full width under Fact 03 (made by tools/lib/leave.mjs) */
+.fact-wide{grid-column:1/-1}
+.lv{display:grid;gap:14px}
+.lv-r{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:24px;align-items:center}
+.lv-t b{display:block;font-size:13px;line-height:1.35;color:var(--ink)}
+.lv-t span{display:block;font-size:12px;line-height:1.4;color:var(--muted);text-wrap:pretty}
+.lv-b{display:flex;align-items:center;gap:10px;padding-right:86px}
+.lv-b i{flex:none;height:20px;min-width:3px;border-radius:0 4px 4px 0;background:#8a9bb5}
+.lv-b em{flex:none;margin-right:-86px;font-style:normal;font-size:13px;font-weight:700;color:var(--ink);white-space:nowrap;font-variant-numeric:lining-nums tabular-nums}
+.lv-r.on .lv-b i{background:var(--navy)}
 .lawq{border-left:3px solid var(--gold);padding:2px 0 2px 16px;margin:16px 0}
 .lawq .lbl{font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--navy)}
 .lawq p{font-family:var(--serif);font-size:16px;line-height:1.5;color:var(--body-ink);margin:8px 0 0;max-width:60ch}
@@ -529,6 +541,14 @@ select{border-radius:6px;height:42px;padding:0 10px}
   .gtl .yr{font-size:16px}
   .dime{grid-template-columns:repeat(25,1fr)}
 }
+/* tablets: the two charts side by side, the list under both */
+@media (min-width:641px) and (max-width:860px){
+  .fact-figs{grid-template-columns:1fr 1fr;gap:28px 32px}
+  .fact-figs .lawq{grid-column:1/-1}
+  .fact .dime{grid-template-columns:repeat(40,1fr)}
+  .lv-r{grid-template-columns:minmax(0,290px) minmax(0,1fr)}
+}
+@media (max-width:640px){.lv{gap:16px}.lv-r{grid-template-columns:1fr;gap:6px}}
 
 @media (max-width:640px){#auCats .pfx{display:none}}
 
@@ -584,7 +604,7 @@ select{border-radius:6px;height:42px;padding:0 10px}
 sup.fn{font-family:var(--sans);font-size:.62em;font-weight:600;line-height:0;vertical-align:super;margin-left:1px;font-style:normal;letter-spacing:0;text-transform:none;white-space:nowrap}
 sup.fn a{color:var(--gold-text);text-decoration:none;padding:0 1px}
 sup.fn a:hover,sup.fn a:focus-visible{text-decoration:underline}
-sup.fn + sup.fn::before{content:",";color:var(--gold-text)}
+sup.fn.nx::before{content:",";color:var(--gold-text)}
 .fnn{font-weight:700;color:var(--gold-text);margin-right:4px}
 .fnlist{list-style:none;margin:22px 0 0;padding:0;columns:2;column-gap:44px}
 .fnlist li{break-inside:avoid;display:grid;grid-template-columns:30px 1fr;gap:8px;padding:9px 0;border-top:1px solid var(--rule);font-size:13.5px;line-height:1.45;transition:background .3s}
