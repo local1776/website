@@ -125,7 +125,7 @@ P1 = """
 </ul>
 <h2 class="sp">Why a new executive order will not fix it</h2>
 <ul>
-<li>Every gain made by executive order has been erased by the next president who wanted it gone. Only a statute outlasts an election.</li>
+<li>Every gain made by executive order was later undone by another president. Undoing a law takes another act of Congress.</li>
 <li>The House-passed Protect America&rsquo;s Workforce Act (H.R. 2550) cancels the two orders. It does not change the section of law that allowed them, so the next president could do it again.</li>
 </ul>
 <h2 class="sp">What the rewrite leaves alone</h2>
@@ -163,7 +163,7 @@ P2 = """
 <div class="cols even tight" style="margin-top:9px">
 <div>
 <h2>Section 7103(b) today</h2>
-<p class="quiet" style="margin-bottom:8px">The president &ldquo;determines&rdquo; that an agency does national security work. No findings, no notice, no review, no time limit.</p>
+<p class="quiet" style="margin-bottom:8px">The president &ldquo;determines&rdquo; that an agency does national security work. The law does not require findings, notice, review or a time limit.</p>
 <h2>Section 7103(b) under the draft</h2>
 <ul>
 <li><b>Units, not departments.</b> An order may cover a subdivision, never a whole department.</li>
