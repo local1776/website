@@ -59,14 +59,16 @@ export function leaveChart(root) {
     ['Investigations', 'Employees kept off the job while under investigation', y.investigations],
     ['Notice periods', 'Employees waiting on a proposed removal or suspension', y.notice],
     ['Official time', `Representing coworkers, ${OFFICIAL.year}, the latest year reported`, OFFICIAL.hours / 8, 1],
-  ].sort((a, b) => b[2] - a[2]);
+   ].sort((a, b) => b[2] - a[2]);
+  // The total goes first, so the largest reason is not read as a second total beside the 2024 chart (Ben, Dec 27 2026).
+  rows.unshift(['All administrative leave', 'The four kinds of leave below, added together', y.general + y.weather + y.investigations + y.notice, 2]);
   const max = rows[0][2];
   return `<figure class="fig fact-wide">
         <h3>Paid administrative leave by reason, next to official time</h3>
         <p class="sub">Paid workdays across the government, 12 months ending ${date(y.to)}</p>
         <div class="lv">${rows.map(([t, s, n, o]) => `
-          <div class="lv-r${o ? ' on' : ''}"><div class="lv-t"><b>${t}</b><span>${s}</span></div><div class="lv-b"><i style="width:${(n / max * 100).toFixed(1)}%"></i><em>${show(n)}</em></div></div>`).join('')}
+          <div class="lv-r${o === 1 ? ' on' : o === 2 ? ' all' : ''}"><div class="lv-t"><b>${t}</b><span>${s}</span></div><div class="lv-b"><i style="width:${(n / max * 100).toFixed(1)}%"></i><em>${show(n)}</em></div></div>`).join('')}
         </div>
-        <figcaption>Source: OPM payroll data, updated monthly. OPM does not split the general reasons any further. Some agencies still record public holidays as administrative leave, so pay periods with a holiday are counted here at the level of an ordinary one. OPM says the data should be used with caution.${fn('opmleave', 'gao26', 'opm24')}</figcaption>
+        <figcaption>This chart covers a newer period than the 2024 chart above and comes from a different source, so the two totals should not be compared. Source: OPM payroll data, updated monthly. OPM does not split the general reasons any further. Some agencies still record public holidays as administrative leave, so pay periods with a holiday are counted here at the level of an ordinary one. OPM says the data should be used with caution.${fn('opmleave', 'gao26', 'opm24')}</figcaption>
       </figure>`;
 }

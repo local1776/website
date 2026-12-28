@@ -209,9 +209,9 @@ P3 = """
 </div>"""
 
 P4 = """
-<div class="kicker">Fiscal 2027 defense bill &middot; H.R. 8800 section 1105 &middot; S. 4784 section 513</div>
+<div class="kicker">The Pentagon&rsquo;s 2026 plan &middot; Failed in Congress, December 2026</div>
 <h1>Ending the National Guard technician program costs more and fixes nothing</h1>
-<p class="deck">The defense bill would replace about nine of every ten technicians with full-time military AGR members. The Pentagon&rsquo;s own numbers show it costs more.</p>
+<p class="deck">The Pentagon&rsquo;s plan would replace about nine of every ten technicians with full-time military AGR members. It failed in December 2026, but it could come back in the new Congress.</p>
 <div class="stats">
 <div><b>31,699</b><span>technician positions authorized in the Army and Air National Guard</span></div>
 <div><b>89%</b><span>would become AGR military positions. The rest become Title 5 civilians</span></div>
@@ -220,10 +220,10 @@ P4 = """
 </div>
 <div class="cols">
 <div>
-<h2>What the bill does</h2>
+<h2>What the plan would do</h2>
 <ul>
-<li>Freezes technician hiring on October 1, 2028, and repeals 32 U.S.C. 709 on October 1, 2038.</li>
-<li>Converts the workforce to 89 percent AGR and 11 percent Title 5 civilian.</li>
+<li>Freeze technician hiring on October 1, 2028, and repeal 32 U.S.C. 709 on October 1, 2038.</li>
+<li>Convert the workforce to 89 percent AGR and 11 percent Title 5 civilian.</li>
 </ul>
 <h2 class="sp">It costs more, by the Pentagon&rsquo;s own count</h2>
 <table class="est">
@@ -232,25 +232,25 @@ P4 = """
 <tr><td>Local 1776 model</td><td>$0</td><td>$28M</td><td>$56M</td><td>$85M</td><td>$113M</td><td>$282M</td></tr>
 </table>
 <ul>
-<li>By fiscal 2032 it spends $2.7 billion more a year on AGR pay to save $2.6 billion on civilian and drill-status pay.</li>
+<li>By fiscal 2032 it would spend $2.7 billion more a year on AGR pay to save $2.6 billion on civilian and drill-status pay.</li>
 <li>A 2017 study done for the Pentagon found the same or higher cost in every reserve component when AGRs replace technicians.</li>
 <li>CBO lists the opposite move, replacing military personnel with civilians, as a way to save about $17 billion over ten years.</li>
 </ul>
 <h2 class="sp">It fixes nothing</h2>
-<p class="quiet">The Department has not named a job an AGR can do that a technician cannot. Its bill has to amend 32 U.S.C. 328(b) so AGRs may do the maintenance work technicians already do.</p>
+<p class="quiet">The Department has not named a job an AGR can do that a technician cannot. Its proposal has to amend 32 U.S.C. 328(b) so AGRs may do the maintenance work technicians already do.</p>
 </div>
 <div>
 <div class="ask"><h3>The ask</h3><ol>
-<li>Strike section 1105 of H.R. 8800 and section 513 of S. 4784 from the final defense bill.</li>
+<li>Keep the technician phaseout out of the next defense bill. It was section 501 of H.R. 11244, which failed in December.</li>
 <li>No phase-out without a CBO score and a GAO review that compare the plan with the status quo and with a full Title 5 conversion.</li></ol></div>
-<h2>What technicians lose</h2>
+<h2>What technicians would lose</h2>
 <ul>
 <li><b>Bargaining.</b> AGR members serve on full-time National Guard duty. Federal law makes it a crime to bargain on their behalf (10 U.S.C. 976).</li>
-<li><b>Appeals and complaints.</b> No Merit Systems Protection Board for a firing, no EEOC for discrimination and no union representative. Military channels only.</li>
-<li><b>For good.</b> An executive order can be reversed. A position converted to military status is outside the bargaining law under any president.</li>
+<li><b>Appeals and complaints.</b> An AGR cannot appeal a firing to the MSPB, take discrimination to the EEOC, or have a union representative.</li>
+<li><b>Any way back.</b> An executive order can be reversed. A position converted to military status is outside the bargaining law under any president.</li>
 </ul>
 <h2 class="sp">The alternative the Pentagon passed over</h2>
-<p class="quiet">Convert technicians to Title 5 civilian positions, as Congress did for part of the workforce in 2017. It keeps every capability and every right, and CBO&rsquo;s work says it saves money. LIUNA supports it.</p>
+<p class="quiet">Convert technicians to Title 5 civilian positions, as Congress did for part of the workforce in 2017. It keeps every capability and every right, and CBO&rsquo;s studies of replacing military personnel with civilians point to savings. LIUNA supports it.</p>
 </div>
 </div>"""
 
@@ -262,7 +262,7 @@ async def main():
         b = await p.chromium.launch(executable_path=os.environ.get("CHROME", "/usr/bin/google-chrome"), args=["--no-sandbox"])
         G_URL = URL + "#guard"
         JOBS = [(page(n, l, bd), f, "Chapter71_Handout_" + f) for n, l, bd, f in DOCS]
-        JOBS.append((page("", "National Guard technician phaseout", P4, mast="National Guard Technicians", sub="Fiscal 2027 defense bill &middot; The technician phaseout", qrsrc=qr(G_URL), shown=URL_SHOWN + "#guard", foot_h="Read the full analysis, charts and sources", foot_s="Scan the code with a phone camera. Every figure on this page is sourced on the site. Figures labeled Local 1776 are our own benchmarks from a June 2026 cost model. They are not an official score."), "Guard_Technician_Phaseout", "National_Guard_Handout_Technician_Phaseout"))
+        JOBS.append((page("", "National Guard technician phaseout", P4, mast="National Guard Technicians", sub="The plan to end the technician program", qrsrc=qr(G_URL), shown=URL_SHOWN + "#guard", foot_h="Read the full analysis, charts and sources", foot_s="Scan the code with a phone camera. Every figure on this page is sourced on the site. Figures labeled Local 1776 are our own benchmarks from a June 2026 cost model. They are not an official score."), "Guard_Technician_Phaseout", "National_Guard_Handout_Technician_Phaseout"))
         for html, fn, pdfname in JOBS:
             assert "—" not in html and "&mdash;" not in html
             (out / (fn + ".html")).write_text(html, encoding="utf-8")
