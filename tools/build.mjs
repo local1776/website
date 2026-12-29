@@ -150,7 +150,7 @@ function setNotice(list) {
   const v = list[0], age = v ? (Date.now() - new Date(v.published)) / 864e5 : Infinity;
   if (!(age < NOTICE_DAYS)) return;
   const l = videoLabel(v.title);
-  NEW_VIDEO = { href: '/video/' + v.slug, text: /^Ops Check/i.test(l.kicker) ? 'Check out the new episode of Ops Check' : l.title };
+  NEW_VIDEO = { href: '/video/' + v.slug, text: (v.title.match(/^Ops Check, Episode \d+/i) || [l.title])[0] };   // "New Video: Ops Check, Episode 3" (Ben's words)
 }
 const notice = (meta, where) => NEW_VIDEO && meta.path !== NEW_VIDEO.href
   ? `<a class="nv nv-${where}" href="${NEW_VIDEO.href}"><b>New Video:</b> ${esc(NEW_VIDEO.text)}</a>` : '';
