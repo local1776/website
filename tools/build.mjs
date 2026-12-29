@@ -140,6 +140,20 @@ const pdfNewTab = html => html.replace(/<a ((?:(?!target=)[^>])*?)href="([^"]+\.
 const PAGE_FLOW = `(function(){try{if(navigation.activation.from){var l=document.createElement('link');l.rel='expect';l.href='#main-end';l.setAttribute('blocking','render');document.head.appendChild(l)}}catch(e){}`
   + `addEventListener('pageswap',function(e){var m=document.getElementById('main');if(e.viewTransition&&m)m.style.viewTransitionName='none'});`
   + `addEventListener('pagereveal',function(){var m=document.getElementById('main');if(m)m.style.viewTransitionName=''})})()`;
+// The New Video notice (Ben, Dec 28 2026): a pulsating line in the menu bar, between Contact and the magnifying glass, for a week
+// after a new video is out. It turns itself on and off: every build (hourly on GitHub) looks at the newest video's day. Where the
+// menu bar has no room (under 1230px) the same line sits in the gray strip below it. It opens the video's page, and is left off
+// that page. Set right after readVideos().
+const NOTICE_DAYS = 7;
+let NEW_VIDEO = null;
+function setNotice(list) {
+  const v = list[0], age = v ? (Date.now() - new Date(v.published)) / 864e5 : Infinity;
+  if (!(age < NOTICE_DAYS)) return;
+  const l = videoLabel(v.title);
+  NEW_VIDEO = { href: '/video/' + v.slug, text: /^Ops Check/i.test(l.kicker) ? 'Check out the new episode of Ops Check' : l.title };
+}
+const notice = (meta, where) => NEW_VIDEO && meta.path !== NEW_VIDEO.href
+  ? `<a class="nv nv-${where}" href="${NEW_VIDEO.href}"><b>New Video:</b> ${esc(NEW_VIDEO.text)}</a>` : '';
 function layout(meta, body) {
   // section rules: only the FIRST one on a page is thick; the rest are thin (Ben, Nov 22 2026: thick dividers only where needed)
   if (!meta.app) body = body.replace('class="sec-head', 'class="sec-head lead');
@@ -193,7 +207,7 @@ ${meta.paper ? '<img class="paper-logo" src="/img/logo-print.svg" width="106" he
 </div></div>
 <nav class="nav" aria-label="Site">
   <div class="wrap">
-    ${nav}
+    ${nav}${notice(meta, 'bar')}
     <button type="button" class="nav-find" aria-label="Search the site" title="Search" aria-expanded="false" aria-controls="find">${ICON.search}</button>
   </div>
 </nav>
@@ -202,7 +216,7 @@ ${meta.paper ? '<img class="paper-logo" src="/img/logo-print.svg" width="106" he
   <div class="find-out" aria-live="polite"></div>
 </div></div>
 ${subnav}<div class="strip"><div class="wrap">
-  <span class="who"><span class="lo">LIUNA Local 1776 &middot; </span>We represent U.S. government employees</span>
+  ${notice(meta, 'strip')}<span class="who"><span class="lo">LIUNA Local 1776 &middot; </span>We represent U.S. government employees</span>
   <span class="reach"><a href="tel:+18005695861">1 (800) 569-5861</a><a href="mailto:contact_us@local1776.org">contact_us@local1776.org</a></span>
 </div></div>
 <main id="main">
@@ -992,6 +1006,7 @@ fs.writeFileSync(path.join(OUT, 'congress', 'members.json'), JSON.stringify({ co
 }
 const feeds = await feedsHtml();
 const videoList = await readVideos();
+setNotice(videoList);
 // a summary that ends at a sentence (or a whole word, with …), never mid-word
 const shortText = (t, n) => { if (t.length <= n) return t; const cut = t.slice(0, n), m = [...cut.matchAll(/[.!?](?=\s)/g)].pop(); return m && m.index > n / 3 ? cut.slice(0, m.index + 1) : cut.replace(/\s+\S*$/, '') + '…'; };
 const videos = videosHtml(videoList.slice(0, 3));      // home page: the newest three

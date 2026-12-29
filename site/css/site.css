@@ -2328,3 +2328,18 @@ buttons (Ben, Nov 28 2026). There the credit lives at the map's top left, clear 
 .deck.pts .pt{white-space:nowrap}
 .deck.pts .sep{font-style:normal}
 @media (max-width:640px){.deck.pts .pt{display:block}.deck.pts .sep{display:none}}
+
+/* The New Video notice (Ben, Dec 28 2026): a pulsating line in the empty space of the menu bar between Contact and the magnifying
+   glass; where the bar has no room (under 1230px), the same line in the gray strip under it, and on phones on its own row there.
+   It holds still under the mouse, when reached with the Tab key, and for people whose device asks for less motion. */
+@keyframes nv{0%,100%{opacity:1}50%{opacity:.35}}
+.nav a.nv,.strip a.nv{color:var(--navy);font-size:12px;line-height:16px;font-weight:500;letter-spacing:0;text-transform:none;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;animation:nv 2.4s ease-in-out infinite}
+.nv b{color:var(--gold-text);font-weight:700}
+.nav a.nv{display:block;margin-left:auto;padding:7px 0 6px;border-bottom:0}
+.nav a.nv::after{content:none}
+.nav a.nv:hover,.strip a.nv:hover,.nav a.nv:focus-visible,.strip a.nv:focus-visible{animation:none;text-decoration:underline;text-underline-offset:3px}
+.strip a.nv{display:none}
+@media (max-width:1229px){.nav a.nv{display:none}.strip a.nv{display:block}.nv-strip+.who{display:none}}
+@media (max-width:720px){.strip .wrap:has(.nv){flex-wrap:wrap;gap:3px 16px}.strip a.nv{flex:0 0 100%;text-align:center}}
+@media (max-width:350px){.strip a.nv{font-size:11px}}
+@media (prefers-reduced-motion:reduce){.nav a.nv,.strip a.nv{animation:none}}

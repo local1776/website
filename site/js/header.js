@@ -288,7 +288,7 @@
     var r = nav.getBoundingClientRect(), g = open.getBoundingClientRect(), vw = document.documentElement.clientWidth;
     finder.style.top = Math.max(0, Math.floor(r.bottom) - 2) + 'px';   // overlaps the bar by a hair, so no seam at any display scaling
     if (vw <= 640) { finder.style.left = '0px'; finder.style.width = vw + 'px'; return; }
-    var tabs = nav.querySelectorAll('.wrap > a'), end = tabs.length ? tabs[tabs.length - 1].getBoundingClientRect().right : g.left - 460;
+    var tabs = nav.querySelectorAll('.wrap > a:not(.nv)'), end = tabs.length ? tabs[tabs.length - 1].getBoundingClientRect().right : g.left - 460;
     var w = Math.min(560, Math.max(380, g.right - end - 24));
     finder.style.left = Math.max(8, g.right - w) + 'px'; finder.style.width = w + 'px';
   }
