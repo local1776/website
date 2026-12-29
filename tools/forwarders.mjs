@@ -22,7 +22,7 @@ const NEW = 'https://www.local1776.org';
 const run = (args, cwd) => execFileSync(args[0], args.slice(1), { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
 
 const SITES = [
-  { repo: 'local1776/reform', dir: 'reform', to: '/reform', title: 'One signature took bargaining rights from a million federal workers',
+  { repo: 'local1776/reform', dir: 'reform', to: '/reform', title: 'A million federal workers lost their bargaining rights in 2025',
     desc: 'The record, every hole in the federal bargaining law, and the bill to close them.', image: '/img/reform/og.png',
     // /handouts/X.pdf → /files/reform/X.pdf; everything else → the page, keeping the #section
     route: `p.indexOf('/handouts/')===0?'/files/reform/'+p.slice(10):'/reform'+location.hash` },
